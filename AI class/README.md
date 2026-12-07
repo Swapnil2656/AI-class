@@ -1,8 +1,8 @@
-# Project Name
+# Demandbase
 
-A short, one-line description of what this project does and who it's for.
+Demandbase project workspace. This repository is the starting point for documenting the project's purpose, setup, and development workflow.
 
-![Status](https://img.shields.io/badge/status-active-brightgreen)
+![Status](https://img.shields.io/badge/status-in%20progress-yellow)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ## Table of Contents
@@ -11,6 +11,7 @@ A short, one-line description of what this project does and who it's for.
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
+- [Development Notes](#development-notes)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
 - [Roadmap](#roadmap)
@@ -20,13 +21,13 @@ A short, one-line description of what this project does and who it's for.
 
 ## About
 
-Explain the problem this project solves, why you built it, and what makes it different. Two or three short paragraphs is enough.
+Use this section to describe the problem Demandbase solves, who the project is for, and the outcomes it should support. Keep the overview focused on the current project scope.
 
 ## Features
 
-- Feature one: what it does
-- Feature two: what it does
-- Feature three: what it does
+- Add the project's core capabilities as they are implemented.
+- Document important workflows and integrations.
+- Track setup and usage guidance alongside the code.
 
 ## Tech Stack
 
@@ -57,11 +58,11 @@ npm install          # or: pip install -r requirements.txt
 
 ### Environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root for local development. Keep real credentials out of version control; share required variable names through `.env.example`.
 
 ```env
-API_KEY=your_api_key_here
-DATABASE_URL=your_database_url_here
+API_KEY=replace_with_a_local_development_key
+DATABASE_URL=replace_with_a_local_database_url
 ```
 
 ### Run locally
@@ -77,10 +78,10 @@ Then open `http://localhost:3000` in your browser.
 Show how to use the project with a quick example:
 
 ```bash
-project-name --input data.csv --output results.json
+demandbase --help
 ```
 
-Add screenshots or a demo GIF here if it helps:
+Add screenshots or a demo GIF here when the interface is ready:
 
 ![Screenshot](docs/screenshot.png)
 
@@ -98,10 +99,16 @@ project-name/
 
 ## Roadmap
 
-- [x] Initial release
-- [ ] Add feature X
-- [ ] Improve performance of Y
-- [ ] Write more tests
+- [x] Create the initial project README
+- [ ] Add an overview of the project's architecture
+- [ ] Document local setup and key workflows
+- [ ] Add examples for the main user journeys
+
+## Development Notes
+
+- Keep setup instructions aligned with the actual project structure.
+- Add new environment variable names to `.env.example`, never real secret values.
+- Update this README when commands or major workflows change.
 
 ## Contributing
 
