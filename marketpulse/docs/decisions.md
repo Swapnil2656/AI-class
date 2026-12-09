@@ -36,7 +36,7 @@
 |---|---|---|---|
 | D-01 | All project documentation, including `README.md` and `AGENTS.md`, lives in `marketpulse/docs/`. **Consequence:** coding agents do not load `docs/AGENTS.md` automatically, so every agent prompt starts with "Read `marketpulse/docs/AGENTS.md` first." | Approved | 2026-12-09, by the developer |
 | D-02 | Each feature is specified in `docs/tasks/task-NN-*.md` before implementation; task specs play the role of `description.md`. | Approved | 2026-12-09 |
-| D-03 | One branch and one pull request per task; no direct commits to `main`. | Approved | 2026-12-09, by the developer |
+| D-03 | **Every new feature, task, or fix on its own new branch with its own pull request**; no direct commits to `main`; never reuse a feature branch. Standing rule — see [AGENTS.md §6](./AGENTS.md#6-during-implementation). | Approved | 2026-12-09, by the developer (made a standing rule the same day) |
 | D-04 | Planning in a dedicated AI chat; execution by a coding agent; review of every agent report before the next task (see [ai-workflow.md](./ai-workflow.md)). | Approved | 2026-12-09, by the developer |
 
 ## 3. Open questions
@@ -89,4 +89,5 @@ Add a row to §1 or §2, and — for an architectural decision — a full entry 
 |---|---|
 | 2026-12-09 | Register created. ADR-01 to ADR-14 recorded from `architecture.md`. D-01 and D-02 approved. |
 | 2026-12-09 | Task 00: ADR-02 to ADR-14, D-03 and D-04 approved by the developer. Q-01 = individual project; Q-02 = no fixed deadline. |
+| 2026-12-09 | D-03 made a standing rule by the developer: every new feature on its own branch and PR (recorded in AGENTS.md §6). |
 | 2026-12-09 | Task 00: the current Vite React template ships Oxlint; it was replaced with ESLint + Prettier to match the Task 00 spec (same lint setup in both apps). No decision changed. |
