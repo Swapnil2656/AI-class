@@ -193,7 +193,7 @@ Get a yes/no on each item before Phase 1 starts. Record answers in `architecture
 **Depends on:** P0.
 
 #### Tasks
-- [ ] **Dependencies:** `express`, `mongoose`, `dotenv`, `zod`, `helmet`, `cors`, `express-rate-limit`, `morgan`, `jsonwebtoken`, `bcrypt`. Dev: `nodemon` (or `node --watch`), `jest`, `supertest`, `mongodb-memory-server`, `eslint`, `prettier`.
+- [x] **Dependencies:** `express` 5, `mongoose` 9, `zod` 4, `helmet` 8, `cors`, `express-rate-limit` 8, `morgan`. Dev: `jest` 30, `supertest`, `mongodb-memory-server` 11. *(Done in Task 01: `.env` is loaded with Node's built-in `process.loadEnvFile()` instead of `dotenv`; `node --watch` replaces `nodemon`; `jsonwebtoken` and `bcrypt` are installed in Task 03 where they are first used.)*
 - [ ] `src/config/env.js` — load `.env`, validate with a Zod schema, export a frozen `env` object; exit with a clear message if a required variable is missing.
 - [ ] `src/config/db.js` — `connectDB()` using `env.MONGODB_URI`; set `mongoose.set('sanitizeFilter', true)` and `strictQuery`.
 - [ ] `src/utils/ApiError.js` — `class ApiError extends Error { constructor(status, code, message, details) }` plus helpers `ApiError.notFound()`, `.forbidden()`, `.conflict()`, `.badRequest()`.
@@ -205,7 +205,7 @@ Get a yes/no on each item before Phase 1 starts. Record answers in `architecture
 - [ ] `src/middleware/rateLimiters.js` — `loginLimiter`, `trackingLimiter`.
 - [ ] `src/app.js` — `helmet()`, CORS allowlist (`CLIENT_URL`, `DEMO_SITE_URL`), `express.json({ limit: '100kb' })`, `morgan` (not in test), `GET /api/health`, `routes/index.js`, `notFound`, `errorHandler`.
 - [ ] `src/server.js` — `connectDB()` → `http.createServer(app)` → `listen(env.PORT)`; graceful shutdown on `SIGTERM` / `SIGINT` (close server, close Mongo).
-- [ ] `tests/setup.js` — start `mongodb-memory-server`, connect, clear collections between tests, stop after all.
+- [x] `tests/setup/env.js` (fixed test env values) and `tests/helpers/db.js` `useTestDatabase()` — start `mongodb-memory-server`, connect, clear collections after each test, stop after all. Only integration files that need a database call it.
 
 #### Tests
 - `GET /api/health` → 200 envelope.

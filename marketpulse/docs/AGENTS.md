@@ -76,7 +76,9 @@ If the task specification conflicts with `architecture.md`, stop and report the 
 
 ## 6. During implementation
 
-- Work on the task's branch (`feat/<task-id>-<short-name>`), never on `main`.
+- **Standing rule (developer, 2026-12-09): every new feature, task, or fix gets its own new branch and its own PR.** Never work on `main`, never reuse another feature's branch.
+  - Name: `feat/task-NN-<short-name>` for tasks, `fix/<short-name>` for fixes, `docs/<short-name>` for docs-only changes.
+  - Branch from up-to-date `main`. If the previous task's PR is not merged yet, branch from that task's branch and say so in the PR description.
 - Make the **smallest change** that satisfies the acceptance criteria. Do not refactor unrelated code.
 - Touch only files listed in the plan; if another file must change, say why.
 - Write tests alongside the code, not afterwards.
@@ -126,11 +128,11 @@ Never write "tests pass" unless you ran them and saw them pass.
 | Purpose | server/ | client/ |
 |---|---|---|
 | Install | `npm install` ✔ | `npm install` ✔ |
-| Develop | `npm run dev` *(Task 01)* | `npm run dev` ✔ |
+| Develop | `npm run dev` ✔ (needs MongoDB) | `npm run dev` ✔ |
 | Build | — | `npm run build` ✔ |
-| Test | `npm test` *(Task 01)* | `npm test` *(Task 04)* |
+| Test | `npm test` ✔, `npm run test:coverage` ✔ | `npm test` *(Task 04)* |
 | Lint | `npm run lint` ✔ | `npm run lint` ✔ |
 | Format | `npm run format` / `format:check` ✔ | `npm run format` / `format:check` ✔ |
 | Seed data | `npm run seed` *(Task 02)* | — |
 
-✔ = verified in Task 00. Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.
+✔ = verified (Tasks 00–01). Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.

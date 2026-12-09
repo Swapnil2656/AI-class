@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 00 done — apps scaffolded, no features yet.** Commands marked *Verified*
+> **Current status: Task 01 done — API foundation running, no business features yet.** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -67,7 +67,7 @@ Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural
 ## 6. Prerequisites
 
 - Node.js **≥ 22.12.0** and npm (set in each `package.json` `engines`; verified on Node 26.14.0, npm 11.21.3)
-- MongoDB — local install or a MongoDB Atlas cluster *(needed from Task 01)*
+- MongoDB — local install or a MongoDB Atlas cluster, reachable at `MONGODB_URI` (needed to run the server; tests use an in-memory MongoDB)
 - Git
 
 ## 7. Repository layout
@@ -117,10 +117,11 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 | Client build | `npm run build` (in `client/`) | — | Verified |
 | Lint | `npm run lint` (in `server/` and `client/`) | — | Verified |
 | Format | `npm run format` / `npm run format:check` (both apps) | — | Verified |
-| Server | `npm run dev` (in `server/`) | http://localhost:5000 | Planned — Task 01 |
+| Server | `npm run dev` (in `server/`, auto-restarts) or `npm start` | http://localhost:5000/api/health | Verified |
 | Demo site | `npx serve demo-site` | http://localhost:3000 | Planned — Task 07 |
 | Seed data | `npm run seed` (in `server/`) | — | Planned — Task 02 |
-| Tests | `npm test` (in `server/` and `client/`) | — | Planned — Tasks 01, 04 |
+| Server tests | `npm test` / `npm run test:coverage` (in `server/`) | — | Verified |
+| Client tests | `npm test` (in `client/`) | — | Planned — Task 04 |
 
 ## 11. API overview
 
@@ -166,10 +167,11 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 01–13 — build, test, deploy |
+| Requirements analysis | Tasks 02–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
 | Task 00 — decisions approved, wireframes, apps scaffolded | |
+| Task 01 — backend foundation (config, errors, validation, health check, tests) | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).
