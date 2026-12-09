@@ -303,14 +303,22 @@ marketpulse/
 │       ├── config.js                # API URL + public site key (no secrets)
 │       └── tracker.js               # visitorId / sessionId, event sending, identity form
 │
-├── docs/
+├── docs/                            # ALL project documentation lives here (decision D-01)
+│   ├── README.md                    # Overview, setup, env vars, scripts, screenshots, deployed URLs
+│   ├── AGENTS.md                    # Rules for AI coding agents (not auto-loaded from docs/; see D-01)
+│   ├── project-context.md           # Context for AI assistants + current-status summary
 │   ├── architecture.md              # This document
-│   ├── api.md                       # Endpoint reference with request/response examples (Deliverable 4)
-│   ├── postman/                     # Postman collection + environment (Deliverable 5)
-│   └── screenshots/                 # Used by README
+│   ├── decisions.md                 # Status of every decision, open questions, assumptions
+│   ├── implementation.md            # Phase-by-phase build plan
+│   ├── traceability.md              # Requirement → implementation → test → status
+│   ├── ai-workflow.md               # AI-assisted workflow and ready prompts
+│   ├── tasks/                       # One specification per task (task-00 … task-14, _template)
+│   ├── api.md                       # Endpoint reference with request/response examples (Deliverable 4, Task 12)
+│   ├── postman/                     # Postman collection + environment (Deliverable 5, Task 12)
+│   ├── wireframes/                  # Milestone 1 UI wireframes (Task 00)
+│   └── screenshots/                 # Used by README (Task 13)
 │
-├── .gitignore                       # Must ignore .env files and node_modules
-└── README.md                        # Overview, setup, env vars, scripts, screenshots, deployed URLs
+└── .gitignore                       # Must ignore .env files and node_modules
 ```
 
 **Why this shape (and not a generic MERN template):**
@@ -936,6 +944,7 @@ Status for each: **Approved by spec** = mandated by the project specification; *
 | server | `CLIENT_URL` | Allowed CORS origin for the SPA |
 | server | `DEMO_SITE_URL` | Allowed CORS origin for the demo site |
 | server | `TRACKING_SITE_KEY` | Expected demo-site key |
+| server | `SEED_DEFAULT_PASSWORD` | Password for seeded demo users (development only) |
 | server | `LLM_API_KEY` | **[Optional]** AI features only |
 | client | `VITE_API_URL` | API base URL |
 | client | `VITE_SOCKET_URL` | Socket.IO URL |
@@ -1001,7 +1010,7 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 ## 9. Technical Constraints and Assumptions
 
 ### 9.1 Verified technical information
-- The repository currently contains only `docs/architecture.md`. **No application code exists.**
+- The repository currently contains only documentation in `docs/`. **No application code exists.**
 - Requirements come from the MarketPulse project specification (modules 1–8, Sections 4–15).
 - Required stack: MongoDB, Express.js, React.js, Node.js, JavaScript, React Router, Axios or Fetch, Recharts or Chart.js, Tailwind or Bootstrap, JWT, bcrypt, Mongoose, Socket.IO, Postman; Multer where applicable.
 - Required collections: Users, Companies, Contacts, Leads, Activities, Campaigns, CampaignAccounts, Tasks, Notifications.

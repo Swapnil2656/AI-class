@@ -104,6 +104,8 @@ Phases on separate branches of the graph (e.g. P6 and P7) can be built in parall
 
 ### 3.1 Branches and pull requests
 
+- Each phase has a task specification in `docs/tasks/task-NN-*.md` (Phase N = Task NN). Build from the task file; the checklists below are the overview.
+
 - `main` is always runnable. No direct commits to `main`.
 - One branch per phase or sub-feature: `feat/p5-companies`, `feat/p7-tracker`, `fix/<short-name>`, `docs/<short-name>`.
 - Commit messages: `<type>(<scope>): <summary>` — e.g. `feat(companies): add list filters`, `test(scoring): cover session dedupe`.
@@ -141,6 +143,7 @@ A phase is done only when **all** apply:
 - [ ] UI shows loading, empty, error, and success states for every new page and form.
 - [ ] No secrets committed; `.env.example` updated for any new variable.
 - [ ] `architecture.md` updated if a decision changed (Arch R18); new endpoints moved from **Proposed** to approved once reviewed (Arch R17).
+- [ ] `traceability.md` rows for the task updated, task file status set, `project-context.md` Part B refreshed.
 - [ ] `npm run lint` passes with no errors.
 
 ---
@@ -178,7 +181,7 @@ Get a yes/no on each item before Phase 1 starts. Record answers in `architecture
 - [ ] `demo-site/` — empty folder structure from Arch §2.
 - [ ] `server/.env.example` and `client/.env.example` with every variable from Arch §7.4 (placeholder values only).
 - [ ] ESLint + Prettier in both apps with the same formatting settings.
-- [ ] `README.md` skeleton: project summary, prerequisites (Node LTS, MongoDB), setup steps per app, scripts.
+- [ ] Update `docs/README.md` with the verified Node.js version and the install/run commands once they work.
 
 **Done when:** decisions are recorded; `npm install` works in `server/` and `client/`; the Vite starter page loads; nothing secret is tracked by Git.
 
@@ -610,7 +613,7 @@ Role shaping: Sales Rep → personal numbers only (rep performance chart omitted
 - [ ] Run the seed script against the production database **once** (with a temporary override of the production guard, or a separate `seed:demo` command) to create demo accounts.
 - [ ] Smoke test the full end-to-end workflow from Spec §17 on the deployed URLs:
   1. Admin creates users and companies → 2. contacts added → 3. rep manages leads → 4. demo-site visit records activity → 5. score updates → 6. high-intent notification → 7. marketing campaign targets the company → 8. rep completes a follow-up task → 9. dashboard reflects the changes.
-- [ ] `README.md` final: features, architecture summary (link to `docs/architecture.md`), setup, env vars, scripts, seeded demo logins (emails only — passwords shared privately), screenshots, deployed URLs.
+- [ ] `docs/README.md` final: features, architecture summary (link to `docs/architecture.md`), setup, env vars, scripts, seeded demo logins (emails only — passwords shared privately), screenshots, deployed URLs.
 - [ ] Presentation slides and demo video following the Spec §17 workflow.
 
 **Done when:** the deployed app passes the smoke test and every item in §6 is ticked.
@@ -672,14 +675,14 @@ Maps to Spec §15.
 | # | Deliverable | Produced in | Location |
 |---|---|---|---|
 | 1 | GitHub repository | P0 → P13 | this repository, `marketpulse/` |
-| 2 | Project documentation | P0, P12 | `README.md`, `docs/architecture.md`, this file |
+| 2 | Project documentation | P0, P12 | `docs/` (README, architecture, decisions, this file, tasks, traceability) |
 | 3 | Database design | P0, P2 | `docs/architecture.md` §4 (ER diagram) |
 | 4 | API documentation | P12 | `docs/api.md` |
 | 5 | Postman collection | P3 → P12 | `docs/postman/` |
 | 6 | Environment configuration | P0 | `server/.env.example`, `client/.env.example` |
-| 7 | Deployed application | P13 | URLs in `README.md` |
+| 7 | Deployed application | P13 | URLs in `docs/README.md` |
 | 8 | Project presentation | P13 | shared separately |
-| 9 | Demo video | P13 | link in `README.md` |
+| 9 | Demo video | P13 | link in `docs/README.md` |
 
 ---
 

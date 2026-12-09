@@ -1,0 +1,168 @@
+# MarketPulse
+
+**AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
+
+> **Current status: planning.** No application code exists yet. Installation and run commands
+> below are **planned** and will be confirmed when Task 00 (repository setup) is done. This file
+> only states verified facts; anything not yet built is marked *Planned*.
+
+---
+
+## 1. Project overview
+
+MarketPulse helps a B2B company find out which potential customer companies are interested in its product, rank them by buying intent, and turn them into customers. It is an educational MERN implementation of the ideas behind account-based marketing platforms such as Demandbase — not a copy of the commercial product.
+
+The example business is a company selling **ERP software to jewellery manufacturers, wholesalers, and retailers**.
+
+## 2. Problem statement
+
+The business today:
+
+- has no central database of potential customer companies;
+- cannot see which companies are interested in its product;
+- cannot tell which companies are most likely to buy;
+- leaves sales reps guessing which leads to call first;
+- cannot pick the right audience for marketing campaigns;
+- gives managers no single view of sales and marketing performance.
+
+MarketPulse solves this by tracking prospect activity on a demo website, scoring each company's buying intent on the backend, and giving each role the screens and alerts it needs.
+
+## 3. Users and roles
+
+| Role | Main use |
+|---|---|
+| Admin | Manages users and roles, sees everything, system settings |
+| Sales Manager | Assigns companies and leads to reps, monitors team performance |
+| Sales Representative | Works assigned companies and leads, logs notes, manages follow-ups |
+| Marketing Manager | Creates campaigns, targets companies, tracks campaign results |
+
+Permissions are enforced on the backend. See [architecture.md §3.6](./architecture.md#36-roles-and-permissions).
+
+## 4. Features
+
+| # | Module | Key features | Status |
+|---|---|---|---|
+| 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
+| 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Pending |
+| 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Pending |
+| 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Pending |
+| 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Pending |
+| 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Pending |
+| 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Pending |
+| 8 | Tasks and notifications | Follow-up tasks, overdue tracking, Socket.IO real-time notifications | Pending |
+| — | AI extensions *(optional)* | Account summary, sales assistant, natural-language search, campaign generator | Not planned yet |
+
+## 5. Tech stack
+
+| Layer | Required by the spec | Proposed (awaiting approval) |
+|---|---|---|
+| Frontend | React, JavaScript, React Router, Axios, Tailwind or Bootstrap, Recharts or Chart.js | Vite, Tailwind CSS, Recharts, TanStack Query, React Hook Form |
+| Backend | Node.js, Express, REST, JWT, bcrypt, Mongoose, Socket.IO | Express 5, Zod, helmet, express-rate-limit, node-cron |
+| Database | MongoDB (Atlas or local) | MongoDB Atlas |
+| Testing | Postman | Jest, Supertest, mongodb-memory-server, Vitest, React Testing Library |
+| Tools | Git, GitHub | ESLint, Prettier |
+
+Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural-decisions-adr). Approval status: [decisions.md](./decisions.md).
+
+## 6. Prerequisites *(Planned)*
+
+- Node.js (current LTS) and npm — exact version fixed in Task 00
+- MongoDB — local install or a MongoDB Atlas cluster
+- Git
+
+## 7. Repository layout *(Planned)*
+
+```
+marketpulse/
+├── client/      React single-page app
+├── server/      Express API, Socket.IO, scheduled jobs
+├── demo-site/   Fictional ERP vendor website with tracking script
+└── docs/        All project documentation (this folder)
+```
+
+Full tree with responsibilities: [architecture.md §2](./architecture.md#2-folder-structure).
+
+## 8. Installation *(Planned — not yet verified)*
+
+```bash
+cd marketpulse/server && npm install
+```
+```bash
+cd marketpulse/client && npm install
+```
+
+Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env`, then fill in real values.
+
+## 9. Environment variables *(Planned)*
+
+| App | Variable | Purpose |
+|---|---|---|
+| server | `PORT` | API port |
+| server | `MONGODB_URI` | Database connection string |
+| server | `JWT_SECRET`, `JWT_EXPIRES_IN` | Token signing and lifetime |
+| server | `CLIENT_URL`, `DEMO_SITE_URL` | CORS allowlist |
+| server | `TRACKING_SITE_KEY` | Key expected from the demo site |
+| server | `SEED_DEFAULT_PASSWORD` | Password for seeded demo users (development only) |
+| client | `VITE_API_URL`, `VITE_SOCKET_URL` | API and Socket.IO URLs |
+
+Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#74-environment-variables-and-secrets).
+
+## 10. Running the application *(Planned — not yet verified)*
+
+| App | Command | URL |
+|---|---|---|
+| Server | `npm run dev` (in `server/`) | http://localhost:5000 |
+| Client | `npm run dev` (in `client/`) | http://localhost:5173 |
+| Demo site | `npx serve demo-site` | http://localhost:3000 |
+| Seed data | `npm run seed` (in `server/`) | — |
+| Tests | `npm test` (in `server/` and `client/`) | — |
+
+## 11. API overview
+
+REST API under `/api`, JSON responses, JWT in the `Authorization` header. Endpoint groups: `auth`, `users`, `companies`, `contacts`, `leads`, `activities`, `campaigns`, `tasks`, `notifications`, `analytics`.
+
+Endpoint list, with what the spec requires and what is proposed: [architecture.md §5.4](./architecture.md#54-endpoints). A full API reference (`api.md`) will be written in Task 12.
+
+## 12. Database overview
+
+Nine MongoDB collections: `users`, `companies`, `contacts`, `leads`, `activities`, `campaigns`, `campaignaccounts`, `tasks`, `notifications`.
+
+Main relationships: a company has many contacts, leads, and activities; leads and companies are assigned to users; campaigns target companies through `campaignaccounts`; tasks link to users and optionally to a company or lead; notifications belong to one user.
+
+ER diagram and indexes: [architecture.md §4](./architecture.md#4-database-architecture).
+
+## 13. Development conventions
+
+- Layering: routes → controllers → services → models; business logic only in services.
+- Every protected route: `authenticate` → `authorize` → `validate`.
+- One branch and one PR per task; commit messages `type(scope): summary`.
+- Every task is specified in `docs/tasks/` before it is built.
+
+Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md#8-architecture-consistency-rules).
+
+## 14. Documentation index
+
+| File | Purpose | Update when |
+|---|---|---|
+| [README.md](./README.md) | What the project is and how to run it (verified facts only) | A feature or command is verified |
+| [project-context.md](./project-context.md) | Context for AI assistants and the current-status summary | After each task |
+| [AGENTS.md](./AGENTS.md) | Rules for AI coding agents | Rules change |
+| [architecture.md](./architecture.md) | Technical design and reasons | An approved design changes |
+| [decisions.md](./decisions.md) | Status of every decision and open question | A decision is approved or changed |
+| [implementation.md](./implementation.md) | Phase-by-phase build plan | Plan or order changes |
+| [tasks/](./tasks/) | One specification per task (the "description.md" role) | Before a task starts |
+| [traceability.md](./traceability.md) | Requirement → code → test → status | After each task |
+| [ai-workflow.md](./ai-workflow.md) | How we work with AI tools, with ready prompts | Workflow changes |
+
+> **AGENTS.md location:** all docs live in `docs/` by project decision (D-01 in [decisions.md](./decisions.md)). Coding agents such as Codex load `AGENTS.md` automatically only from the repository root down to the folder they work in, so they will **not** find `docs/AGENTS.md` on their own. Every agent prompt must start with "Read `marketpulse/docs/AGENTS.md` first" (the prompts in [ai-workflow.md](./ai-workflow.md) already do).
+
+## 15. Current status
+
+| Done | Pending |
+|---|---|
+| Requirements analysis | Task 00 — decisions and repository setup |
+| Architecture document | Tasks 01–13 — build, test, deploy |
+| Implementation plan | Task 14 — optional AI extensions |
+| Task specifications, traceability matrix, AI workflow docs | |
+
+Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

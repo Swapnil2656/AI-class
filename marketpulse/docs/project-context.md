@@ -1,0 +1,125 @@
+# MarketPulse — Project Context
+
+> Give this file to an AI assistant at the start of a new conversation instead of re-explaining the project.
+> Part A changes rarely. **Part B must be updated after every task.**
+
+---
+
+## Part A — Project context
+
+### What is the project?
+MarketPulse: a B2B sales and marketing intelligence web application built with the MERN stack. It tracks how prospect companies behave on a demo website, scores their buying intent, and helps sales and marketing teams prioritise and convert them. Inspired by Demandbase (account-based marketing); an educational implementation, not a copy.
+
+### What problem does it solve?
+A company selling ERP software to jewellery businesses has no central prospect database, cannot see which companies are interested, cannot rank leads, cannot target campaigns, and has no performance dashboard. MarketPulse fixes all six.
+
+### Who are the users?
+Admin, Sales Manager, Sales Representative, Marketing Manager. Visitors to the demo website are tracked but do not log in.
+
+### Functional requirements (summary)
+1. Authentication, roles, user management
+2. Company management with search, filter, sort, pagination
+3. Contacts and a 7-stage lead pipeline
+4. Demo website and activity tracking
+5. Backend intent scoring (0–100, Low/Medium/High)
+6. Marketing campaigns with target audiences and analytics
+7. Analytics dashboard (8 metrics, 6 charts)
+8. Tasks and real-time notifications (Socket.IO)
+9. *(Optional)* AI features
+
+Every individual requirement, with its planned code location and test: [traceability.md](./traceability.md).
+
+### Technology stack
+MongoDB, Express.js, React, Node.js (JavaScript), Mongoose, JWT, bcrypt, Socket.IO, Recharts, Tailwind CSS. Proposed additions and their approval status: [decisions.md](./decisions.md).
+
+### Expected architecture
+Three apps in one repo — `client/` (React SPA), `server/` (layered Express API + Socket.IO + cron jobs), `demo-site/` (static tracked website) — and one MongoDB database. Details: [architecture.md](./architecture.md).
+
+### Constraints
+- Must use the MERN stack; primary architecture must stay MERN.
+- Business logic (scoring, permissions, analytics) must run on the backend.
+- Analytics must use MongoDB aggregation pipelines and real data — nothing hard-coded.
+- Real-time notifications must use Socket.IO and also be stored in MongoDB.
+- No secrets in the repository.
+- Commercial-grade visitor identification is not required; simulated identities are allowed.
+- Email and ad delivery for campaigns is not required.
+
+### Assessment objective
+Build a working, maintainable, secure application that meets the stated requirements, and be able to explain its database design, API architecture, business logic, and technical decisions.
+
+| Evaluation area | Weight |
+|---|---|
+| Backend architecture and API development | 20% |
+| Frontend UI and React implementation | 15% |
+| MongoDB database design | 15% |
+| Core business logic | 15% |
+| Authentication and authorization | 10% |
+| Analytics and advanced functionality | 10% |
+| Testing and error handling | 5% |
+| Code quality and GitHub repository | 5% |
+| Project demonstration and explanation | 5% |
+
+### Expected quality
+- Every requirement traced to code and a test.
+- Clean layering, no duplicated logic, consistent error responses.
+- Role permissions checked on every API call.
+- Automated tests for auth, permissions, scoring, campaigns, and analytics.
+- Responsive UI with loading, error, and success states.
+- Deployed and demonstrable end to end.
+
+### What AI assistants must avoid
+- Inventing requirements, endpoints, libraries, or company data.
+- Adding dependencies or frameworks the architecture does not call for (e.g. Next.js, NestJS, Redux, PostgreSQL, microservices).
+- Calculating business values on the frontend.
+- Large unrelated refactors.
+- Claiming something works without running it.
+- Putting secrets or personal data into code or prompts.
+
+### Unknown — needs an answer
+| Question | Needed by |
+|---|---|
+| Individual or team project? How many people? | Task 00 |
+| Submission deadline and milestone dates | Task 00 |
+| Remaining open decisions (Q-01 to Q-10) | See [decisions.md](./decisions.md) |
+
+---
+
+## Part B — Current project context *(update after every task)*
+
+```
+# Current Project Context — last updated 2026-12-09
+
+## Project
+MarketPulse — B2B sales and marketing intelligence platform (MERN)
+
+## Tech stack
+React, Node.js, Express, MongoDB (Mongoose), Socket.IO
+
+## Architecture
+Layered REST API (routes → controllers → services → models), React SPA with
+TanStack Query, static demo site with tracker. See docs/architecture.md.
+
+## Completed
+- Requirements analysis
+- docs/architecture.md
+- docs/implementation.md
+- docs/ set: README, AGENTS, decisions, traceability, ai-workflow, tasks/
+
+## Current task
+None started. Next: Task 00 — decisions and repository setup.
+
+## Important decisions
+- MERN + JWT + bcrypt + Socket.IO (required by spec)
+- All documentation lives in docs/ (D-01)
+- All other choices: Proposed — see docs/decisions.md
+
+## Pending
+- Answers to open questions Q-01 to Q-10
+- Tasks 00–13 (Task 14 optional)
+
+## Known issues
+- None (no code yet)
+
+## Next action
+Answer the open questions in docs/decisions.md, then run Task 00.
+```
