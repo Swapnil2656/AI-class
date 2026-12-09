@@ -1,6 +1,6 @@
 # Task 00: Decisions and Repository Setup
 
-**Status:** Not started · **Phase:** P0 in [implementation.md](../implementation.md#phase-0--decisions-and-repository-setup) · **Depends on:** — · **Branch:** `feat/task-00-setup`
+**Status:** Done (2026-12-09) · **Phase:** P0 in [implementation.md](../implementation.md#phase-0--decisions-and-repository-setup) · **Depends on:** — · **Branch:** `feat/task-00-setup`
 
 ## Objective
 Settle open decisions, produce Milestone 1 planning artefacts, and create an empty but runnable skeleton for `server/`, `client/`, and `demo-site/`.

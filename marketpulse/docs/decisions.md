@@ -16,19 +16,19 @@
 | ID | Decision | Status | Decided on |
 |---|---|---|---|
 | ADR-01 | MERN stack with JavaScript (ES modules) | Required | Spec §4 |
-| ADR-02 | One repo with three apps: `client/`, `server/`, `demo-site/` | Proposed | — |
-| ADR-03 | Vite + Tailwind CSS + React Router + Recharts | Proposed *(React Router required; Tailwind and Recharts are allowed options)* | — |
-| ADR-04 | TanStack Query for server state; Context for auth, socket, toasts; URL params for filters | Proposed | — |
-| ADR-05 | Layered Express 5 backend: routes → middleware → controllers → services → models | Proposed *(separation of logic from routes is required)* | — |
-| ADR-06 | MongoDB + Mongoose; references; embedded lead notes; intent score cached on company | Proposed *(MongoDB and Mongoose required)* | — |
-| ADR-07 | JWT Bearer token in `localStorage`, ~8 h expiry, `tokenVersion`, no refresh token; bcrypt cost 12 | Proposed *(JWT and bcrypt required)* | — |
-| ADR-08 | Two-layer RBAC (role check + data scope); self-registration as `sales_rep`; first Admin from seed | Proposed *(backend RBAC required)* | — |
-| ADR-09 | Tracker with public site key; unique `eventId`; server-derived `repeat_visit`; score recomputed once per event type per session, capped at 100 | Proposed *(backend scoring and duplicate protection required)* | — |
-| ADR-10 | Socket.IO on the Express server, one room per user; node-cron for reminders | Proposed *(Socket.IO required)* | — |
-| ADR-11 | REST + JSON envelope; Axios; Zod on the server; React Hook Form on the client | Proposed *(REST and Axios/Fetch required)* | — |
-| ADR-12 | `ApiError` + one central `errorHandler` | Proposed *(central error handling required)* | — |
-| ADR-13 | Postman + Jest/Supertest/mongodb-memory-server + Vitest/React Testing Library | Proposed *(Postman required)* | — |
-| ADR-14 | Static hosting for client and demo site; persistent Node host for server; MongoDB Atlas | Proposed | — |
+| ADR-02 | One repo with three apps: `client/`, `server/`, `demo-site/` | Approved | 2026-12-09, by the developer |
+| ADR-03 | Vite + Tailwind CSS + React Router + Recharts | Approved *(React Router required; Tailwind and Recharts are allowed options)* | 2026-12-09, by the developer |
+| ADR-04 | TanStack Query for server state; Context for auth, socket, toasts; URL params for filters | Approved | 2026-12-09, by the developer |
+| ADR-05 | Layered Express 5 backend: routes → middleware → controllers → services → models | Approved *(separation of logic from routes is required)* | 2026-12-09, by the developer |
+| ADR-06 | MongoDB + Mongoose; references; embedded lead notes; intent score cached on company | Approved *(MongoDB and Mongoose required)* | 2026-12-09, by the developer |
+| ADR-07 | JWT Bearer token in `localStorage`, ~8 h expiry, `tokenVersion`, no refresh token; bcrypt cost 12 | Approved *(JWT and bcrypt required)* | 2026-12-09, by the developer |
+| ADR-08 | Two-layer RBAC (role check + data scope); self-registration as `sales_rep`; first Admin from seed | Approved *(backend RBAC required)* | 2026-12-09, by the developer |
+| ADR-09 | Tracker with public site key; unique `eventId`; server-derived `repeat_visit`; score recomputed once per event type per session, capped at 100 | Approved *(backend scoring and duplicate protection required)* | 2026-12-09, by the developer |
+| ADR-10 | Socket.IO on the Express server, one room per user; node-cron for reminders | Approved *(Socket.IO required)* | 2026-12-09, by the developer |
+| ADR-11 | REST + JSON envelope; Axios; Zod on the server; React Hook Form on the client | Approved *(REST and Axios/Fetch required)* | 2026-12-09, by the developer |
+| ADR-12 | `ApiError` + one central `errorHandler` | Approved *(central error handling required)* | 2026-12-09, by the developer |
+| ADR-13 | Postman + Jest/Supertest/mongodb-memory-server + Vitest/React Testing Library | Approved *(Postman required)* | 2026-12-09, by the developer |
+| ADR-14 | Static hosting for client and demo site; persistent Node host for server; MongoDB Atlas | Approved | 2026-12-09, by the developer |
 
 ## 2. Project decisions
 
@@ -36,8 +36,8 @@
 |---|---|---|---|
 | D-01 | All project documentation, including `README.md` and `AGENTS.md`, lives in `marketpulse/docs/`. **Consequence:** coding agents do not load `docs/AGENTS.md` automatically, so every agent prompt starts with "Read `marketpulse/docs/AGENTS.md` first." | Approved | 2026-12-09, by the developer |
 | D-02 | Each feature is specified in `docs/tasks/task-NN-*.md` before implementation; task specs play the role of `description.md`. | Approved | 2026-12-09 |
-| D-03 | One branch and one pull request per task; no direct commits to `main`. | Proposed | — |
-| D-04 | Planning in a dedicated AI chat; execution by a coding agent; review of every agent report before the next task (see [ai-workflow.md](./ai-workflow.md)). | Proposed | — |
+| D-03 | One branch and one pull request per task; no direct commits to `main`. | Approved | 2026-12-09, by the developer |
+| D-04 | Planning in a dedicated AI chat; execution by a coding agent; review of every agent report before the next task (see [ai-workflow.md](./ai-workflow.md)). | Approved | 2026-12-09, by the developer |
 
 ## 3. Open questions
 
@@ -45,8 +45,8 @@ Answer these before the task listed in "Needed by". Record the answer here, then
 
 | ID | Question | Options | Needed by | Answer |
 |---|---|---|---|---|
-| Q-01 | Is this an individual or a team project? How many people? | Individual / team of N | Task 00 | — |
-| Q-02 | What is the submission deadline and milestone dates? | — | Task 00 | — |
+| Q-01 | Is this an individual or a team project? How many people? | Individual / team of N | Task 00 | **Individual project** (2026-12-09) |
+| Q-02 | What is the submission deadline and milestone dates? | — | Task 00 | **No fixed deadline** (2026-12-09) |
 | Q-03 | Which hosting providers? | e.g. Vercel or Netlify + Render or Railway + Atlas | Task 13 | — |
 | Q-04 | An enquiry from an unknown company domain should… | (a) stay unattributed *(current design)* · (b) auto-create a Prospect company | Task 07 | — |
 | Q-05 | What does `Campaign.targetConversions` count? | Converted leads *(current design)* · enquiries | Task 09 | — |
@@ -88,3 +88,5 @@ Add a row to §1 or §2, and — for an architectural decision — a full entry 
 | Date | Change |
 |---|---|
 | 2026-12-09 | Register created. ADR-01 to ADR-14 recorded from `architecture.md`. D-01 and D-02 approved. |
+| 2026-12-09 | Task 00: ADR-02 to ADR-14, D-03 and D-04 approved by the developer. Q-01 = individual project; Q-02 = no fixed deadline. |
+| 2026-12-09 | Task 00: the current Vite React template ships Oxlint; it was replaced with ESLint + Prettier to match the Task 00 spec (same lint setup in both apps). No decision changed. |

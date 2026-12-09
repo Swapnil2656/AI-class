@@ -1,6 +1,6 @@
 # MarketPulse — Architecture
 
-> **Status:** Living document · v0.1 (pre-implementation) · Last updated 2026-12-09
+> **Status:** Living document · v0.2 (Task 00 done: decisions approved, apps scaffolded) · Last updated 2026-12-09
 >
 > This is the technical reference for MarketPulse. It is written **before** any code exists.
 > Every section separates what the project specification **requires** from what this document
@@ -188,7 +188,7 @@ sequenceDiagram
 | Service | Purpose | Status |
 |---|---|---|
 | MongoDB Atlas (or local MongoDB) | Primary database | [Spec] |
-| Hosting for client, server, demo site | Deployment (Spec Milestone 7) | Provider **[Proposed]**, see ADR-10 |
+| Hosting for client, server, demo site | Deployment (Spec Milestone 7) | Approach approved (ADR-14); providers open — Q-03 in decisions.md |
 | LLM provider API | AI summary / assistant / NL search / campaign generator | **[Optional]**, provider not chosen |
 | Email / ad platforms | Campaign delivery | **Out of scope** (Spec Module 6 says not mandatory) |
 
@@ -318,6 +318,8 @@ marketpulse/
 │   ├── wireframes/                  # Milestone 1 UI wireframes (Task 00)
 │   └── screenshots/                 # Used by README (Task 13)
 │
+├── .prettierrc.json                 # Shared formatting rules for client and server
+├── .prettierignore
 └── .gitignore                       # Must ignore .env files and node_modules
 ```
 
@@ -829,79 +831,79 @@ Status for each: **Approved by spec** = mandated by the project specification; *
 - **Trade-offs:** JavaScript keeps the learning curve low and matches the spec wording; TypeScript would catch more errors at build time but adds tooling. Can be revisited later without changing the architecture.
 
 ### ADR-02 — Repository layout
-- **Decision:** One repository with three independent apps: `client/`, `server/`, `demo-site/`. **Proposed.**
+- **Decision:** One repository with three independent apps: `client/`, `server/`, `demo-site/`. **Approved 2026-12-09.**
 - **Reason:** The spec requires one GitHub repo containing frontend and backend; the demo site is a separate website that must only reach the API like an external script would.
 - **Alternatives:** Separate repos; npm workspaces monorepo with a shared package.
 - **Trade-offs:** Simple to clone, run, and grade. No shared package means enum constants are duplicated in two files (controlled by Rule R9).
 
 ### ADR-03 — Frontend build and styling
-- **Decision:** React with **Vite**, **Tailwind CSS**, **React Router**, **Recharts**. **Proposed** (Tailwind and Recharts are each one of two options allowed by Spec §4.1).
+- **Decision:** React with **Vite**, **Tailwind CSS**, **React Router**, **Recharts**. **Approved 2026-12-09** (Tailwind and Recharts are each one of two options allowed by Spec §4.1).
 - **Reason:** Vite gives fast dev builds; Tailwind lets reusable components share consistent styling without a separate CSS architecture; Recharts is declarative React components, a natural fit.
 - **Alternatives:** Bootstrap; Chart.js; Create React App (deprecated); Next.js (adds server rendering the project does not need).
 - **Trade-offs:** Tailwind class lists can get long — mitigated by putting styling into `components/ui`. Recharts is less flexible than D3 but covers every required chart.
 
 ### ADR-04 — Frontend state management
-- **Decision:** **TanStack Query** for server state; **React Context** only for auth, socket, and toasts; URL query params for list filters. **Proposed.**
+- **Decision:** **TanStack Query** for server state; **React Context** only for auth, socket, and toasts; URL query params for list filters. **Approved 2026-12-09.**
 - **Reason:** Almost all state in MarketPulse is server data. TanStack Query provides caching, de-duplicated requests, loading/error flags, and invalidation after mutations — directly addressing Spec §10 (loading states, error handling) and §11 (avoid unnecessary API requests, keep dashboard in sync).
 - **Alternatives:** Redux Toolkit (+ RTK Query); plain `useEffect` + `useState`; Zustand.
 - **Trade-offs:** One extra library to learn; in exchange, far less hand-written fetch/loading/cache code. Redux would add boilerplate for little benefit because there is little client-only state.
 
 ### ADR-05 — Backend architecture
-- **Decision:** Layered Express app: **routes → middleware → controllers → services → models**, organized by module. **Express 5.** **Proposed** (layering follows the folder structure suggested in Spec §9).
+- **Decision:** Layered Express app: **routes → middleware → controllers → services → models**, organized by module. **Express 5.** **Approved 2026-12-09** (layering follows the folder structure suggested in Spec §9).
 - **Reason:** Spec §9 requires separating business logic from route definitions and centralized error handling. Services can be unit-tested without HTTP. Express 5 handles async errors natively.
 - **Alternatives:** Fat controllers; NestJS; feature folders with everything per module in one directory.
 - **Trade-offs:** More files per feature than fat controllers, but each file has one job and the rules in §8 stay enforceable. NestJS would enforce this structure but is outside the MERN brief and heavier to learn.
 
 ### ADR-06 — Database and modelling
-- **Decision:** MongoDB with Mongoose; references between collections; embed only bounded child data (lead notes); cache intent score on the company. **Database approved by spec; modelling choices proposed.**
+- **Decision:** MongoDB with Mongoose; references between collections; embed only bounded child data (lead notes); cache intent score on the company. **Database approved by spec; modelling choices approved 2026-12-09.**
 - **Reason:** References avoid duplication (Spec §8). Lead notes are small and always read with their lead. Caching the score makes sorting/filtering by intent a simple indexed query.
 - **Alternatives:** Embed contacts in companies; compute intent score on every read; separate `notes` collection.
 - **Trade-offs:** The cached score must be recalculated whenever activities change — handled in one place (`intentScoring.service`). References need `populate`/`$lookup` for joined views.
 
 ### ADR-07 — Authentication strategy
-- **Decision:** Stateless **JWT** access token (HS256, ~8 h expiry) sent as `Authorization: Bearer`; passwords hashed with **bcrypt** (cost 12); `tokenVersion` on the user to invalidate old tokens after a password change. **JWT and bcrypt approved by spec; storage and expiry proposed.**
+- **Decision:** Stateless **JWT** access token (HS256, ~8 h expiry) sent as `Authorization: Bearer`; passwords hashed with **bcrypt** (cost 12); `tokenVersion` on the user to invalidate old tokens after a password change. **JWT and bcrypt approved by spec; storage and expiry approved 2026-12-09.**
 - **Reason:** Spec §4.2 requires JWT and bcrypt. A Bearer header works identically for REST calls and the Socket.IO handshake, and for client and API on different domains.
 - **Alternatives:** Session cookies with a server-side store; httpOnly cookie carrying the JWT; access + refresh token pair; OAuth.
 - **Trade-offs:** Token kept in `localStorage` is readable by injected scripts (XSS); mitigated by React's escaping, no `dangerouslySetInnerHTML`, Helmet headers, and short expiry. No refresh tokens means users log in again after expiry — acceptable for this scope. Moving to an httpOnly cookie later changes only `apiClient.js`, `authenticate.js`, and the socket handshake.
 
 ### ADR-08 — Authorization model
-- **Decision:** Two-layer RBAC: role check in `authorize` middleware + data scope in `accessScope.service`. Self-registration always creates a `sales_rep`; only Admins change roles; first Admin comes from the seed script. **Proposed.**
+- **Decision:** Two-layer RBAC: role check in `authorize` middleware + data scope in `accessScope.service`. Self-registration always creates a `sales_rep`; only Admins change roles; first Admin comes from the seed script. **Approved 2026-12-09.**
 - **Reason:** Spec §5 needs both "what can this role do" and "which records can this user see" (assigned companies, team leads). Allowing users to pick a role at registration would let anyone become Admin.
 - **Alternatives:** Permission-string ACL per user; role checks inside each controller.
 - **Trade-offs:** Fixed roles are simpler but less flexible than per-user permissions; enough for four spec-defined roles.
 
 ### ADR-09 — Activity tracking and scoring
-- **Decision:** Static demo site + `tracker.js` → `POST /api/activities` with a public site key; client-generated `eventId` with a unique index; server-derived `repeat_visit`; score recalculated from stored activities (once per event type per session, capped at 100). **Proposed.**
+- **Decision:** Static demo site + `tracker.js` → `POST /api/activities` with a public site key; client-generated `eventId` with a unique index; server-derived `repeat_visit`; score recalculated from stored activities (once per event type per session, capped at 100). **Approved 2026-12-09.**
 - **Reason:** Spec Module 5 requires backend scoring and duplicate protection. Recomputing is idempotent and produces the score breakdown for free.
 - **Alternatives:** Increment the score per event; queue-based ingestion (e.g. a message broker); score on the client.
 - **Trade-offs:** Recomputing costs one aggregation per event — trivial at demo volumes, and bounded by the company's activity count. A public site key can be copied from the page; acceptable because the endpoint only accepts whitelisted event types, is rate limited, and CORS-restricted to the demo-site origin.
 
 ### ADR-10 — Real-time notifications and scheduled jobs
-- **Decision:** **Socket.IO** on the same HTTP server as Express, one room per user; **node-cron** inside the server process for reminders and overdue marking. **Socket.IO approved by spec; node-cron proposed.**
+- **Decision:** **Socket.IO** on the same HTTP server as Express, one room per user; **node-cron** inside the server process for reminders and overdue marking. **Socket.IO approved by spec; node-cron approved 2026-12-09.**
 - **Reason:** Spec Module 8 requires Socket.IO and persisted notifications. Time-based notifications need a scheduler.
 - **Alternatives:** Polling; Server-Sent Events; external cron service or job queue.
 - **Trade-offs:** In-process jobs and sockets keep deployment to one service, but require a host that runs a persistent Node process (not serverless). Running more than one server instance would need the Socket.IO Redis adapter and a single job runner — see §7.7.
 
 ### ADR-11 — API communication and validation
-- **Decision:** REST + JSON with a uniform response envelope; **Axios** client with interceptors; **Zod** request schemas on the server; **React Hook Form** on the client. **REST and Axios approved by spec; envelope, Zod, React Hook Form proposed.**
+- **Decision:** REST + JSON with a uniform response envelope; **Axios** client with interceptors; **Zod** request schemas on the server; **React Hook Form** on the client. **REST and Axios approved by spec; envelope, Zod, React Hook Form approved 2026-12-09.**
 - **Reason:** One predictable response shape simplifies every frontend hook. Zod schemas double as documentation of the request contract and coerce query params safely.
 - **Alternatives:** GraphQL; Fetch API; express-validator or Joi; hand-written form state.
 - **Trade-offs:** Two validation layers (client + server) to keep aligned; the server is always the authority.
 
 ### ADR-12 — Error handling
-- **Decision:** `ApiError` thrown from services, one `errorHandler` middleware, normalized errors on the client, toast + inline field messages in the UI. **Proposed** (centralized handling required by Spec §9).
+- **Decision:** `ApiError` thrown from services, one `errorHandler` middleware, normalized errors on the client, toast + inline field messages in the UI. **Approved 2026-12-09** (centralized handling required by Spec §9).
 - **Reason:** Consistent status codes and messages (Spec §11 reliability and usability).
 - **Alternatives:** Per-controller try/catch and ad-hoc responses.
 - **Trade-offs:** Requires discipline to always throw `ApiError` for expected cases; rewarded by never leaking stack traces.
 
 ### ADR-13 — Testing strategy
-- **Decision:** **Postman** collection for manual API testing **[Spec]**; **Jest + Supertest + mongodb-memory-server** for server unit and integration tests; **Vitest + React Testing Library** for key client components and hooks. **Proposed** (beyond Postman).
+- **Decision:** **Postman** collection for manual API testing **[Spec]**; **Jest + Supertest + mongodb-memory-server** for server unit and integration tests; **Vitest + React Testing Library** for key client components and hooks. **Approved 2026-12-09** (beyond Postman).
 - **Reason:** Spec §14 lists scenarios (invalid login, unauthorized access, role permissions, score calculation…) that are cheapest to guard with automated integration tests against a throwaway database.
 - **Alternatives:** Postman only; Cypress / Playwright end-to-end tests.
 - **Trade-offs:** Automated tests take time to write; priority goes to the highest-risk logic: auth, RBAC scoping, intent scoring, duplicate events, campaign matching, analytics numbers.
 
 ### ADR-14 — Deployment approach
-- **Decision:** Client and demo site as static builds on a static host (e.g. Vercel or Netlify); server as a persistent Node web service (e.g. Render or Railway); database on MongoDB Atlas. **Proposed** — host choice is open.
+- **Decision:** Client and demo site as static builds on a static host (e.g. Vercel or Netlify); server as a persistent Node web service (e.g. Render or Railway); database on MongoDB Atlas. **Approved 2026-12-09** — specific providers still open (Q-03).
 - **Reason:** Static hosting is free and fast for the SPA; the server needs a long-running process for Socket.IO and cron.
 - **Alternatives:** Single host serving both client and API; containers on a VPS; serverless functions (incompatible with Socket.IO and cron as designed).
 - **Trade-offs:** Three deploy targets to configure; requires CORS allowlist and correct `VITE_API_URL`. Free-tier servers may sleep, delaying the first request.
@@ -1010,7 +1012,8 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 ## 9. Technical Constraints and Assumptions
 
 ### 9.1 Verified technical information
-- The repository currently contains only documentation in `docs/`. **No application code exists.**
+- Task 00 is done: `client/` (Vite 8 + React 19 starter), `server/` (empty folder tree, ES modules), and `demo-site/` (empty folder tree) are scaffolded with ESLint 10 + Prettier 3. **No application features exist yet.**
+- Development verified on Node.js 26.14.0 and npm 11.21.3; both apps require Node.js ≥ 22.12.0 (`engines`).
 - Requirements come from the MarketPulse project specification (modules 1–8, Sections 4–15).
 - Required stack: MongoDB, Express.js, React.js, Node.js, JavaScript, React Router, Axios or Fetch, Recharts or Chart.js, Tailwind or Bootstrap, JWT, bcrypt, Mongoose, Socket.IO, Postman; Multer where applicable.
 - Required collections: Users, Companies, Contacts, Leads, Activities, Campaigns, CampaignAccounts, Tasks, Notifications.
@@ -1026,7 +1029,9 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 - MongoDB aggregation pipelines for analytics.
 - Server-side pagination; centralized error handling; secrets in environment variables.
 
-### 9.3 Proposed decisions awaiting approval
+### 9.3 Decisions approved by the developer (2026-12-09)
+All items below were proposed in this document and approved in Task 00 (see [decisions.md](./decisions.md)). Endpoints in §5.4 and socket events in §5.5 stay **Proposed** until each is built and reviewed.
+
 - Repo layout with `client/`, `server/`, `demo-site/` (ADR-02).
 - Vite, Tailwind CSS, Recharts (ADR-03).
 - TanStack Query + Context for state (ADR-04).
@@ -1039,8 +1044,7 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 - node-cron for reminders and overdue marking (ADR-10).
 - Zod, React Hook Form, response envelope (ADR-11).
 - Jest/Supertest/Vitest testing stack (ADR-13).
-- Hosting providers (ADR-14).
-- All endpoints marked **Proposed** in §5.4 and Socket.IO events in §5.5.
+- Hosting approach (ADR-14) — specific providers still open (Q-03).
 - Added fields not named in the spec: `Company.domain`, `Company.assignedTo`, `Company.intentLevel`, `Company.intentBreakdown`, `Company.isArchived`, `User.manager`, `User.tokenVersion`, `Lead.estimatedValue`, `Lead.source`, `Campaign.targetConversions`, `Notification.dedupeKey`.
 
 ### 9.4 Assumptions
@@ -1055,10 +1059,10 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 - Multer is not needed in core scope (the brochure is a static file); it would be added only if a file-upload feature (e.g. profile avatar) is approved.
 
 ### 9.5 Unknown or unresolved
-- Individual project or team project (affects how modules are split among developers).
+*Resolved in Task 00: individual project (Q-01); no fixed deadline (Q-02); client and tooling versions are recorded in each `package.json`. Server runtime libraries are pinned when each is added.*
+
 - Final hosting providers and domains for client, server, and demo site.
 - Whether a contact-form submission from an **unknown** company domain should auto-create a Prospect company or stay unattributed (current design: unattributed).
 - Whether Sales Managers should be able to archive companies.
 - Value and meaning of `targetConversions` per campaign (count of converted leads vs. enquiries).
 - Which, if any, optional AI features (Spec §12) will be built, and which LLM provider.
-- Exact library versions — pinned in each `package.json` when the apps are scaffolded.

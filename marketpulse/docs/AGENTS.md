@@ -121,12 +121,16 @@ Never write "tests pass" unless you ran them and saw them pass.
 - Never commit to `main` or force-push.
 - Never mark an acceptance criterion as met without evidence.
 
-## 10. Commands *(Planned — confirmed in Task 00)*
+## 10. Commands
 
 | Purpose | server/ | client/ |
 |---|---|---|
-| Install | `npm install` | `npm install` |
-| Develop | `npm run dev` | `npm run dev` |
-| Test | `npm test` | `npm test` |
-| Lint | `npm run lint` | `npm run lint` |
-| Seed data | `npm run seed` | — |
+| Install | `npm install` ✔ | `npm install` ✔ |
+| Develop | `npm run dev` *(Task 01)* | `npm run dev` ✔ |
+| Build | — | `npm run build` ✔ |
+| Test | `npm test` *(Task 01)* | `npm test` *(Task 04)* |
+| Lint | `npm run lint` ✔ | `npm run lint` ✔ |
+| Format | `npm run format` / `format:check` ✔ | `npm run format` / `format:check` ✔ |
+| Seed data | `npm run seed` *(Task 02)* | — |
+
+✔ = verified in Task 00. Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.

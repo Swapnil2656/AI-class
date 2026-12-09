@@ -78,16 +78,16 @@ Build a working, maintainable, secure application that meets the stated requirem
 ### Unknown — needs an answer
 | Question | Needed by |
 |---|---|
-| Individual or team project? How many people? | Task 00 |
-| Submission deadline and milestone dates | Task 00 |
-| Remaining open decisions (Q-01 to Q-10) | See [decisions.md](./decisions.md) |
+| Remaining open decisions (Q-03 to Q-10) | See [decisions.md](./decisions.md) |
+
+Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02).
 
 ---
 
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09
+# Current Project Context — last updated 2026-12-09 (after Task 00)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -104,22 +104,27 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
 - docs/architecture.md
 - docs/implementation.md
 - docs/ set: README, AGENTS, decisions, traceability, ai-workflow, tasks/
+- Task 00: all proposed decisions approved; individual project, no deadline;
+  wireframes; client (Vite 8 + React 19) and server/demo-site folder trees
+  scaffolded; ESLint 10 + Prettier 3 in both apps; .env.example files
 
 ## Current task
-None started. Next: Task 00 — decisions and repository setup.
+Task 00 done. Next: Task 01 — backend foundation.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
 - All documentation lives in docs/ (D-01)
-- All other choices: Proposed — see docs/decisions.md
+- ADR-02 to ADR-14 approved 2026-12-09 — see docs/decisions.md
+- Individual project, no fixed deadline
+- Node.js >= 22.12.0 (dev machine: Node 26.14.0)
 
 ## Pending
-- Answers to open questions Q-01 to Q-10
-- Tasks 00–13 (Task 14 optional)
+- Answers to open questions Q-03 to Q-10 (each before its task)
+- Tasks 01–13 (Task 14 optional)
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Answer the open questions in docs/decisions.md, then run Task 00.
+Start Task 01 (backend foundation). Start local MongoDB first.
 ```
