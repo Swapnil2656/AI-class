@@ -262,21 +262,21 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 **Depends on:** P2. Reference: Arch §1.7, §3.6, ADR-07, ADR-08.
 
 #### 3.1 Backend
-- [ ] `validators/auth.validator.js` — register (`name`, `email`, `password` min 8 with letter + number), login, change password. Strict schemas: `role` is **not** accepted on register.
-- [ ] `services/auth.service.js`
+- [x] `validators/auth.validator.js` — register (`name`, `email`, `password` min 8 with letter + number), login, change password. Strict schemas: `role` is **not** accepted on register.
+- [x] `services/auth.service.js`
   - `register(data)` → creates `sales_rep`; 409 on duplicate email.
   - `login(email, password)` → generic 401 `"Invalid email or password"`; 403 if `isActive` false; returns `{ token, user }`.
   - `signToken(user)` → payload `{ sub, role, tv: tokenVersion }`, `expiresIn: env.JWT_EXPIRES_IN`.
   - `changePassword(user, current, next)` → verify current, hash next, `tokenVersion++`, return new token.
-- [ ] `middleware/authenticate.js` — read Bearer token → `jwt.verify` → load user → reject if missing, inactive, or `tv !== tokenVersion` → `req.user`.
-- [ ] `middleware/authorize.js` — `authorize(...roles)` → 403 if `req.user.role` not included.
-- [ ] `services/accessScope.service.js` — one function per resource, each returning a Mongo filter:
+- [x] `middleware/authenticate.js` — read Bearer token → `jwt.verify` → load user → reject if missing, inactive, or `tv !== tokenVersion` → `req.user`.
+- [x] `middleware/authorize.js` — `authorize(...roles)` → 403 if `req.user.role` not included.
+- [x] `services/accessScope.service.js` — one function per resource, each returning a Mongo filter:
   - `companyScope(user)` — sales_rep → `{ assignedTo: user._id, isArchived: false }`; others → `{ isArchived: false }`.
   - `leadScope(user)` — admin → `{}`; sales_manager → `{ assignedTo: { $in: [...teamIds, null] } }`; sales_rep → `{ assignedTo: user._id }`; marketing_manager → no access.
   - `contactScope(user)`, `activityScope(user)`, `taskScope(user)` — built on the above.
   - `teamIds(managerId)` helper (cached per request).
-- [ ] `services/user.service.js` — list (filters: role, active; sales_manager sees own team only), create (admin sets role), update (role, manager, isActive), deactivate (`isActive=false`, never hard delete), `updateProfile(self)` (name, phone only).
-- [ ] Routes: `auth.routes.js` (`register`, `login` with `loginLimiter`, `me`, `password`), `user.routes.js` (`/me` declared **before** `/:id`).
+- [x] `services/user.service.js` — list (filters: role, active; sales_manager sees own team only), create (admin sets role), update (role, manager, isActive), deactivate (`isActive=false`, never hard delete), `updateProfile(self)` (name, phone only). *(Task 03 added `User.phone`; an Admin cannot deactivate or demote themselves; a Sales Manager with a team cannot change role; deactivation bumps `tokenVersion`.)*
+- [x] Routes: `auth.routes.js` (`register`, `login` with `loginLimiter`, `me`, `password`), `user.routes.js` (`/me` declared **before** `/:id`).
 
 #### 3.2 Tests (Spec §14)
 - Register: valid → 201 without password field; duplicate email → 409; `role: "admin"` in body → 400; weak password → 400.

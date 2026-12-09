@@ -6,12 +6,15 @@ import { useTestDatabase } from '../helpers/db.js';
 useTestDatabase();
 
 const NOW = new Date('2026-12-09T10:00:00Z').getTime();
-const PASSWORD = 'seed-test-password';
+const PASSWORD = 'seed-test-password-1';
 
 describe('seedDatabase', () => {
   it('refuses to run without a usable password', async () => {
-    await expect(seedDatabase({ password: undefined })).rejects.toThrow(/SEED_DEFAULT_PASSWORD/);
-    await expect(seedDatabase({ password: 'short' })).rejects.toThrow(/at least 8/);
+    await expect(seedDatabase({ password: undefined })).rejects.toThrow(
+      /SEED_DEFAULT_PASSWORD is required/,
+    );
+    await expect(seedDatabase({ password: 'short1' })).rejects.toThrow(/at least 8/);
+    await expect(seedDatabase({ password: 'no-digits-here' })).rejects.toThrow(/contain a number/);
   });
 
   it('creates a complete demo dataset and can be run twice', async () => {

@@ -1,4 +1,4 @@
-import { User } from '../../src/models/index.js';
+import { passwordHashRounds, User } from '../../src/models/index.js';
 import { useTestDatabase } from '../helpers/db.js';
 import {
   expectDuplicateKey,
@@ -21,10 +21,18 @@ describe('User model', () => {
     ]);
   });
 
-  it('stores a bcrypt hash (cost 12), not the password', async () => {
+  it('uses cost 12 outside tests', () => {
+    const original = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    expect(passwordHashRounds()).toBe(12);
+    process.env.NODE_ENV = original;
+    expect(passwordHashRounds()).toBe(4);
+  });
+
+  it('stores a bcrypt hash, not the password', async () => {
     await User.create(userData());
     const saved = await User.findOne({ email: 'asha@marketpulse.test' }).select('+password');
-    expect(saved.password).toMatch(/^\$2b\$12\$/);
+    expect(saved.password).toMatch(/^\$2b\$04\$/);
     expect(await saved.comparePassword('correct-horse-battery')).toBe(true);
     expect(await saved.comparePassword('wrong-password')).toBe(false);
   });

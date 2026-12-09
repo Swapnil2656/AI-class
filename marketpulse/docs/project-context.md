@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 02)
+# Current Project Context — last updated 2026-12-09 (after Task 03)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -120,8 +120,15 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   months, activities, 2 campaigns, 15 tasks) — 96 tests passing.
   Intent scores stay 0 until Task 08 (TODO in seed/seedData.js)
 
+- Task 03: /api/auth (register → sales_rep, login rate-limited on failures,
+  me, password) and /api/users (Admin CRUD + deactivate, SM sees own team,
+  PUT /users/me); authenticate (JWT sub/role/tv) + authorize(...roles);
+  accessScope.service (company/contact/lead/activity/task scopes, teamIds,
+  operators wrapped in mongoose.trusted); Postman collection in
+  docs/postman — 148 tests passing
+
 ## Current task
-Task 02 done. Next: Task 03 — authentication and user management.
+Task 03 done. Next: Task 04 — frontend foundation.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -139,5 +146,5 @@ Task 02 done. Next: Task 03 — authentication and user management.
 - None (no code yet)
 
 ## Next action
-Start Task 03 (auth) on its own branch. Start local MongoDB and run `npm run seed` first.
+Start Task 04 (frontend foundation) on its own branch.
 ```

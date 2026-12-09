@@ -12,6 +12,7 @@ import {
   User,
 } from '../models/index.js';
 import { EVENT_TYPES, LEAD_STATUSES, ROLES } from '../utils/constants.js';
+import { password as passwordPolicy } from '../validators/common.validator.js';
 
 // Demo dataset for local development and the project demo. All names, emails and websites are
 // fictional; websites use the reserved ".example" domain so they can never belong to a real company.
@@ -285,8 +286,11 @@ async function createTasks(random, leads, salesManager, now) {
  * Destructive: callers must make sure they are not pointed at production (see seed.js).
  */
 export async function seedDatabase({ password, now = Date.now(), randomSeed = 20261209 }) {
-  if (typeof password !== 'string' || password.length < 8) {
-    throw new Error('SEED_DEFAULT_PASSWORD must be set and at least 8 characters long');
+  // Same policy as registration, so seeded users can later change their password normally.
+  const check = passwordPolicy.safeParse(password);
+  if (!check.success) {
+    const problem = password === undefined ? 'is required' : check.error.issues[0].message;
+    throw new Error(`SEED_DEFAULT_PASSWORD ${problem}`);
   }
   if (mongoose.connection.readyState !== 1) throw new Error('Database is not connected');
 

@@ -1,6 +1,6 @@
 # Task 03: Authentication, Authorization and User Management (Backend)
 
-**Status:** Not started · **Phase:** P3 in [implementation.md](../implementation.md#phase-3--authentication-and-user-management) · **Depends on:** Task 02 · **Branch:** `feat/task-03-auth-users`
+**Status:** Done (2026-12-09) · **Phase:** P3 in [implementation.md](../implementation.md#phase-3--authentication-and-user-management) · **Depends on:** Task 02 · **Branch:** `feat/task-03-auth-users`
 
 ## Objective
 Secure registration, login, current user, password change, role checks, data-scope helpers, and admin user management APIs.

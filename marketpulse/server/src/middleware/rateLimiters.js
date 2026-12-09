@@ -6,13 +6,14 @@ const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const ONE_MINUTE = 60 * 1000;
 
 /** Builds a per-IP limiter whose 429 response goes through errorHandler. */
-export function createRateLimiter({ windowMs, limit, message, skip }) {
+export function createRateLimiter({ windowMs, limit, message, skip, skipSuccessfulRequests }) {
   return rateLimit({
     windowMs,
     limit,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     skip,
+    skipSuccessfulRequests,
     handler: (_req, _res, next) => next(ApiError.tooManyRequests(message)),
   });
 }
@@ -21,12 +22,16 @@ export function createRateLimiter({ windowMs, limit, message, skip }) {
 // the limiter behaviour itself is tested through createRateLimiter.
 const skipInTests = () => env.NODE_ENV === 'test';
 
-/** POST /api/auth/login — slows down password guessing (docs/architecture.md §7.1). */
+/**
+ * POST /api/auth/login — slows down password guessing (docs/architecture.md §7.1).
+ * Only failed attempts count, so normal users are never locked out by logging in often.
+ */
 export const loginLimiter = createRateLimiter({
   windowMs: FIFTEEN_MINUTES,
   limit: 10,
-  message: 'Too many login attempts. Please try again in 15 minutes.',
+  message: 'Too many failed login attempts. Please try again in 15 minutes.',
   skip: skipInTests,
+  skipSuccessfulRequests: true,
 });
 
 /** Public tracking endpoints used by the demo site. */

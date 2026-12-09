@@ -24,4 +24,21 @@ describe('createRateLimiter', () => {
     });
     expect(res.headers).toHaveProperty('ratelimit-policy');
   });
+
+  it('can count only failed requests (used by the login limiter)', async () => {
+    const failuresOnly = express();
+    failuresOnly.post(
+      '/login/:outcome',
+      createRateLimiter({ windowMs: 60_000, limit: 2, skipSuccessfulRequests: true }),
+      (req, res) => res.status(req.params.outcome === 'ok' ? 200 : 401).json({}),
+    );
+    failuresOnly.use(errorHandler);
+
+    for (let i = 0; i < 5; i += 1) {
+      expect((await request(failuresOnly).post('/login/ok')).status).toBe(200);
+    }
+    expect((await request(failuresOnly).post('/login/bad')).status).toBe(401);
+    expect((await request(failuresOnly).post('/login/bad')).status).toBe(401);
+    expect((await request(failuresOnly).post('/login/ok')).status).toBe(429);
+  });
 });
