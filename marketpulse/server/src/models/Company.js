@@ -54,7 +54,8 @@ companySchema.pre('validate', async function () {
 });
 
 companySchema.index({ domain: 1 }, { unique: true });
-companySchema.index({ name: 'text' });
+// Prefix search on name (decisions.md Q-07) and sort by name.
+companySchema.index({ isArchived: 1, name: 1 });
 companySchema.index({ isArchived: 1, intentScore: -1 });
 companySchema.index({ isArchived: 1, annualRevenue: -1 });
 companySchema.index({ industry: 1, location: 1, size: 1, status: 1 });

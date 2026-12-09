@@ -106,10 +106,10 @@ Phases on separate branches of the graph (e.g. P6 and P7) can be built in parall
 
 - Each phase has a task specification in `docs/tasks/task-NN-*.md` (Phase N = Task NN). Build from the task file; the checklists below are the overview.
 
-- `main` is always runnable. No direct commits to `main`.
-- One branch per phase or sub-feature: `feat/p5-companies`, `feat/p7-tracker`, `fix/<short-name>`, `docs/<short-name>`.
+- `main` is always runnable: commit to it only after lint, tests and the manual check pass.
+- *Revised 2026-12-09 (D-03):* each task is committed directly to `main` and pushed; no feature branches or PRs.
 - Commit messages: `<type>(<scope>): <summary>` — e.g. `feat(companies): add list filters`, `test(scoring): cover session dedupe`.
-- Each PR description lists: what changed, which phase tasks it completes, how it was tested, and any **Proposed** item from `architecture.md` it relies on.
+- Each task's commit message and completion report list: what changed, which phase tasks it completes, how it was tested, and any **Proposed** item from `architecture.md` it relies on.
 
 ### 3.2 Local development
 

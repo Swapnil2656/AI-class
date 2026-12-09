@@ -36,7 +36,7 @@
 |---|---|---|---|
 | D-01 | All project documentation, including `README.md` and `AGENTS.md`, lives in `marketpulse/docs/`. **Consequence:** coding agents do not load `docs/AGENTS.md` automatically, so every agent prompt starts with "Read `marketpulse/docs/AGENTS.md` first." | Approved | 2026-12-09, by the developer |
 | D-02 | Each feature is specified in `docs/tasks/task-NN-*.md` before implementation; task specs play the role of `description.md`. | Approved | 2026-12-09 |
-| D-03 | **Every new feature, task, or fix on its own new branch with its own pull request**; no direct commits to `main`; never reuse a feature branch. Standing rule — see [AGENTS.md §6](./AGENTS.md#6-during-implementation). | Approved | 2026-12-09, by the developer (made a standing rule the same day) |
+| D-03 | ~~Every new feature on its own branch with its own pull request.~~ **Revised 2026-12-09 (after Task 04): commit each task directly to `main` and push; no feature branches or pull requests.** See [AGENTS.md §6](./AGENTS.md#6-during-implementation). | Approved (revised) | 2026-12-09, by the developer |
 | D-04 | Planning in a dedicated AI chat; execution by a coding agent; review of every agent report before the next task (see [ai-workflow.md](./ai-workflow.md)). | Approved | 2026-12-09, by the developer |
 
 ## 3. Open questions
@@ -50,10 +50,10 @@ Answer these before the task listed in "Needed by". Record the answer here, then
 | Q-03 | Which hosting providers? | e.g. Vercel or Netlify + Render or Railway + Atlas | Task 13 | — |
 | Q-04 | An enquiry from an unknown company domain should… | (a) stay unattributed *(current design)* · (b) auto-create a Prospect company | Task 07 | — |
 | Q-05 | What does `Campaign.targetConversions` count? | Converted leads *(current design)* · enquiries | Task 09 | — |
-| Q-06 | May Sales Managers archive companies? | No *(current design)* · Yes | Task 05 | — |
-| Q-07 | Company name search method | Text index (whole words) · case-insensitive prefix regex (partial names) | Task 05 | — |
+| Q-06 | May Sales Managers archive companies? | No *(current design)* · Yes | Task 05 | **No — Admin only** (2026-12-09) |
+| Q-07 | Company name search method | Text index (whole words) · case-insensitive prefix regex (partial names) | Task 05 | **Case-insensitive prefix regex** (2026-12-09); `{ name: "text" }` index replaced by `{ isArchived: 1, name: 1 }` |
 | Q-08 | Track About and Contact page views? | Non-scoring `page_view` event · don't track | Task 07 | — |
-| Q-09 | Filter dropdown values (industries, locations) | Proposed `GET /api/companies/filters` · fixed list in constants | Task 05 | — |
+| Q-09 | Filter dropdown values (industries, locations) | Proposed `GET /api/companies/filters` · fixed list in constants | Task 05 | **`GET /api/companies/filters`** (2026-12-09), scoped to the user's companies |
 | Q-10 | Which optional AI features, and which LLM provider? | None · any of §12.1–12.5 | After Task 13 | — |
 
 ## 4. Assumptions to confirm
@@ -87,6 +87,7 @@ Add a row to §1 or §2, and — for an architectural decision — a full entry 
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | Task 05: Q-06 = Admin-only archive; Q-07 = case-insensitive prefix search (text index on `name` replaced by `{ isArchived: 1, name: 1 }`, which also serves sort by name); Q-09 = `GET /api/companies/filters` (Approved), returning distinct industries and locations within the caller's company scope. A duplicate domain is rejected even when the other company is archived (the unique index covers archived companies). `SearchInput` now follows outside changes to its value (Clear filters, back button). Revenue shown in ₹ (assumption: amounts are rupees). D-03 revised: commit directly to `main`, no PRs. |
 | 2026-12-09 | Register created. ADR-01 to ADR-14 recorded from `architecture.md`. D-01 and D-02 approved. |
 | 2026-12-09 | Task 00: ADR-02 to ADR-14, D-03 and D-04 approved by the developer. Q-01 = individual project; Q-02 = no fixed deadline. |
 | 2026-12-09 | Task 04: client dependencies installed — `react-router` 8 (replaces the plan's `react-router-dom`, which is now only a re-export; needs Node ≥ 22.22, so client `engines` raised), `axios`, `@tanstack/react-query` 5, `react-hook-form` 7, `@hookform/resolvers` 7, `zod` 4, `tailwindcss` 4 + `@tailwindcss/vite`; dev: `vitest` 5, `jsdom`, Testing Library, `@testing-library/jest-dom` pinned to 7.x (8.0.0 was 20 days old). `recharts` and `socket.io-client` deferred to Tasks 11 and 10. Added `GuestRoute` (Login/Register redirect a logged-in user to the page they asked for) and `constants/navigation.js` (one page-access map for sidebar and `RoleRoute`). Notifications page reachable from the bell, not the sidebar (matches the wireframe). |

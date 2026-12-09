@@ -76,9 +76,9 @@ If the task specification conflicts with `architecture.md`, stop and report the 
 
 ## 6. During implementation
 
-- **Standing rule (developer, 2026-12-09): every new feature, task, or fix gets its own new branch and its own PR.** Never work on `main`, never reuse another feature's branch.
-  - Name: `feat/task-NN-<short-name>` for tasks, `fix/<short-name>` for fixes, `docs/<short-name>` for docs-only changes.
-  - Branch from up-to-date `main`. If the previous task's PR is not merged yet, branch from that task's branch and say so in the PR description.
+- **Standing rule (developer, revised 2026-12-09 after Task 04): commit each task directly to `main` and push it.** No feature branches and no pull requests (D-03 revised).
+  - Pull the latest `main` first. Commit only after lint, tests and the manual check pass.
+  - Commit messages: `type(scope): summary`, e.g. `feat(companies): Task 05 company management`.
 - Make the **smallest change** that satisfies the acceptance criteria. Do not refactor unrelated code.
 - Touch only files listed in the plan; if another file must change, say why.
 - Write tests alongside the code, not afterwards.
@@ -120,7 +120,7 @@ Never write "tests pass" unless you ran them and saw them pass.
 - Never remove or change existing functionality without approval.
 - Never install a package without approval. Check the exact name, publisher, and maintenance status first.
 - Never modify files outside the task's scope.
-- Never commit to `main` or force-push.
+- Never force-push or rewrite pushed history on `main`.
 - Never mark an acceptance criterion as met without evidence.
 
 ## 10. Commands

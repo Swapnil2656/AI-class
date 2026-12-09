@@ -31,17 +31,17 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| COMP-01 | Add a company (stored, immediately listed) | `company.service.js` `create`; `CompanyForm` | `integration/companies.test.js` | 05 | Pending |
-| COMP-02 | View all companies | `company.service.js` `list`; `CompaniesPage` | `companies.test.js` | 05 | Pending |
-| COMP-03 | View company details | `getById`; `CompanyDetailsPage` | `companies.test.js` — found, 404, out of scope | 05 | Pending |
-| COMP-04 | Update company | `update` | `companies.test.js` | 05 | Pending |
-| COMP-05 | Delete or archive company | `archive` (soft delete) | `companies.test.js` — archived hidden from list | 05 | Pending |
+| COMP-01 | Add a company (stored, immediately listed) | `company.service.js` `create`; `CompanyForm` | `integration/companies.test.js` | 05 | Done (Task 05) |
+| COMP-02 | View all companies | `company.service.js` `list`; `CompaniesPage` | `companies.test.js` | 05 | Done (Task 05) |
+| COMP-03 | View company details | `getById`; `CompanyDetailsPage` | `companies.test.js` — found, 404, out of scope | 05 | Done (Task 05) |
+| COMP-04 | Update company | `update` | `companies.test.js` | 05 | Done (Task 05) |
+| COMP-05 | Delete or archive company | `archive` (soft delete) | `companies.test.js` — archived hidden from list | 05 | Done (Task 05) |
 | COMP-06 | All spec company fields (name … created at) | `models/Company.js` | `unit/company.model.test.js` | 02 | Done (Task 02) |
-| COMP-07 | Search by name | `list` `search` param | `companies.test.js` | 05 | Pending |
-| COMP-08 | Filter by industry, location, size, status | `list` filters | `companies.test.js` — each filter | 05 | Pending |
-| COMP-09 | Sort by intent score and by revenue | `list` `sort` whitelist + indexes | `companies.test.js` — order asserted | 05 | Pending |
-| COMP-10 | Server-side pagination | `utils/pagination.js` | `companies.test.js` — `meta` correct | 01, 05 | Pending |
-| COMP-11 | Search debounced in UI | `hooks/useDebounce.js`, `SearchInput` | Client test | 04, 05 | In progress — `SearchInput.test.jsx` (Task 04); used on Companies in Task 05 |
+| COMP-07 | Search by name | `list` `search` param | `companies.test.js` | 05 | Done (Task 05) |
+| COMP-08 | Filter by industry, location, size, status | `list` filters | `companies.test.js` — each filter | 05 | Done (Task 05) |
+| COMP-09 | Sort by intent score and by revenue | `list` `sort` whitelist + indexes | `companies.test.js` — order asserted | 05 | Done (Task 05) |
+| COMP-10 | Server-side pagination | `utils/pagination.js` | `companies.test.js` — `meta` correct | 01, 05 | Done (Task 05) |
+| COMP-11 | Search debounced in UI | `hooks/useDebounce.js`, `SearchInput` | Client test | 04, 05 | Done (Task 05) — `SearchInput.test.jsx`, `CompaniesPage.test.jsx` |
 
 ## Module 3 — Contact and lead management (Task 06)
 
@@ -87,7 +87,7 @@
 | SCORE-06 | Company intent score updated | `recalculate` writes Company | `intentScoring.test.js` | 08 | Pending |
 | SCORE-07 | Score shown in company list | `IntentBadge` in `CompaniesPage` | Manual check | 08 | Pending |
 | SCORE-08 | Score breakdown in company details | `intentBreakdown`; Intent breakdown tab | `companies.test.js` + manual check | 08 | Pending |
-| SCORE-09 | Sort companies by intent score | See COMP-09 | `companies.test.js` | 05 | Pending |
+| SCORE-09 | Sort companies by intent score | See COMP-09 | `companies.test.js` | 05 | Done (Task 05) |
 | SCORE-10 | Scoring on backend only | No scoring code in `client/` | Code review | 08 | Pending |
 | SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | Pending |
 

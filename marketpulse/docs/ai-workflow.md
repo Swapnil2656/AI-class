@@ -46,7 +46,7 @@ The developer stays responsible for every change: read the diff, run the tests, 
 - [ ] Feature exercised in the running app; console and server logs checked.
 - [ ] Agent report reviewed with the planning assistant (§4.4).
 - [ ] Issues fixed; docs updated (task status, traceability, project-context Part B).
-- [ ] Verified changes committed; PR opened.
+- [ ] Verified changes committed to `main` and pushed (D-03 revised).
 
 ## 4. Prompts
 
@@ -119,7 +119,7 @@ Then, before editing anything:
   and assumptions. Wait for my approval.
 
 After approval:
-- Work on branch feat/task-NN-<name>.
+- Work on `main`; commit and push when the task is verified (no PR).
 - Make the smallest change that meets every acceptance criterion.
 - Write the tests the task file lists; run lint and tests; exercise the feature.
 - Update the docs the task file lists.

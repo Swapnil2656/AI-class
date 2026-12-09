@@ -11,16 +11,36 @@ export function SearchInput({
   label = 'Search',
 }) {
   const [text, setText] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
   const debounced = useDebounce(text, delay);
   const lastSent = useRef(value);
+
+  // Follow `value` when it changes from outside (e.g. "Clear filters" or the back button), but not
+  // when it is just our own search coming back, so a trailing space being typed is kept.
+  if (value !== prevValue) {
+    setPrevValue(value);
+    if (value !== text.trim()) setText(value);
+  }
+
+  // Callers' onSearch often changes identity whenever the URL changes; keep the latest in a ref so
+  // the search effect runs only when the debounced text changes, never with stale text.
+  const onSearchRef = useRef(onSearch);
+  useEffect(() => {
+    onSearchRef.current = onSearch;
+  });
+
+  // Declared first so it runs before the effect below and stops it re-sending an outside value.
+  useEffect(() => {
+    lastSent.current = value;
+  }, [value]);
 
   useEffect(() => {
     const trimmed = debounced.trim();
     if (trimmed !== lastSent.current) {
       lastSent.current = trimmed;
-      onSearch(trimmed);
+      onSearchRef.current(trimmed);
     }
-  }, [debounced, onSearch]);
+  }, [debounced]);
 
   return (
     <Input

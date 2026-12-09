@@ -78,7 +78,7 @@ Build a working, maintainable, secure application that meets the stated requirem
 ### Unknown — needs an answer
 | Question | Needed by |
 |---|---|
-| Remaining open decisions (Q-03 to Q-10) | See [decisions.md](./decisions.md) |
+| Remaining open decisions (Q-03 to Q-05, Q-08, Q-10) | See [decisions.md](./decisions.md) |
 
 Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02).
 
@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 04)
+# Current Project Context — last updated 2026-12-09 (after Task 05)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -134,8 +134,15 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   SearchInput/SortHeader/FilterBar; Login, Register, Profile, Users pages;
   placeholder pages for Tasks 05–11 — 37 client tests, 148 server tests
 
+- Task 05: /api/companies (list with prefix search, 6 filters, 4 sorts,
+  pagination; GET /filters scoped values; create/update A+SM with 409 on
+  duplicate domain and active-rep assignee check; archive Admin only);
+  CompaniesPage (URL filters, debounced search, sortable intent/revenue,
+  role-aware actions) and CompanyDetailsPage (info panel, tabs, intent
+  breakdown); Tabs UI component — 185 server tests, 52 client tests
+
 ## Current task
-Task 04 done. Next: Task 05 — companies.
+Task 05 done. Next: Task 06 — contacts and leads.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -143,15 +150,16 @@ Task 04 done. Next: Task 05 — companies.
 - ADR-02 to ADR-14 approved 2026-12-09 — see docs/decisions.md
 - Individual project, no fixed deadline
 - Node.js >= 22.12.0 (dev machine: Node 26.14.0)
-- Every feature on its own branch + PR (D-03, standing rule)
+- Commit each task directly to main and push; no branches or PRs (D-03 revised)
+- Q-06 Admin-only archive; Q-07 prefix search; Q-09 GET /companies/filters
 
 ## Pending
-- Answers to open questions Q-03 to Q-10 (each before its task)
-- Tasks 01–13 (Task 14 optional)
+- Answers to open questions Q-03 to Q-05, Q-08, Q-10 (each before its task)
+- Tasks 06–13 (Task 14 optional)
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Start Task 05 (companies) on its own branch. Answer Q-06 (can Sales Managers archive?), Q-07 (search method) and Q-09 (filters endpoint) first.
+Start Task 06 (contacts and leads) on main. Read its task file for any open questions first.
 ```

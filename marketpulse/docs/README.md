@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 04 done — app shell, login/register, profile and user management pages; business modules from Task 05.** Commands marked *Verified*
+> **Current status: Task 05 done — company management (API + Companies and Company Details pages); contacts and leads next (Task 06).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -43,7 +43,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 | # | Module | Key features | Status |
 |---|---|---|---|
 | 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
-| 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Pending |
+| 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
 | 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Pending |
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Pending |
 | 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Pending |
@@ -142,7 +142,7 @@ ER diagram and indexes: [architecture.md §4](./architecture.md#4-database-archi
 
 - Layering: routes → controllers → services → models; business logic only in services.
 - Every protected route: `authenticate` → `authorize` → `validate`.
-- One branch and one PR per task; commit messages `type(scope): summary`.
+- Each task is committed directly to `main` and pushed (D-03 revised 2026-12-09); commit messages `type(scope): summary`.
 - Every task is specified in `docs/tasks/` before it is built.
 
 Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md#8-architecture-consistency-rules).
@@ -168,7 +168,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 05–13 — build, test, deploy |
+| Requirements analysis | Tasks 06–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
@@ -177,5 +177,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 02 — nine data models with indexes, demo seed data | |
 | Task 03 — auth (register, login, me, change password), role checks, data scope, user management API, Postman collection | |
 | Task 04 — React app shell, role-aware navigation, UI kit, Login/Register/Profile/Users pages | |
+| Task 05 — companies API (CRUD, archive, prefix search, filters, sorts, pagination, scoped filter values) and Companies / Company Details pages | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

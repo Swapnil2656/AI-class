@@ -615,7 +615,7 @@ erDiagram
 |---|---|---|
 | users | `{ email: 1 }` unique | Login |
 | companies | `{ domain: 1 }` unique | Visitor identification |
-| companies | `{ name: "text" }` | Search by name |
+| companies | `{ isArchived: 1, name: 1 }` | Prefix search by name (Q-07), sort by name |
 | companies | `{ isArchived: 1, intentScore: -1 }` | Default list + sort by intent |
 | companies | `{ isArchived: 1, annualRevenue: -1 }` | Sort by revenue |
 | companies | `{ industry: 1, location: 1, size: 1, status: 1 }` | Filters + campaign audience matching |
@@ -719,11 +719,12 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Companies
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/companies` | List with `search`, `industry`, `location`, `size`, `status`, `intentLevel`, `sort`, `page`, `limit` | All (scoped) | Spec |
-| POST | `/api/companies` | Create company | A, SM | Spec |
-| GET | `/api/companies/:id` | Details incl. intent breakdown | All (scoped) | Spec |
-| PUT | `/api/companies/:id` | Update, incl. `assignedTo` | A, SM | Spec |
-| DELETE | `/api/companies/:id` | Archive (soft delete) | A | Spec |
+| GET | `/api/companies` | List with `search` (case-insensitive name prefix), `industry`, `location`, `size`, `status`, `intentLevel`, `assignedTo`, `sort` (`intentScore`, `annualRevenue`, `name`, `createdAt`, `-` for descending), `page`, `limit` | All (scoped) | Spec *(Task 05)* |
+| GET | `/api/companies/filters` | Distinct `industries` and `locations` of the companies the user can see (filter dropdowns, Q-09) | All (scoped) | Approved *(Task 05)* |
+| POST | `/api/companies` | Create company; duplicate domain → 409; `assignedTo` must be an active Sales Rep | A, SM | Spec *(Task 05)* |
+| GET | `/api/companies/:id` | Details incl. intent breakdown; out of scope or archived → 404 | All (scoped) | Spec *(Task 05)* |
+| PUT | `/api/companies/:id` | Update, incl. `assignedTo` | A, SM | Spec *(Task 05)* |
+| DELETE | `/api/companies/:id` | Archive (soft delete) | A (Q-06) | Spec *(Task 05)* |
 
 #### Contacts
 | Method | Endpoint | Purpose | Access | Status |
