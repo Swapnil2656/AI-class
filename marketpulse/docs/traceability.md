@@ -144,7 +144,7 @@
 | NFR-02 | Backend input validation | `middleware/validate.js`, `validators/*` | 400 cases in every integration test | 01–11 | Pending |
 | NFR-03 | Validate MongoDB ObjectIds; handle missing records | `validate` params; 404 in services | 400 and 404 cases per route | 01–11 | Pending |
 | NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | Response-shape assertions | 03–11 | Pending |
-| NFR-05 | Secrets in environment variables | `config/env.js`, `.env.example` | Task 12 secret check | 00, 12 | Pending |
+| NFR-05 | Secrets in environment variables | `config/env.js`, `server/.env.example`, `client/.env.example`, `.gitignore` | Task 12 secret check | 00, 12 | In progress — `.env.example` files and `.gitignore` done (Task 00) |
 | NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | Index check in Task 02 | 01, 02 | Pending |
 | NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | Pending |
 | NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | Pending |

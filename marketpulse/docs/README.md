@@ -2,9 +2,9 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: planning.** No application code exists yet. Installation and run commands
-> below are **planned** and will be confirmed when Task 00 (repository setup) is done. This file
-> only states verified facts; anything not yet built is marked *Planned*.
+> **Current status: Task 00 done — apps scaffolded, no features yet.** Commands marked *Verified*
+> have been run successfully; anything not yet built is marked *Planned*. This file only states
+> verified facts.
 
 ---
 
@@ -64,25 +64,27 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 
 Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural-decisions-adr). Approval status: [decisions.md](./decisions.md).
 
-## 6. Prerequisites *(Planned)*
+## 6. Prerequisites
 
-- Node.js (current LTS) and npm — exact version fixed in Task 00
-- MongoDB — local install or a MongoDB Atlas cluster
+- Node.js **≥ 22.12.0** and npm (set in each `package.json` `engines`; verified on Node 26.14.0, npm 11.21.3)
+- MongoDB — local install or a MongoDB Atlas cluster *(needed from Task 01)*
 - Git
 
-## 7. Repository layout *(Planned)*
+## 7. Repository layout
 
 ```
 marketpulse/
-├── client/      React single-page app
-├── server/      Express API, Socket.IO, scheduled jobs
-├── demo-site/   Fictional ERP vendor website with tracking script
-└── docs/        All project documentation (this folder)
+├── client/      React single-page app (Vite starter — features from Task 04)
+├── server/      Express API, Socket.IO, scheduled jobs (empty tree — code from Task 01)
+├── demo-site/   Fictional ERP vendor website with tracking script (empty tree — Task 07)
+├── docs/        All project documentation (this folder)
+├── .gitignore
+└── .prettierrc.json   Shared formatting rules for both apps
 ```
 
 Full tree with responsibilities: [architecture.md §2](./architecture.md#2-folder-structure).
 
-## 8. Installation *(Planned — not yet verified)*
+## 8. Installation *(Verified)*
 
 ```bash
 cd marketpulse/server && npm install
@@ -107,15 +109,18 @@ Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client
 
 Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#74-environment-variables-and-secrets).
 
-## 10. Running the application *(Planned — not yet verified)*
+## 10. Running the application
 
-| App | Command | URL |
-|---|---|---|
-| Server | `npm run dev` (in `server/`) | http://localhost:5000 |
-| Client | `npm run dev` (in `client/`) | http://localhost:5173 |
-| Demo site | `npx serve demo-site` | http://localhost:3000 |
-| Seed data | `npm run seed` (in `server/`) | — |
-| Tests | `npm test` (in `server/` and `client/`) | — |
+| App | Command | URL | Status |
+|---|---|---|---|
+| Client | `npm run dev` (in `client/`) | http://localhost:5173 | Verified (Vite starter page) |
+| Client build | `npm run build` (in `client/`) | — | Verified |
+| Lint | `npm run lint` (in `server/` and `client/`) | — | Verified |
+| Format | `npm run format` / `npm run format:check` (both apps) | — | Verified |
+| Server | `npm run dev` (in `server/`) | http://localhost:5000 | Planned — Task 01 |
+| Demo site | `npx serve demo-site` | http://localhost:3000 | Planned — Task 07 |
+| Seed data | `npm run seed` (in `server/`) | — | Planned — Task 02 |
+| Tests | `npm test` (in `server/` and `client/`) | — | Planned — Tasks 01, 04 |
 
 ## 11. API overview
 
@@ -153,6 +158,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | [tasks/](./tasks/) | One specification per task (the "description.md" role) | Before a task starts |
 | [traceability.md](./traceability.md) | Requirement → code → test → status | After each task |
 | [ai-workflow.md](./ai-workflow.md) | How we work with AI tools, with ready prompts | Workflow changes |
+| [wireframes/](./wireframes/README.md) | Low-fidelity layouts of the main pages | A page layout changes |
 
 > **AGENTS.md location:** all docs live in `docs/` by project decision (D-01 in [decisions.md](./decisions.md)). Coding agents such as Codex load `AGENTS.md` automatically only from the repository root down to the folder they work in, so they will **not** find `docs/AGENTS.md` on their own. Every agent prompt must start with "Read `marketpulse/docs/AGENTS.md` first" (the prompts in [ai-workflow.md](./ai-workflow.md) already do).
 
@@ -160,9 +166,10 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Task 00 — decisions and repository setup |
-| Architecture document | Tasks 01–13 — build, test, deploy |
-| Implementation plan | Task 14 — optional AI extensions |
+| Requirements analysis | Tasks 01–13 — build, test, deploy |
+| Architecture document | Task 14 — optional AI extensions |
+| Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
+| Task 00 — decisions approved, wireframes, apps scaffolded | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).
