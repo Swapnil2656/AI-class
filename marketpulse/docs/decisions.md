@@ -89,6 +89,7 @@ Add a row to §1 or §2, and — for an architectural decision — a full entry 
 |---|---|
 | 2026-12-09 | Register created. ADR-01 to ADR-14 recorded from `architecture.md`. D-01 and D-02 approved. |
 | 2026-12-09 | Task 00: ADR-02 to ADR-14, D-03 and D-04 approved by the developer. Q-01 = individual project; Q-02 = no fixed deadline. |
+| 2026-12-09 | Task 02: `bcrypt` 6 installed (moved from Task 03 because `User` hashes on save). Small model helpers beyond the plan: `Lead` sets/clears `convertedAt` and `Task` sets/clears `completedAt` when status changes; `User` rejects `manager` on non-reps. `readAt` added to the Notification ER diagram (it was already in implementation.md). Seed websites use the reserved `.example` domain and demo logins use `@marketpulse.test`; the seed is deterministic and replaces all data. No architectural decision changed. |
 | 2026-12-09 | Task 01: `.env` loaded with Node's built-in `process.loadEnvFile()` (no `dotenv`); `node --watch` instead of `nodemon`; `helmet` pinned to 8.x and `mongodb-memory-server` to 11.x because their new majors (9.0.0, 12.0.0) were published 0–1 days earlier; `jsonwebtoken`/`bcrypt` deferred to Task 03. No architectural decision changed. |
 | 2026-12-09 | D-03 made a standing rule by the developer: every new feature on its own branch and PR (recorded in AGENTS.md §6). |
 | 2026-12-09 | Task 00: the current Vite React template ships Oxlint; it was replaced with ESLint + Prettier to match the Task 00 spec (same lint setup in both apps). No decision changed. |

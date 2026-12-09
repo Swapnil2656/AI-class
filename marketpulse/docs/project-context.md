@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 01)
+# Current Project Context — last updated 2026-12-09 (after Task 02)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -114,8 +114,14 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   pagination, constants, rate limiters, GET /api/health, graceful shutdown;
   Jest + Supertest + mongodb-memory-server — 35 tests passing
 
+- Task 02: nine Mongoose models (src/models/, import from models/index.js)
+  with every Arch §4.4 index; normalizeDomain() util; deterministic seed
+  (npm run seed: 6 users of all roles, 30 companies, 40 leads over 12
+  months, activities, 2 campaigns, 15 tasks) — 96 tests passing.
+  Intent scores stay 0 until Task 08 (TODO in seed/seedData.js)
+
 ## Current task
-Task 01 done. Next: Task 02 — data models and seed data.
+Task 02 done. Next: Task 03 — authentication and user management.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -133,5 +139,5 @@ Task 01 done. Next: Task 02 — data models and seed data.
 - None (no code yet)
 
 ## Next action
-Start Task 02 (models + seed) on its own branch. Start local MongoDB first.
+Start Task 03 (auth) on its own branch. Start local MongoDB and run `npm run seed` first.
 ```

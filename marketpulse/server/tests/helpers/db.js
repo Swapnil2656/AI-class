@@ -15,6 +15,8 @@ export function useTestDatabase() {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create();
     await connectDB(mongod.getUri());
+    // Build every registered model's indexes first, so unique constraints are enforced in tests.
+    await Promise.all(mongoose.modelNames().map((name) => mongoose.model(name).init()));
   }, START_TIMEOUT_MS);
 
   afterEach(async () => {
