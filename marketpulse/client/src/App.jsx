@@ -1,102 +1,65 @@
-import { useState } from 'react';
-import heroImg from './assets/hero.png';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
-import './App.css';
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router';
+import { FullPageSpinner } from './components/ui/Spinner.jsx';
+import { AppLayout } from './layouts/AppLayout.jsx';
+import { AuthLayout } from './layouts/AuthLayout.jsx';
+import { GuestRoute } from './routes/GuestRoute.jsx';
+import { ProtectedRoute } from './routes/ProtectedRoute.jsx';
+import { RoleRoute } from './routes/RoleRoute.jsx';
 
-function App() {
-  const [count, setCount] = useState(0);
+// Pages load on demand so the first download stays small.
+const LoginPage = lazy(() => import('./pages/auth/LoginPage.jsx'));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage.jsx'));
+const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage.jsx'));
+const CompaniesPage = lazy(() => import('./pages/companies/CompaniesPage.jsx'));
+const CompanyDetailsPage = lazy(() => import('./pages/companies/CompanyDetailsPage.jsx'));
+const ContactsPage = lazy(() => import('./pages/contacts/ContactsPage.jsx'));
+const LeadsPage = lazy(() => import('./pages/leads/LeadsPage.jsx'));
+const CampaignsPage = lazy(() => import('./pages/campaigns/CampaignsPage.jsx'));
+const CampaignDetailsPage = lazy(() => import('./pages/campaigns/CampaignDetailsPage.jsx'));
+const TasksPage = lazy(() => import('./pages/tasks/TasksPage.jsx'));
+const NotificationsPage = lazy(() => import('./pages/notifications/NotificationsPage.jsx'));
+const UsersPage = lazy(() => import('./pages/users/UsersPage.jsx'));
+const ProfilePage = lazy(() => import('./pages/profile/ProfilePage.jsx'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
+/** Route tree for every page in Spec §7; access per role comes from constants/navigation.js. */
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
-        </button>
-      </section>
+    <Suspense fallback={<FullPageSpinner />}>
+      <Routes>
+        <Route element={<GuestRoute />}>
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Route>
+        </Route>
 
-      <div className="ticks"></div>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/companies" element={<CompaniesPage />} />
+            <Route path="/companies/:id" element={<CompanyDetailsPage />} />
+            <Route path="/contacts" element={<ContactsPage />} />
+            <Route element={<RoleRoute page="leads" />}>
+              <Route path="/leads" element={<LeadsPage />} />
+            </Route>
+            <Route element={<RoleRoute page="campaigns" />}>
+              <Route path="/campaigns" element={<CampaignsPage />} />
+              <Route path="/campaigns/:id" element={<CampaignDetailsPage />} />
+            </Route>
+            <Route path="/tasks" element={<TasksPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route element={<RoleRoute page="users" />}>
+              <Route path="/users" element={<UsersPage />} />
+            </Route>
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
+        </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
-
-export default App;

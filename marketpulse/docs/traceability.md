@@ -16,16 +16,16 @@
 |---|---|---|---|---|---|
 | AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | In progress — API done (Task 03); page in Task 04 |
 | AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | In progress — API done (Task 03); page in Task 04 |
-| AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Pending |
+| AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Done (Task 04) — `AuthContext.test.jsx`, `AppLayout.test.jsx`; checked in browser |
 | AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | Done (Tasks 02–03) — no auth/user response contains `password` or `tokenVersion` |
 | AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Done (Task 03) |
-| AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Pending |
+| AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Done (Task 04) — `routes.test.jsx`; checked in browser |
 | AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | In progress — auth and users routers protected (Task 03) |
 | AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | In progress — `authorize` and all scope helpers done and tested (Task 03); applied per module from Task 05 |
-| AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | In progress — API done (Task 03); page in Task 04 |
-| AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | In progress — API done (Task 03); page in Task 04 |
-| AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | In progress — same 401 message for both cases (Task 03); page in Task 04 |
-| USER-01 | Admin creates, updates, deactivates users and assigns roles | `user.service.js`; `UsersPage` | `users.test.js` — admin allowed, others 403 | 03, 04 | In progress — API done (Task 03); page in Task 04 |
+| AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | Done (Tasks 03–04) — `ProfilePage` edits name and phone |
+| AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | Done (Tasks 03–04) — checked in browser: other session gets 401 |
+| AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | Done (Tasks 03–04) — `LoginPage.test.jsx` |
+| USER-01 | Admin creates, updates, deactivates users and assigns roles | `user.service.js`; `UsersPage` | `users.test.js` — admin allowed, others 403 | 03, 04 | Done (Tasks 03–04) — create, role change, deactivate checked in browser |
 
 ## Module 2 — Company and account management (Task 05)
 
@@ -41,7 +41,7 @@
 | COMP-08 | Filter by industry, location, size, status | `list` filters | `companies.test.js` — each filter | 05 | Pending |
 | COMP-09 | Sort by intent score and by revenue | `list` `sort` whitelist + indexes | `companies.test.js` — order asserted | 05 | Pending |
 | COMP-10 | Server-side pagination | `utils/pagination.js` | `companies.test.js` — `meta` correct | 01, 05 | Pending |
-| COMP-11 | Search debounced in UI | `hooks/useDebounce.js`, `SearchInput` | Client test | 04, 05 | Pending |
+| COMP-11 | Search debounced in UI | `hooks/useDebounce.js`, `SearchInput` | Client test | 04, 05 | In progress — `SearchInput.test.jsx` (Task 04); used on Companies in Task 05 |
 
 ## Module 3 — Contact and lead management (Task 06)
 
@@ -146,10 +146,10 @@
 | NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | Response-shape assertions | 03–11 | Pending |
 | NFR-05 | Secrets in environment variables | `config/env.js`, `server/.env.example`, `client/.env.example`, `.gitignore` | Task 12 secret check | 00, 12 | In progress — `.env.example` files and `.gitignore` done (Task 00) |
 | NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | `unit/pagination.test.js`; `getIndexes()` on the seeded DB (Task 02) | 01, 02 | Done (Tasks 01–02) — every Arch §4.4 index exists; company list sort uses `isArchived_1_intentScore_-1` |
-| NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | Pending |
-| NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | Pending |
-| NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | Pending |
-| NFR-10 | Reusable UI components | `components/ui`, `components/data`, `components/charts` | Code review | 04 | Pending |
+| NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | In progress — components and toasts done (Task 04); applied per page |
+| NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | In progress — `lib/formErrors.js`, auth/user/profile forms (Task 04) |
+| NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | In progress — shell, auth and users pages checked at 375 px (Task 04) |
+| NFR-10 | Reusable UI components | `components/ui`, `components/data`, `components/charts` | Code review | 04 | In progress — `ui` and `data` done (Task 04); `charts` in Task 11 |
 
 ## Deliverables (Spec §15)
 

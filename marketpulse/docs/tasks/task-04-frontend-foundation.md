@@ -1,6 +1,6 @@
 # Task 04: Frontend Foundation
 
-**Status:** Not started · **Phase:** P4 in [implementation.md](../implementation.md#phase-4--frontend-foundation) · **Depends on:** Task 03 · **Branch:** `feat/task-04-frontend-foundation`
+**Status:** Done (2026-12-09) · **Phase:** P4 in [implementation.md](../implementation.md#phase-4--frontend-foundation) · **Depends on:** Task 03 · **Branch:** `feat/task-04-frontend-foundation`
 
 ## Objective
 The React application shell — routing, layouts, auth flow, API client, shared UI components — with working Login, Register, Profile, and User Management pages.
@@ -32,13 +32,13 @@ The React application shell — routing, layouts, auth flow, API client, shared 
 | `client/src/lib/*`, `context/*`, `routes/*`, `layouts/*`, `components/ui/*`, `components/data/*`, `hooks/*`, `constants/*`, `features/auth/*`, `features/users/*`, `pages/auth/*`, `pages/profile/*`, `pages/users/*`, `pages/NotFoundPage.jsx`, tests | `client/src/main.jsx`, `App.jsx`, `client/package.json`, Tailwind/Vite config |
 
 ## Acceptance criteria
-- [ ] Seeded user logs in, reloads the page, and stays logged in; logout returns to `/login`.
-- [ ] Wrong credentials show the server's message; form fields show validation errors.
-- [ ] Each role sees only its menu items; opening a forbidden URL shows an access message.
-- [ ] Admin creates a user, changes a role, and deactivates a user.
-- [ ] Password change works and requires logging in again on other sessions.
-- [ ] Layout works at 375 px width.
-- [ ] `npm test` and `npm run lint` pass.
+- [x] Seeded user logs in, reloads the page, and stays logged in; logout returns to `/login`.
+- [x] Wrong credentials show the server's message; form fields show validation errors.
+- [x] Each role sees only its menu items; opening a forbidden URL shows an access message.
+- [x] Admin creates a user, changes a role, and deactivates a user.
+- [x] Password change works and requires logging in again on other sessions.
+- [x] Layout works at 375 px width.
+- [x] `npm test` and `npm run lint` pass.
 
 ## Testing
 - Client tests: `ProtectedRoute`, `RoleRoute`, `LoginPage` validation and error, `DataTable` states, `Pagination`.

@@ -207,6 +207,7 @@ marketpulse/
 │   │   ├── App.jsx                  # Top-level route tree
 │   │   ├── routes/
 │   │   │   ├── ProtectedRoute.jsx   # Redirects to /login when not authenticated
+│   │   │   ├── GuestRoute.jsx       # Login/Register: sends a logged-in user on to where they were going
 │   │   │   └── RoleRoute.jsx        # Blocks pages the current role cannot open
 │   │   ├── layouts/
 │   │   │   ├── AppLayout.jsx        # Sidebar (role-aware nav), top bar, notification bell
@@ -236,6 +237,7 @@ marketpulse/
 │   │   │   ├── data/                # DataTable, Pagination, SearchInput, SortHeader
 │   │   │   └── charts/              # Recharts wrappers: BarChartCard, PieChartCard, LineChartCard, StatCard
 │   │   ├── context/
+│   │   │   ├── contexts.js          # Context objects (kept apart so provider files export only components)
 │   │   │   ├── AuthContext.jsx      # token, current user, login(), logout()
 │   │   │   ├── SocketContext.jsx    # single Socket.IO connection, live notification events
 │   │   │   └── ToastContext.jsx     # success / error messages
@@ -243,8 +245,10 @@ marketpulse/
 │   │   ├── lib/
 │   │   │   ├── apiClient.js         # Axios instance: base URL, auth header, 401 handling, error normalizing
 │   │   │   ├── queryClient.js       # TanStack Query defaults
+│   │   │   ├── tokenStorage.js      # JWT in localStorage (ADR-07)
+│   │   │   ├── formErrors.js        # Server field errors → React Hook Form
 │   │   │   └── socket.js            # Socket.IO client factory
-│   │   ├── constants/               # roles.js, statuses.js, intent.js (mirror server enums)
+│   │   ├── constants/               # roles.js, navigation.js (page access per role), statuses.js, intent.js
 │   │   ├── utils/                   # formatters (currency, dates), permissions helpers
 │   │   └── styles/index.css         # Tailwind entry
 │   ├── .env.example
@@ -450,7 +454,7 @@ Permission matrix **[Proposed — derived from Spec §5]**:
 | Filters, search, page, sort | URL query string (`useQueryParams`) | Shareable URLs; back button works; search is debounced (`useDebounce`, ~400 ms) |
 | Forms | Feature components + React Hook Form | Inline validation messages; server errors mapped back to fields |
 | Reusable UI | `components/ui`, `components/data`, `components/charts` | No module-specific logic inside |
-| Role-aware navigation | `layouts/AppLayout.jsx`, `routes/RoleRoute.jsx`, `constants/roles.js` | |
+| Role-aware navigation | `layouts/AppLayout.jsx`, `routes/RoleRoute.jsx`, `constants/roles.js`, `constants/navigation.js` | One `PAGE_ACCESS` map drives both the sidebar and `RoleRoute`, so they cannot disagree |
 
 ---
 
