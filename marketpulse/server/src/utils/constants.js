@@ -11,6 +11,8 @@ export const ROLE_VALUES = Object.freeze(Object.values(ROLES));
 
 // bcrypt cost factor for password hashing (docs/architecture.md ADR-07).
 export const BCRYPT_SALT_ROUNDS = 12;
+// Only under NODE_ENV=test, so suites that create many users stay fast.
+export const BCRYPT_TEST_SALT_ROUNDS = 4;
 
 export const COMPANY_SIZES = Object.freeze(['Small', 'Medium', 'Large']);
 // Company size derived from employee count (decisions.md A-02): Small < 50, Medium 50–249, Large ≥ 250.

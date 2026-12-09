@@ -14,18 +14,18 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | Pending |
-| AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | Pending |
+| AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | In progress — API done (Task 03); page in Task 04 |
+| AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | In progress — API done (Task 03); page in Task 04 |
 | AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Pending |
-| AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | In progress — model hashing/hiding done (Task 02); API responses in Task 03 |
-| AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Pending |
+| AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | Done (Tasks 02–03) — no auth/user response contains `password` or `tokenVersion` |
+| AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Done (Task 03) |
 | AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Pending |
-| AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | Pending |
-| AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | Pending |
-| AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | Pending |
-| AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | Pending |
-| AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | Pending |
-| USER-01 | Admin creates, updates, deactivates users and assigns roles | `user.service.js`; `UsersPage` | `users.test.js` — admin allowed, others 403 | 03, 04 | Pending |
+| AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | In progress — auth and users routers protected (Task 03) |
+| AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | In progress — `authorize` and all scope helpers done and tested (Task 03); applied per module from Task 05 |
+| AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | In progress — API done (Task 03); page in Task 04 |
+| AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | In progress — API done (Task 03); page in Task 04 |
+| AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | In progress — same 401 message for both cases (Task 03); page in Task 04 |
+| USER-01 | Admin creates, updates, deactivates users and assigns roles | `user.service.js`; `UsersPage` | `users.test.js` — admin allowed, others 403 | 03, 04 | In progress — API done (Task 03); page in Task 04 |
 
 ## Module 2 — Company and account management (Task 05)
 

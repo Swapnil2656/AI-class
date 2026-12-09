@@ -487,6 +487,7 @@ erDiagram
         string name
         string email UK
         string password "bcrypt hash, select false"
+        string phone
         string role "admin | sales_manager | sales_rep | marketing_manager"
         ObjectId manager FK "sales_rep only"
         boolean isActive
@@ -688,28 +689,28 @@ Error:
 
 ### 5.4 Endpoints
 
-**Status column:** **Spec** = listed in Spec §9 · **Proposed** = needed to satisfy a spec feature but not listed in Spec §9; awaiting approval.
+**Status column:** **Spec** = listed in Spec §9 · **Proposed** = needed to satisfy a spec feature but not listed in Spec §9; awaiting approval · **Approved** = a Proposed endpoint accepted when implemented · *(Task NN)* = implemented and tested in that task.
 Roles: A = Admin, SM = Sales Manager, SR = Sales Rep, MM = Marketing Manager, All = any authenticated user.
 
 #### Auth
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| POST | `/api/auth/register` | Register user | Public | Spec |
-| POST | `/api/auth/login` | Login, returns JWT | Public (rate limited) | Spec |
-| GET | `/api/auth/me` | Current user (restore session on reload) | All | Proposed |
-| PUT | `/api/auth/password` | Change password | All | Proposed |
+| POST | `/api/auth/register` | Register user | Public | Spec *(Task 03)* |
+| POST | `/api/auth/login` | Login, returns JWT | Public (rate limited) | Spec *(Task 03)* |
+| GET | `/api/auth/me` | Current user (restore session on reload) | All | Approved *(Task 03)* |
+| PUT | `/api/auth/password` | Change password | All | Approved *(Task 03)* |
 
 Logout is client-side (discard token) because JWTs are stateless; no endpoint is required.
 
 #### Users
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/users` | List users (SM gets own team for assignment) | A, SM | Spec |
-| POST | `/api/users` | Create user with role | A | Proposed |
-| GET | `/api/users/:id` | User details | A | Proposed |
-| PUT | `/api/users/:id` | Update user, role, manager, active flag | A | Proposed |
-| DELETE | `/api/users/:id` | Deactivate user | A | Proposed |
-| PUT | `/api/users/me` | Update own profile | All | Proposed |
+| GET | `/api/users` | List users (SM gets own team for assignment) | A, SM | Spec *(Task 03)* |
+| POST | `/api/users` | Create user with role | A | Approved *(Task 03)* |
+| GET | `/api/users/:id` | User details | A | Approved *(Task 03)* |
+| PUT | `/api/users/:id` | Update user, role, manager, active flag | A | Approved *(Task 03)* |
+| DELETE | `/api/users/:id` | Deactivate user | A | Approved *(Task 03)* |
+| PUT | `/api/users/me` | Update own profile | All | Approved *(Task 03)* |
 
 #### Companies
 | Method | Endpoint | Purpose | Access | Status |

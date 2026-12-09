@@ -26,7 +26,16 @@ export function validate(schemas) {
         parsed[part] = result.data;
       } else {
         for (const issue of result.error.issues) {
-          details.push({ location: part, field: issue.path.join('.'), message: issue.message });
+          const path = issue.path.join('.');
+          if (issue.code === 'unrecognized_keys') {
+            // Strict schemas: name each unexpected field (e.g. "role" on register).
+            for (const key of issue.keys) {
+              const field = path ? `${path}.${key}` : key;
+              details.push({ location: part, field, message: 'is not allowed' });
+            }
+          } else {
+            details.push({ location: part, field: path, message: issue.message });
+          }
         }
       }
     }

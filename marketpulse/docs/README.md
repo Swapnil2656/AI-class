@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 02 done — API foundation, data models and demo data; no business endpoints yet.** Commands marked *Verified*
+> **Current status: Task 03 done — authentication, roles and user management API; no frontend pages yet.** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -120,6 +120,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 | Server | `npm run dev` (in `server/`, auto-restarts) or `npm start` | http://localhost:5000/api/health | Verified |
 | Demo site | `npx serve demo-site` | http://localhost:3000 | Planned — Task 07 |
 | Seed data | `npm run seed` (in `server/`) — **replaces all data** in `MONGODB_URI`; refuses when `NODE_ENV=production` | — | Verified |
+| API manual tests | Import `docs/postman/MarketPulse.postman_collection.json` and `MarketPulse.local.postman_environment.json`; set `password` to `SEED_DEFAULT_PASSWORD`; run in order | — | Requests verified against the running API (not yet run inside the Postman app) |
 | Server tests | `npm test` / `npm run test:coverage` (in `server/`) | — | Verified |
 | Client tests | `npm test` (in `client/`) | — | Planned — Task 04 |
 
@@ -167,12 +168,13 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 03–13 — build, test, deploy |
+| Requirements analysis | Tasks 04–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
 | Task 00 — decisions approved, wireframes, apps scaffolded | |
 | Task 01 — backend foundation (config, errors, validation, health check, tests) | |
 | Task 02 — nine data models with indexes, demo seed data | |
+| Task 03 — auth (register, login, me, change password), role checks, data scope, user management API, Postman collection | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).
