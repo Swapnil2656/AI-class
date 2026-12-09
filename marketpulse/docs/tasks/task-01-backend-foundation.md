@@ -1,6 +1,6 @@
 # Task 01: Backend Foundation
 
-**Status:** Not started · **Phase:** P1 in [implementation.md](../implementation.md#phase-1--backend-foundation) · **Depends on:** Task 00 · **Branch:** `feat/task-01-backend-foundation`
+**Status:** Done (2026-12-09) · **Phase:** P1 in [implementation.md](../implementation.md#phase-1--backend-foundation) · **Depends on:** Task 00 · **Branch:** `feat/task-01-backend-foundation`
 
 ## Objective
 A running Express server with validated configuration, database connection, security middleware, the standard response envelope, central error handling, and a test harness — no business modules yet.
@@ -29,7 +29,7 @@ A running Express server with validated configuration, database connection, secu
 ## Expected files
 | Create | Modify |
 |---|---|
-| `server/src/app.js`, `server.js`, `config/env.js`, `config/db.js`, `utils/ApiError.js`, `utils/apiResponse.js`, `utils/pagination.js`, `utils/constants.js`, `middleware/validate.js`, `middleware/notFound.js`, `middleware/errorHandler.js`, `middleware/rateLimiters.js`, `routes/index.js`, `tests/setup.js`, `tests/integration/health.test.js`, `tests/integration/errors.test.js`, Jest config | `server/package.json` (scripts, dependencies), `server/.env.example` if needed |
+| `server/src/app.js`, `server.js`, `config/env.js`, `config/db.js`, `utils/ApiError.js`, `utils/apiResponse.js`, `utils/pagination.js`, `utils/constants.js`, `middleware/validate.js`, `middleware/notFound.js`, `middleware/errorHandler.js`, `middleware/rateLimiters.js`, `routes/index.js`, `controllers/health.controller.js`, `utils/logger.js`, `tests/setup/env.js`, `tests/helpers/db.js`, `tests/integration/app.test.js`, `tests/integration/errors.test.js`, `tests/integration/rateLimiters.test.js`, `tests/unit/env.test.js`, `tests/unit/pagination.test.js`, `tests/unit/constants.test.js`, Jest config | `server/package.json` (scripts, dependencies), `server/.env.example` if needed |
 
 ## Acceptance criteria
 - [ ] `npm run dev` starts and logs a successful DB connection.

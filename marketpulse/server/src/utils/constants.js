@@ -1,0 +1,67 @@
+// Single source of truth for enums and score weights (docs/architecture.md R9).
+// The client mirrors these in client/src/constants/ — change both together.
+
+export const ROLES = Object.freeze({
+  ADMIN: 'admin',
+  SALES_MANAGER: 'sales_manager',
+  SALES_REP: 'sales_rep',
+  MARKETING_MANAGER: 'marketing_manager',
+});
+export const ROLE_VALUES = Object.freeze(Object.values(ROLES));
+
+export const COMPANY_SIZES = Object.freeze(['Small', 'Medium', 'Large']);
+// Company size derived from employee count (decisions.md A-02): Small < 50, Medium 50–249, Large ≥ 250.
+export const COMPANY_SIZE_THRESHOLDS = Object.freeze({ MEDIUM_MIN: 50, LARGE_MIN: 250 });
+export const COMPANY_STATUSES = Object.freeze(['Prospect', 'Customer', 'Inactive']);
+
+export const LEAD_STATUSES = Object.freeze([
+  'New',
+  'Contacted',
+  'Qualified',
+  'Proposal',
+  'Negotiation',
+  'Converted',
+  'Lost',
+]);
+export const CLOSED_LEAD_STATUSES = Object.freeze(['Converted', 'Lost']);
+export const LEAD_SOURCES = Object.freeze(['manual', 'website_enquiry']);
+
+export const TASK_STATUSES = Object.freeze(['Pending', 'In Progress', 'Completed', 'Overdue']);
+export const CAMPAIGN_STATUSES = Object.freeze(['Draft', 'Active', 'Completed']);
+
+export const EVENT_TYPES = Object.freeze({
+  HOMEPAGE_VISIT: 'homepage_visit',
+  PRODUCT_PAGE_VISIT: 'product_page_visit',
+  PRICING_PAGE_VISIT: 'pricing_page_visit',
+  BROCHURE_DOWNLOAD: 'brochure_download',
+  CONTACT_FORM_SUBMISSION: 'contact_form_submission',
+  REPEAT_VISIT: 'repeat_visit',
+});
+export const EVENT_TYPE_VALUES = Object.freeze(Object.values(EVENT_TYPES));
+// repeat_visit is derived by the server and must never be accepted from the tracker.
+export const CLIENT_EVENT_TYPES = Object.freeze(
+  EVENT_TYPE_VALUES.filter((type) => type !== EVENT_TYPES.REPEAT_VISIT),
+);
+
+// Spec Module 5 weights.
+export const SCORE_WEIGHTS = Object.freeze({
+  [EVENT_TYPES.HOMEPAGE_VISIT]: 5,
+  [EVENT_TYPES.PRODUCT_PAGE_VISIT]: 10,
+  [EVENT_TYPES.PRICING_PAGE_VISIT]: 20,
+  [EVENT_TYPES.BROCHURE_DOWNLOAD]: 15,
+  [EVENT_TYPES.CONTACT_FORM_SUBMISSION]: 30,
+  [EVENT_TYPES.REPEAT_VISIT]: 10,
+});
+export const MAX_INTENT_SCORE = 100;
+
+export const INTENT_LEVELS = Object.freeze(['Low', 'Medium', 'High']);
+// Spec Module 5: 0–39 Low, 40–69 Medium, 70–100 High.
+export const INTENT_THRESHOLDS = Object.freeze({ MEDIUM_MIN: 40, HIGH_MIN: 70 });
+
+export const NOTIFICATION_TYPES = Object.freeze([
+  'high_intent_company',
+  'lead_assigned',
+  'lead_status_changed',
+  'task_due_soon',
+  'campaign_target_reached',
+]);

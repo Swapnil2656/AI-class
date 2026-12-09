@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 00)
+# Current Project Context — last updated 2026-12-09 (after Task 01)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -108,8 +108,14 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   wireframes; client (Vite 8 + React 19) and server/demo-site folder trees
   scaffolded; ESLint 10 + Prettier 3 in both apps; .env.example files
 
+- Task 01: Express 5 app (helmet, CORS allowlist, JSON limit, morgan), env
+  validation (Zod, process.loadEnvFile), Mongoose connection with
+  sanitizeFilter, ApiError + central errorHandler, validate middleware,
+  pagination, constants, rate limiters, GET /api/health, graceful shutdown;
+  Jest + Supertest + mongodb-memory-server — 35 tests passing
+
 ## Current task
-Task 00 done. Next: Task 01 — backend foundation.
+Task 01 done. Next: Task 02 — data models and seed data.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -117,6 +123,7 @@ Task 00 done. Next: Task 01 — backend foundation.
 - ADR-02 to ADR-14 approved 2026-12-09 — see docs/decisions.md
 - Individual project, no fixed deadline
 - Node.js >= 22.12.0 (dev machine: Node 26.14.0)
+- Every feature on its own branch + PR (D-03, standing rule)
 
 ## Pending
 - Answers to open questions Q-03 to Q-10 (each before its task)
@@ -126,5 +133,5 @@ Task 00 done. Next: Task 01 — backend foundation.
 - None (no code yet)
 
 ## Next action
-Start Task 01 (backend foundation). Start local MongoDB first.
+Start Task 02 (models + seed) on its own branch. Start local MongoDB first.
 ```

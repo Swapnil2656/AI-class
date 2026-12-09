@@ -282,10 +282,13 @@ marketpulse/
 │   │   │   ├── ApiError.js          # Error class with HTTP status + code
 │   │   │   ├── apiResponse.js       # Success envelope helpers
 │   │   │   ├── pagination.js        # page/limit/sort parsing → skip/limit
-│   │   │   └── constants.js         # Roles, statuses, event types, score weights (single source)
+│   │   │   ├── constants.js         # Roles, statuses, event types, score weights (single source)
+│   │   │   └── logger.js            # The only module that writes to the console (silent in tests)
 │   │   └── seed/
 │   │       └── seed.js              # Creates first Admin + demo data (companies, contacts, leads)
 │   ├── tests/
+│   │   ├── setup/env.js             # Fixed fake env values for every test file (Jest setupFiles)
+│   │   ├── helpers/db.js            # useTestDatabase(): in-memory MongoDB per integration file
 │   │   ├── unit/                    # Services: scoring, audience matching, scope helpers
 │   │   └── integration/             # Supertest against app.js with an in-memory MongoDB
 │   ├── .env.example
