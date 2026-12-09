@@ -1,0 +1,156 @@
+# MarketPulse — Requirement Traceability
+
+> Every requirement from the project specification, mapped to where it will be implemented, how it
+> will be tested, and its status. Paths are **planned** (from [architecture.md](./architecture.md))
+> until the task is done; then replace them with the real file names.
+>
+> **Status:** Pending · In progress · Done (verified by a passing test or recorded manual check) · Blocked
+>
+> Server paths are under `server/src/`, test paths under `server/tests/`, client paths under `client/src/`.
+
+---
+
+## Module 1 — Authentication and user management (Task 03, Task 04)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | Pending |
+| AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | Pending |
+| AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Pending |
+| AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | Pending |
+| AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Pending |
+| AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Pending |
+| AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | Pending |
+| AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | Pending |
+| AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | Pending |
+| AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | Pending |
+| AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | Pending |
+| USER-01 | Admin creates, updates, deactivates users and assigns roles | `user.service.js`; `UsersPage` | `users.test.js` — admin allowed, others 403 | 03, 04 | Pending |
+
+## Module 2 — Company and account management (Task 05)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| COMP-01 | Add a company (stored, immediately listed) | `company.service.js` `create`; `CompanyForm` | `integration/companies.test.js` | 05 | Pending |
+| COMP-02 | View all companies | `company.service.js` `list`; `CompaniesPage` | `companies.test.js` | 05 | Pending |
+| COMP-03 | View company details | `getById`; `CompanyDetailsPage` | `companies.test.js` — found, 404, out of scope | 05 | Pending |
+| COMP-04 | Update company | `update` | `companies.test.js` | 05 | Pending |
+| COMP-05 | Delete or archive company | `archive` (soft delete) | `companies.test.js` — archived hidden from list | 05 | Pending |
+| COMP-06 | All spec company fields (name … created at) | `models/Company.js` | `unit/company.model.test.js` | 02 | Pending |
+| COMP-07 | Search by name | `list` `search` param | `companies.test.js` | 05 | Pending |
+| COMP-08 | Filter by industry, location, size, status | `list` filters | `companies.test.js` — each filter | 05 | Pending |
+| COMP-09 | Sort by intent score and by revenue | `list` `sort` whitelist + indexes | `companies.test.js` — order asserted | 05 | Pending |
+| COMP-10 | Server-side pagination | `utils/pagination.js` | `companies.test.js` — `meta` correct | 01, 05 | Pending |
+| COMP-11 | Search debounced in UI | `hooks/useDebounce.js`, `SearchInput` | Client test | 04, 05 | Pending |
+
+## Module 3 — Contact and lead management (Task 06)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| CONT-01 | Add, edit, delete contacts | `contact.service.js`; `ContactsPage` | `integration/contacts.test.js` | 06 | Pending |
+| CONT-02 | View contacts of a company | `list` `companyId`; Company details Contacts tab | `contacts.test.js` | 06 | Pending |
+| CONT-03 | Search contacts | `list` `search` | `contacts.test.js` | 06 | Pending |
+| CONT-04 | Store designation and contact details | `models/Contact.js` | `unit/contact.model.test.js` | 02 | Pending |
+| LEAD-01 | Create a lead linked to a company and a contact | `lead.service.js` `create` | `integration/leads.test.js` — contact from other company → 400 | 06 | Pending |
+| LEAD-02 | Assign leads to sales reps | `create` / `update` `assignedTo` | `leads.test.js` — assign rules per role | 06 | Pending |
+| LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | Pending |
+| LEAD-04 | Update lead status | `update` | `leads.test.js` | 06 | Pending |
+| LEAD-05 | Add notes to leads | `addNote` | `leads.test.js` | 06 | Pending |
+| LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + tasks (Module 8) | `leads.test.js`, `tasks.test.js` | 06, 10 | Pending |
+| LEAD-07 | Track lead conversion | `convertedAt` set on Converted | `leads.test.js` | 06 | Pending |
+| LEAD-08 | Reps see and update only assigned leads | `accessScope.leadScope` | `leads.test.js` — other rep's lead → 404 | 06 | Pending |
+| LEAD-09 | Managers see their team's leads | `accessScope.leadScope` | `leads.test.js` | 06 | Pending |
+
+## Module 4 — Website activity and visitor tracking (Task 07)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| TRK-01 | Demo website: home, product, pricing, about, contact, brochure download | `demo-site/*.html`, `assets/brochure.pdf` | Manual check in browser | 07 | Pending |
+| TRK-02 | Tracking script sends events to the backend | `demo-site/js/tracker.js` | Manual check: requests visible in network tab | 07 | Pending |
+| TRK-03 | Record homepage, product, pricing visits | `activity.service.js` `record` | `integration/activities.test.js` | 07 | Pending |
+| TRK-04 | Record brochure download | `tracker.js` click handler → `record` | `activities.test.js` | 07 | Pending |
+| TRK-05 | Record contact form submission and create a lead | `record` → `lead.service` `createFromEnquiry` | `activities.test.js` — lead and contact created | 07 | Pending |
+| TRK-06 | Detect repeated visits | Server-derived `repeat_visit` | `activities.test.js` — exactly one per new session | 07 | Pending |
+| TRK-07 | Activity fields: company/visitor ID, event type, page, timestamp, session ID, metadata | `models/Activity.js` | `unit/activity.model.test.js` | 02 | Pending |
+| TRK-08 | Visitor associated with a company (simulated identity) | `activity.service.js` `identify` | `activities.test.js` — back-fill earlier events | 07 | Pending |
+| TRK-09 | Activities shown in the company timeline | `GET /api/activities?companyId=`; Activity timeline tab | `activities.test.js` + manual check | 07 | Pending |
+
+## Module 5 — Buying intent scoring (Task 08)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| SCORE-01 | Weights: home 5, product 10, pricing 20, brochure 15, contact 30, repeat 10 | `utils/constants.js` `SCORE_WEIGHTS` | `unit/intentScoring.test.js` | 08 | Pending |
+| SCORE-02 | Score normalized to max 100 | `intentScoring.calculate` cap | `intentScoring.test.js` — multi-session total = 100 | 08 | Pending |
+| SCORE-03 | Low 0–39, Medium 40–69, High 70–100 | `intentScoring.classify` | `intentScoring.test.js` — 39/40/69/70 boundaries | 08 | Pending |
+| SCORE-04 | Spec example (5 events) = 80, High | `calculate` | `intentScoring.test.js` | 08 | Pending |
+| SCORE-05 | Recalculated automatically on new activity | `activity.service` → `recalculate` | `activities.test.js` — score changes after event | 08 | Pending |
+| SCORE-06 | Company intent score updated | `recalculate` writes Company | `intentScoring.test.js` | 08 | Pending |
+| SCORE-07 | Score shown in company list | `IntentBadge` in `CompaniesPage` | Manual check | 08 | Pending |
+| SCORE-08 | Score breakdown in company details | `intentBreakdown`; Intent breakdown tab | `companies.test.js` + manual check | 08 | Pending |
+| SCORE-09 | Sort companies by intent score | See COMP-09 | `companies.test.js` | 05 | Pending |
+| SCORE-10 | Scoring on backend only | No scoring code in `client/` | Code review | 08 | Pending |
+| SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | Pending |
+
+## Module 6 — Marketing campaigns (Task 09)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| CAMP-01 | Create, edit, delete/archive campaigns | `campaign.service.js`; `CampaignsPage`, `CampaignForm` | `integration/campaigns.test.js` | 09 | Pending |
+| CAMP-02 | Campaign fields: name … created by | `models/Campaign.js` | `unit/campaign.model.test.js` | 02 | Pending |
+| CAMP-03 | Define target audience (industry, location, min intent, size) | `campaignTargeting.buildAudienceFilter` | `unit/campaignTargeting.test.js` — spec example | 09 | Pending |
+| CAMP-04 | Select companies for a campaign | `addAccounts`; Audience tab | `campaigns.test.js` — no duplicates | 09 | Pending |
+| CAMP-05 | View companies in a campaign | `listAccounts` | `campaigns.test.js` | 09 | Pending |
+| CAMP-06 | Track campaign status (Draft, Active, Completed) | `update` status | `campaigns.test.js` | 09 | Pending |
+| CAMP-07 | Analytics: targeted companies, contacts, enquiries, converted leads, conversion rate | `campaignAnalytics.service.js` | `unit/campaignAnalytics.test.js` — fixture values | 09 | Pending |
+| CAMP-08 | Only marketing roles manage campaigns | `authorize` on campaign routes | `campaigns.test.js` — Sales Rep 403 | 09 | Pending |
+
+## Module 7 — Analytics dashboard (Task 11)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| DASH-01 | Metrics: total companies, contacts, leads | `analytics.service.getDashboard` | `integration/analytics.test.js` | 11 | Pending |
+| DASH-02 | High-intent accounts, active campaigns | `getDashboard` | `analytics.test.js` | 11 | Pending |
+| DASH-03 | Converted leads, conversion rate | `getDashboard` | `analytics.test.js` | 11 | Pending |
+| DASH-04 | Revenue pipeline | `getDashboard` (`estimatedValue` sum) | `analytics.test.js` | 11 | Pending |
+| DASH-05 | Charts: leads by status, companies by industry, monthly leads | Aggregations + chart components | `analytics.test.js` — empty months = 0 | 11 | Pending |
+| DASH-06 | Charts: campaign performance, high-intent companies, rep performance | Aggregations + chart components | `analytics.test.js` | 11 | Pending |
+| DASH-07 | Data from backend APIs and real records; nothing hard-coded | `GET /api/analytics/dashboard` | `analytics.test.js` + code review | 11 | Pending |
+| DASH-08 | Updates when records change | Query invalidation after mutations | Manual check | 11 | Pending |
+| DASH-09 | Users only see data they may access | Scope filters in every pipeline | `analytics.test.js` — rep sees own numbers | 11 | Pending |
+| DASH-10 | Aggregation pipelines used | `analytics.service.js` | Code review | 11 | Pending |
+
+## Module 8 — Tasks and notifications (Task 10)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| TASK-01 | Create tasks and assign to users | `task.service.js`; `TasksPage` | `integration/tasks.test.js` | 10 | Pending |
+| TASK-02 | Link tasks to companies or leads | `models/Task.js` refs | `tasks.test.js` — out-of-scope link rejected | 10 | Pending |
+| TASK-03 | Due dates, status updates, mark completed | `update`, `completedAt` | `tasks.test.js` | 10 | Pending |
+| TASK-04 | View pending and overdue tasks | `list` `view` param | `tasks.test.js` | 10 | Pending |
+| TASK-05 | Statuses Pending, In Progress, Completed, Overdue | `constants.js`; reminder job sets Overdue | `unit/taskReminders.test.js` | 10 | Pending |
+| NOTIF-01 | Notify: high-intent company identified | `intentScoring` → `notification.service` | `integration/notifications.test.js` | 10 | Pending |
+| NOTIF-02 | Notify: new lead assigned | `lead.service` → `notify` | `notifications.test.js` | 10 | Pending |
+| NOTIF-03 | Notify: task approaching due date | `jobs/taskReminders.job.js` | `taskReminders.test.js` — sent once | 10 | Pending |
+| NOTIF-04 | Notify: lead status changed | `lead.service` → `notify` | `notifications.test.js` | 10 | Pending |
+| NOTIF-05 | Notify: campaign reached its target | `campaignAnalytics.checkTargetReached` | `notifications.test.js` | 10 | Pending |
+| NOTIF-06 | Real-time delivery with Socket.IO | `sockets/index.js`; `SocketContext` | `integration/socket.test.js` — auth + room | 10 | Pending |
+| NOTIF-07 | Notifications stored in MongoDB; history viewable | `models/Notification.js`; `NotificationsPage` | `notifications.test.js` | 10 | Pending |
+
+## Non-functional requirements (Spec §10, §11)
+
+| ID | Requirement | Implementation | Test | Task | Status |
+|---|---|---|---|---|---|
+| NFR-01 | Centralized error handling, correct status codes | `middleware/errorHandler.js`, `utils/ApiError.js` | `integration/errors.test.js` | 01 | Pending |
+| NFR-02 | Backend input validation | `middleware/validate.js`, `validators/*` | 400 cases in every integration test | 01–11 | Pending |
+| NFR-03 | Validate MongoDB ObjectIds; handle missing records | `validate` params; 404 in services | 400 and 404 cases per route | 01–11 | Pending |
+| NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | Response-shape assertions | 03–11 | Pending |
+| NFR-05 | Secrets in environment variables | `config/env.js`, `.env.example` | Task 12 secret check | 00, 12 | Pending |
+| NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | Index check in Task 02 | 01, 02 | Pending |
+| NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | Pending |
+| NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | Pending |
+| NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | Pending |
+| NFR-10 | Reusable UI components | `components/ui`, `components/data`, `components/charts` | Code review | 04 | Pending |
+
+## Deliverables (Spec §15)
+
+Tracked in [implementation.md §6](./implementation.md#6-deliverables-checklist).
