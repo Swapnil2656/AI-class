@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 05 done — company management (API + Companies and Company Details pages); contacts and leads next (Task 06).** Commands marked *Verified*
+> **Current status: Task 06 done — contacts and the lead pipeline (API + Contacts, Leads and Lead Details pages, Company Details tabs); activity tracking next (Task 07).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -44,7 +44,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 |---|---|---|---|
 | 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
 | 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
-| 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Pending |
+| 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Task 06; follow-up tasks in Task 10) |
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Pending |
 | 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Pending |
 | 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Pending |
@@ -168,7 +168,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 06–13 — build, test, deploy |
+| Requirements analysis | Tasks 07–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
@@ -178,5 +178,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 03 — auth (register, login, me, change password), role checks, data scope, user management API, Postman collection | |
 | Task 04 — React app shell, role-aware navigation, UI kit, Login/Register/Profile/Users pages | |
 | Task 05 — companies API (CRUD, archive, prefix search, filters, sorts, pagination, scoped filter values) and Companies / Company Details pages | |
+| Task 06 — contacts and leads API (scoped CRUD, assignment rules, notes, conversion date) and Contacts / Leads / Lead Details pages with Company Details tabs | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

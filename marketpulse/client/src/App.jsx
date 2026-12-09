@@ -15,6 +15,7 @@ const CompaniesPage = lazy(() => import('./pages/companies/CompaniesPage.jsx'));
 const CompanyDetailsPage = lazy(() => import('./pages/companies/CompanyDetailsPage.jsx'));
 const ContactsPage = lazy(() => import('./pages/contacts/ContactsPage.jsx'));
 const LeadsPage = lazy(() => import('./pages/leads/LeadsPage.jsx'));
+const LeadDetailsPage = lazy(() => import('./pages/leads/LeadDetailsPage.jsx'));
 const CampaignsPage = lazy(() => import('./pages/campaigns/CampaignsPage.jsx'));
 const CampaignDetailsPage = lazy(() => import('./pages/campaigns/CampaignDetailsPage.jsx'));
 const TasksPage = lazy(() => import('./pages/tasks/TasksPage.jsx'));
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/contacts" element={<ContactsPage />} />
             <Route element={<RoleRoute page="leads" />}>
               <Route path="/leads" element={<LeadsPage />} />
+              <Route path="/leads/:id" element={<LeadDetailsPage />} />
             </Route>
             <Route element={<RoleRoute page="campaigns" />}>
               <Route path="/campaigns" element={<CampaignsPage />} />

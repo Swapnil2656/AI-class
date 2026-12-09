@@ -47,19 +47,19 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| CONT-01 | Add, edit, delete contacts | `contact.service.js`; `ContactsPage` | `integration/contacts.test.js` | 06 | Pending |
-| CONT-02 | View contacts of a company | `list` `companyId`; Company details Contacts tab | `contacts.test.js` | 06 | Pending |
-| CONT-03 | Search contacts | `list` `search` | `contacts.test.js` | 06 | Pending |
+| CONT-01 | Add, edit, delete contacts | `contact.service.js`; `ContactsPage` | `integration/contacts.test.js` | 06 | Done (Task 06) |
+| CONT-02 | View contacts of a company | `list` `companyId`; Company details Contacts tab | `contacts.test.js` | 06 | Done (Task 06) |
+| CONT-03 | Search contacts | `list` `search` (prefix on first name, last name, email) | `contacts.test.js` | 06 | Done (Task 06) |
 | CONT-04 | Store designation and contact details | `models/Contact.js` | `unit/contact.model.test.js` | 02 | Done (Task 02) |
-| LEAD-01 | Create a lead linked to a company and a contact | `lead.service.js` `create` | `integration/leads.test.js` — contact from other company → 400 | 06 | Pending |
-| LEAD-02 | Assign leads to sales reps | `create` / `update` `assignedTo` | `leads.test.js` — assign rules per role | 06 | Pending |
-| LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | In progress — enum and model done (Task 02); status changes via API in Task 06 |
-| LEAD-04 | Update lead status | `update` | `leads.test.js` | 06 | Pending |
-| LEAD-05 | Add notes to leads | `addNote` | `leads.test.js` | 06 | Pending |
-| LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + tasks (Module 8) | `leads.test.js`, `tasks.test.js` | 06, 10 | Pending |
-| LEAD-07 | Track lead conversion | `convertedAt` set on Converted | `leads.test.js` | 06 | Pending |
-| LEAD-08 | Reps see and update only assigned leads | `accessScope.leadScope` | `leads.test.js` — other rep's lead → 404 | 06 | Pending |
-| LEAD-09 | Managers see their team's leads | `accessScope.leadScope` | `leads.test.js` | 06 | Pending |
+| LEAD-01 | Create a lead linked to a company and a contact | `lead.service.js` `create` | `integration/leads.test.js` — contact from other company → 400 | 06 | Done (Task 06) |
+| LEAD-02 | Assign leads to sales reps | `create` / `update` `assignedTo` | `leads.test.js` — assign rules per role | 06 | Done (Task 06) |
+| LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | Done (Tasks 02, 06) |
+| LEAD-04 | Update lead status | `update` | `leads.test.js` | 06 | Done (Task 06) |
+| LEAD-05 | Add notes to leads | `addNote` | `leads.test.js` | 06 | Done (Task 06) |
+| LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + tasks (Module 8) | `leads.test.js`, `tasks.test.js` | 06, 10 | In progress — `nextFollowUpAt` set and shown (Task 06); follow-up tasks in Task 10 |
+| LEAD-07 | Track lead conversion | `convertedAt` set on Converted | `leads.test.js` | 06 | Done (Task 06) |
+| LEAD-08 | Reps see and update only assigned leads | `accessScope.leadScope` | `leads.test.js` — other rep's lead → 404 | 06 | Done (Task 06) |
+| LEAD-09 | Managers see their team's leads | `accessScope.leadScope` | `leads.test.js` | 06 | Done (Task 06) |
 
 ## Module 4 — Website activity and visitor tracking (Task 07)
 

@@ -4,11 +4,12 @@ import * as companiesApi from './companies.api.js';
 // Every companies query starts with this key, so one invalidation refreshes lists, details and filters.
 const companiesKey = ['companies'];
 
-export function useCompanies(params) {
+export function useCompanies(params, options = {}) {
   return useQuery({
     queryKey: [...companiesKey, 'list', params],
     queryFn: () => companiesApi.listCompanies(params),
     placeholderData: keepPreviousData,
+    ...options,
   });
 }
 

@@ -4,6 +4,25 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   year: 'numeric',
 });
 
+const dateTimeFormat = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
+
+const toDate = (value) => {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+export function formatDateTime(value) {
+  const date = toDate(value);
+  return date ? dateTimeFormat.format(date) : '—';
+}
+
 export function formatDate(value) {
   if (!value) return '—';
   const date = new Date(value);

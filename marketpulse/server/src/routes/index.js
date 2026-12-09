@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { getHealth } from '../controllers/health.controller.js';
 import authRoutes from './auth.routes.js';
 import companyRoutes from './company.routes.js';
+import contactRoutes from './contact.routes.js';
+import leadRoutes from './lead.routes.js';
 import userRoutes from './user.routes.js';
 
 // Mounts every module router under /api. Module routers are added task by task.
@@ -11,5 +13,7 @@ router.get('/health', getHealth);
 router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
 router.use('/companies', companyRoutes);
+router.use('/contacts', contactRoutes);
+router.use('/leads', leadRoutes);
 
 export default router;

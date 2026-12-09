@@ -1,6 +1,6 @@
 # Task 06: Contacts and Leads
 
-**Status:** Not started · **Phase:** P6 in [implementation.md](../implementation.md#phase-6--contacts-and-leads) · **Depends on:** Task 05 · **Branch:** `feat/task-06-contacts-leads`
+**Status:** Done (2026-12-10) · **Phase:** P6 in [implementation.md](../implementation.md#phase-6--contacts-and-leads) · **Depends on:** Task 05 · **Branch:** committed directly to `main` (D-03 revised)
 
 ## Objective
 Contact management and the seven-stage lead pipeline with assignment, notes, follow-up dates, and conversion tracking (Spec Module 3).
@@ -30,12 +30,12 @@ Contact management and the seven-stage lead pipeline with assignment, notes, fol
 | `validators/contact.validator.js`, `validators/lead.validator.js`, `services/contact.service.js`, `services/lead.service.js`, controllers, routes, `integration/contacts.test.js`, `integration/leads.test.js`, `client/src/features/contacts/*`, `features/leads/*`, `pages/contacts/*`, `pages/leads/*` | `routes/index.js`, `App.jsx`, `pages/companies/CompanyDetailsPage.jsx` |
 
 ## Acceptance criteria
-- [ ] Reps view and update only their assigned leads; another rep's lead → 404.
-- [ ] Sales Managers see their team's leads and unassigned leads; Marketing Manager → 403 on leads.
-- [ ] Contact from another company → 400; duplicate contact → 409.
-- [ ] Converting a lead sets `convertedAt`.
-- [ ] Notes show author and time.
-- [ ] Postman requests added; `npm test` and `npm run lint` pass.
+- [x] Reps view and update only their assigned leads; another rep's lead → 404.
+- [x] Sales Managers see their team's leads and unassigned leads; Marketing Manager → 403 on leads.
+- [x] Contact from another company → 400; duplicate contact → 409.
+- [x] Converting a lead sets `convertedAt`.
+- [x] Notes show author and time.
+- [x] Postman requests added; `npm test` and `npm run lint` pass.
 
 ## Testing
 - `integration/contacts.test.js`, `integration/leads.test.js` — every role and each rule above.

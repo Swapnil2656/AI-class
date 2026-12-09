@@ -729,21 +729,21 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Contacts
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/contacts` | List; `companyId`, `search`, pagination | All (scoped) | Spec |
-| POST | `/api/contacts` | Create contact | A, SM, SR (scoped) | Spec |
-| GET | `/api/contacts/:id` | Contact details | All (scoped) | Proposed |
-| PUT | `/api/contacts/:id` | Update contact | A, SM, SR (scoped) | Proposed |
-| DELETE | `/api/contacts/:id` | Delete contact | A, SM | Proposed |
+| GET | `/api/contacts` | List; `companyId`, `search` (case-insensitive prefix on first name, last name or email), `sort` (`lastName`, `firstName`, `createdAt`), pagination | All (scoped) | Spec *(Task 06)* |
+| POST | `/api/contacts` | Create contact; company outside the user's scope → 400; duplicate `(company, email)` → 409 | A, SM, SR (scoped) | Spec *(Task 06)* |
+| GET | `/api/contacts/:id` | Contact details | All (scoped) | Approved *(Task 06)* |
+| PUT | `/api/contacts/:id` | Update contact (company cannot change) | A, SM, SR (scoped) | Approved *(Task 06)* |
+| DELETE | `/api/contacts/:id` | Delete contact; its leads keep going with no contact | A, SM | Approved *(Task 06)* |
 
 #### Leads
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/leads` | List; `status`, `assignedTo`, `companyId`, pagination | A, SM, SR (scoped) | Spec |
-| POST | `/api/leads` | Create lead | A, SM, SR (scoped) | Spec |
-| PUT | `/api/leads/:id` | Update status, assignee, value, follow-up date | A, SM, SR (scoped) | Spec |
-| GET | `/api/leads/:id` | Lead details with notes | A, SM, SR (scoped) | Proposed |
-| DELETE | `/api/leads/:id` | Delete lead | A, SM | Proposed |
-| POST | `/api/leads/:id/notes` | Add a note / interaction | A, SM, SR (scoped) | Proposed |
+| GET | `/api/leads` | List; `status`, `assignedTo` (user id or `unassigned`), `companyId`, `sort` (`createdAt`, `estimatedValue`, `nextFollowUpAt`, `title`), pagination; notes omitted | A, SM, SR (scoped) | Spec *(Task 06)* |
+| POST | `/api/leads` | Create lead; contact must belong to the company → else 400; a rep's lead is assigned to the rep | A, SM, SR (scoped) | Spec *(Task 06)* |
+| PUT | `/api/leads/:id` | Update status, assignee, value, follow-up date (company cannot change); invalid assignee → 400 | A, SM, SR (scoped) | Spec *(Task 06)* |
+| GET | `/api/leads/:id` | Lead details with notes and their authors | A, SM, SR (scoped) | Approved *(Task 06)* |
+| DELETE | `/api/leads/:id` | Delete lead | A, SM | Approved *(Task 06)* |
+| POST | `/api/leads/:id/notes` | Add a note / interaction (201, returns the lead) | A, SM, SR (scoped) | Approved *(Task 06)* |
 
 #### Activities
 | Method | Endpoint | Purpose | Access | Status |

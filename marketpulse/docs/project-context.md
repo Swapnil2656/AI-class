@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 05)
+# Current Project Context — last updated 2026-12-10 (after Task 06)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -141,8 +141,16 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   role-aware actions) and CompanyDetailsPage (info panel, tabs, intent
   breakdown); Tabs UI component — 185 server tests, 52 client tests
 
+- Task 06: /api/contacts (scoped list with prefix search, CRUD, 409 on
+  duplicate email per company, delete unlinks leads) and /api/leads (leadScope,
+  status/assignee/company filters incl. assignedTo=unassigned, assignment rules
+  per role, contact must match company, convertedAt, notes, delete A+SM;
+  notifyLeadChanges stub for Task 10); ContactsPage, LeadsPage ("My leads"
+  for reps), LeadDetailsPage (edit form, notes timeline), CompanyPicker,
+  Company Details Contacts/Leads tabs — 230 server tests, 68 client tests
+
 ## Current task
-Task 05 done. Next: Task 06 — contacts and leads.
+Task 06 done. Next: Task 07 — demo website and activity tracking.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -152,14 +160,17 @@ Task 05 done. Next: Task 06 — contacts and leads.
 - Node.js >= 22.12.0 (dev machine: Node 26.14.0)
 - Commit each task directly to main and push; no branches or PRs (D-03 revised)
 - Q-06 Admin-only archive; Q-07 prefix search; Q-09 GET /companies/filters
+- Task 06: contact delete unlinks leads; company fixed after creation;
+  invalid assignee → 400; rep's new lead assigned to the rep
 
 ## Pending
 - Answers to open questions Q-03 to Q-05, Q-08, Q-10 (each before its task)
-- Tasks 06–13 (Task 14 optional)
+- Tasks 07–13 (Task 14 optional)
+- Follow-up tasks for leads (LEAD-06) and lead notifications — Task 10
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Start Task 06 (contacts and leads) on main. Read its task file for any open questions first.
+Start Task 07 (demo website and activity tracking) on main. Read its task file for any open questions first.
 ```

@@ -3,6 +3,7 @@ import { Company, User } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ROLES } from '../utils/constants.js';
 import { normalizeDomain } from '../utils/domain.js';
+import { escapeRegex } from '../utils/regex.js';
 import { buildMeta, parsePagination } from '../utils/pagination.js';
 import { COMPANY_SORT_FIELDS } from '../validators/company.validator.js';
 import { companyScope } from './accessScope.service.js';
@@ -11,8 +12,6 @@ import { companyScope } from './accessScope.service.js';
 const LIST_FIELDS =
   'name website domain industry location employeeCount annualRevenue size status intentScore intentLevel assignedTo lastActivityAt createdAt';
 const ASSIGNEE_FIELDS = 'name email';
-
-const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const duplicateDomain = () =>
   ApiError.conflict('A company with this website domain already exists', [

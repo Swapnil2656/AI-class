@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Button } from '../../components/ui/Button.jsx';
@@ -18,6 +18,9 @@ import { CompanyFormModal } from '../../features/companies/components/CompanyFor
 import { IntentBadge } from '../../features/companies/components/IntentBadge.jsx';
 import { useArchiveCompany, useCompany } from '../../features/companies/companies.hooks.js';
 import { useUsers } from '../../features/users/users.hooks.js';
+import { ContactsList } from '../../features/contacts/components/ContactsList.jsx';
+import { LeadsList } from '../../features/leads/components/LeadsList.jsx';
+import { useLocalParams } from '../../hooks/useLocalParams.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useQueryParams } from '../../hooks/useQueryParams.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -118,6 +121,9 @@ export default function CompanyDetailsPage() {
   const [params, setParams] = useQueryParams({ tab: 'contacts' });
   const [isEditing, setIsEditing] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
+  // Each tab's search, filters and page stay in local state so they do not take over the URL.
+  const [contactParams, setContactParams] = useLocalParams();
+  const [leadParams, setLeadParams] = useLocalParams();
 
   const canManage = canManageCompanies(user.role);
   const companyQuery = useCompany(id);
@@ -126,6 +132,12 @@ export default function CompanyDetailsPage() {
     { enabled: canManage },
   );
   const archive = useArchiveCompany();
+  // Stable identity: the form modals reset whenever their `company` prop changes.
+  const { _id: companyId, name: companyName } = companyQuery.data ?? {};
+  const companyRef = useMemo(
+    () => (companyId ? { _id: companyId, name: companyName } : undefined),
+    [companyId, companyName],
+  );
 
   if (companyQuery.isPending) {
     return (
@@ -169,11 +181,17 @@ export default function CompanyDetailsPage() {
   };
 
   const tabs = [
-    { id: 'contacts', label: 'Contacts', content: comingSoon('Contacts', '06') },
+    {
+      id: 'contacts',
+      label: 'Contacts',
+      content: (
+        <ContactsList params={contactParams} setParams={setContactParams} company={companyRef} />
+      ),
+    },
     canAccessPage(user.role, 'leads') && {
       id: 'leads',
       label: 'Leads',
-      content: comingSoon('Leads', '06'),
+      content: <LeadsList params={leadParams} setParams={setLeadParams} company={companyRef} />,
     },
     { id: 'activity', label: 'Activity', content: comingSoon('Activity timeline', '07') },
     { id: 'intent', label: 'Intent breakdown', content: <IntentPanel company={company} /> },
