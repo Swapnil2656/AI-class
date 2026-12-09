@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-09 (after Task 03)
+# Current Project Context — last updated 2026-12-09 (after Task 04)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -127,8 +127,15 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   operators wrapped in mongoose.trusted); Postman collection in
   docs/postman — 148 tests passing
 
+- Task 04: client shell — BrowserRouter + TanStack Query + Toast + Auth
+  providers; apiClient (unwraps envelope, ApiRequestError, 401 → logout);
+  ProtectedRoute / GuestRoute / RoleRoute driven by constants/navigation.js;
+  AppLayout (off-canvas sidebar < 1024 px); UI kit + DataTable/Pagination/
+  SearchInput/SortHeader/FilterBar; Login, Register, Profile, Users pages;
+  placeholder pages for Tasks 05–11 — 37 client tests, 148 server tests
+
 ## Current task
-Task 03 done. Next: Task 04 — frontend foundation.
+Task 04 done. Next: Task 05 — companies.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -146,5 +153,5 @@ Task 03 done. Next: Task 04 — frontend foundation.
 - None (no code yet)
 
 ## Next action
-Start Task 04 (frontend foundation) on its own branch.
+Start Task 05 (companies) on its own branch. Answer Q-06 (can Sales Managers archive?), Q-07 (search method) and Q-09 (filters endpoint) first.
 ```

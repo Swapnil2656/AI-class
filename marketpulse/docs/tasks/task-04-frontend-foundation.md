@@ -1,6 +1,6 @@
 # Task 04: Frontend Foundation
 
-**Status:** Not started · **Phase:** P4 in [implementation.md](../implementation.md#phase-4--frontend-foundation) · **Depends on:** Task 03 · **Branch:** `feat/task-04-frontend-foundation`
+**Status:** Done (2026-12-09) · **Phase:** P4 in [implementation.md](../implementation.md#phase-4--frontend-foundation) · **Depends on:** Task 03 · **Branch:** `feat/task-04-frontend-foundation`
 
 ## Objective
 The React application shell — routing, layouts, auth flow, API client, shared UI components — with working Login, Register, Profile, and User Management pages.

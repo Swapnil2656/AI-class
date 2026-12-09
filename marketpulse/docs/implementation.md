@@ -295,18 +295,18 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 **Depends on:** P3. Reference: Arch §2 (client tree), §3.7, ADR-03, ADR-04.
 
 #### Tasks
-- [ ] **Dependencies:** `react-router-dom`, `axios`, `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `recharts`, `socket.io-client`, Tailwind CSS. Dev: `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom`.
-- [ ] `lib/apiClient.js` — Axios instance with `baseURL = VITE_API_URL`; request interceptor adds `Authorization`; response interceptor unwraps `data`, normalizes errors to `{ status, code, message, details }`, and on 401 clears auth and redirects to `/login`.
-- [ ] `lib/queryClient.js` — sensible defaults (`staleTime` ~30 s, `retry: 1`, no retry on 4xx).
-- [ ] `context/AuthContext.jsx` — `token`, `user`, `login()`, `logout()`, `isLoading`; on load, if a token exists, call `GET /api/auth/me` before rendering protected routes.
-- [ ] `context/ToastContext.jsx` + `components/ui/Toast.jsx` — `toast.success()`, `toast.error()`.
-- [ ] `routes/ProtectedRoute.jsx` and `routes/RoleRoute.jsx` (uses `constants/roles.js`).
-- [ ] `layouts/AuthLayout.jsx`, `layouts/AppLayout.jsx` — responsive sidebar (collapses on mobile), role-filtered nav items, user menu with logout, notification bell placeholder.
-- [ ] `App.jsx` — route tree for every page in Spec §7, lazy-loaded pages, `NotFoundPage`.
-- [ ] **UI kit** (`components/ui/`): `Button`, `Input`, `Select`, `Textarea`, `FormField` (label + error), `Modal`, `ConfirmDialog`, `Badge`, `Spinner`, `EmptyState`, `ErrorState`, `PageHeader`.
-- [ ] **Data components** (`components/data/`): `DataTable` (columns config, loading skeleton, empty state, row click), `Pagination`, `SearchInput` (debounced via `hooks/useDebounce`), `SortHeader`, `FilterBar`.
-- [ ] `hooks/useQueryParams.js` — read/write list filters to the URL.
-- [ ] Pages: `LoginPage`, `RegisterPage`, `ProfilePage` (edit profile + change password), `UsersPage` (admin: table, create/edit modal, role select, deactivate confirm).
+- [x] **Dependencies:** `react-router-dom`, `axios`, `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `recharts`, `socket.io-client`, Tailwind CSS. Dev: `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom`. *(Task 04: `react-router` 8 instead of `react-router-dom` (now only a re-export); `recharts` and `socket.io-client` deferred to Tasks 11 and 10; `@testing-library/jest-dom` added.)*
+- [x] `lib/apiClient.js` — Axios instance with `baseURL = VITE_API_URL`; request interceptor adds `Authorization`; response interceptor unwraps `data`, normalizes errors to `{ status, code, message, details }`, and on 401 clears auth and redirects to `/login`.
+- [x] `lib/queryClient.js` — sensible defaults (`staleTime` ~30 s, `retry: 1`, no retry on 4xx).
+- [x] `context/AuthContext.jsx` — `token`, `user`, `login()`, `logout()`, `isLoading`; on load, if a token exists, call `GET /api/auth/me` before rendering protected routes.
+- [x] `context/ToastContext.jsx` + `components/ui/Toast.jsx` — `toast.success()`, `toast.error()`.
+- [x] `routes/ProtectedRoute.jsx` and `routes/RoleRoute.jsx` (uses `constants/roles.js`).
+- [x] `layouts/AuthLayout.jsx`, `layouts/AppLayout.jsx` — responsive sidebar (collapses on mobile), role-filtered nav items, user menu with logout, notification bell placeholder.
+- [x] `App.jsx` — route tree for every page in Spec §7, lazy-loaded pages, `NotFoundPage`.
+- [x] **UI kit** (`components/ui/`): `Button`, `Input`, `Select`, `Textarea`, `FormField` (label + error), `Modal`, `ConfirmDialog`, `Badge`, `Spinner`, `EmptyState`, `ErrorState`, `PageHeader`.
+- [x] **Data components** (`components/data/`): `DataTable` (columns config, loading skeleton, empty state, row click), `Pagination`, `SearchInput` (debounced via `hooks/useDebounce`), `SortHeader`, `FilterBar`.
+- [x] `hooks/useQueryParams.js` — read/write list filters to the URL.
+- [x] Pages: `LoginPage`, `RegisterPage`, `ProfilePage` (edit profile + change password), `UsersPage` (admin: table, create/edit modal, role select, deactivate confirm).
 
 #### Tests
 - `ProtectedRoute` redirects when logged out; `RoleRoute` blocks wrong role.

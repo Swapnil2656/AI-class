@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 03 done — authentication, roles and user management API; no frontend pages yet.** Commands marked *Verified*
+> **Current status: Task 04 done — app shell, login/register, profile and user management pages; business modules from Task 05.** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -74,7 +74,7 @@ Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural
 
 ```
 marketpulse/
-├── client/      React single-page app (Vite starter — features from Task 04)
+├── client/      React single-page app (Vite, Tailwind, React Router, TanStack Query)
 ├── server/      Express API, Socket.IO, scheduled jobs (empty tree — code from Task 01)
 ├── demo-site/   Fictional ERP vendor website with tracking script (empty tree — Task 07)
 ├── docs/        All project documentation (this folder)
@@ -113,7 +113,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 
 | App | Command | URL | Status |
 |---|---|---|---|
-| Client | `npm run dev` (in `client/`) | http://localhost:5173 | Verified (Vite starter page) |
+| Client | `npm run dev` (in `client/`; needs the API running) | http://localhost:5173 | Verified |
 | Client build | `npm run build` (in `client/`) | — | Verified |
 | Lint | `npm run lint` (in `server/` and `client/`) | — | Verified |
 | Format | `npm run format` / `npm run format:check` (both apps) | — | Verified |
@@ -122,7 +122,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 | Seed data | `npm run seed` (in `server/`) — **replaces all data** in `MONGODB_URI`; refuses when `NODE_ENV=production` | — | Verified |
 | API manual tests | Import `docs/postman/MarketPulse.postman_collection.json` and `MarketPulse.local.postman_environment.json`; set `password` to `SEED_DEFAULT_PASSWORD`; run in order | — | Requests verified against the running API (not yet run inside the Postman app) |
 | Server tests | `npm test` / `npm run test:coverage` (in `server/`) | — | Verified |
-| Client tests | `npm test` (in `client/`) | — | Planned — Task 04 |
+| Client tests | `npm test` (in `client/`, Vitest) | — | Verified |
 
 ## 11. API overview
 
@@ -168,7 +168,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 04–13 — build, test, deploy |
+| Requirements analysis | Tasks 05–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
@@ -176,5 +176,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 01 — backend foundation (config, errors, validation, health check, tests) | |
 | Task 02 — nine data models with indexes, demo seed data | |
 | Task 03 — auth (register, login, me, change password), role checks, data scope, user management API, Postman collection | |
+| Task 04 — React app shell, role-aware navigation, UI kit, Login/Register/Profile/Users pages | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).
