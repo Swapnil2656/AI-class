@@ -585,6 +585,7 @@ erDiagram
         string entityType
         ObjectId entityId
         boolean read
+        date readAt
         string dedupeKey UK "sparse"
     }
 ```

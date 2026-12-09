@@ -9,6 +9,9 @@ export const ROLES = Object.freeze({
 });
 export const ROLE_VALUES = Object.freeze(Object.values(ROLES));
 
+// bcrypt cost factor for password hashing (docs/architecture.md ADR-07).
+export const BCRYPT_SALT_ROUNDS = 12;
+
 export const COMPANY_SIZES = Object.freeze(['Small', 'Medium', 'Large']);
 // Company size derived from employee count (decisions.md A-02): Small < 50, Medium 50–249, Large ≥ 250.
 export const COMPANY_SIZE_THRESHOLDS = Object.freeze({ MEDIUM_MIN: 50, LARGE_MIN: 250 });
@@ -57,6 +60,9 @@ export const MAX_INTENT_SCORE = 100;
 export const INTENT_LEVELS = Object.freeze(['Low', 'Medium', 'High']);
 // Spec Module 5: 0–39 Low, 40–69 Medium, 70–100 High.
 export const INTENT_THRESHOLDS = Object.freeze({ MEDIUM_MIN: 40, HIGH_MIN: 70 });
+
+// Records a notification can link to (Notification.entityType).
+export const NOTIFICATION_ENTITY_TYPES = Object.freeze(['company', 'lead', 'task', 'campaign']);
 
 export const NOTIFICATION_TYPES = Object.freeze([
   'high_intent_company',

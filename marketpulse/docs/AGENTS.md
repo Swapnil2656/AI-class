@@ -133,6 +133,6 @@ Never write "tests pass" unless you ran them and saw them pass.
 | Test | `npm test` ✔, `npm run test:coverage` ✔ | `npm test` *(Task 04)* |
 | Lint | `npm run lint` ✔ | `npm run lint` ✔ |
 | Format | `npm run format` / `format:check` ✔ | `npm run format` / `format:check` ✔ |
-| Seed data | `npm run seed` *(Task 02)* | — |
+| Seed data | `npm run seed` ✔ (replaces all data) | — |
 
-✔ = verified (Tasks 00–01). Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.
+✔ = verified (Tasks 00–02). Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.

@@ -17,7 +17,7 @@
 | AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | Pending |
 | AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | Pending |
 | AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Pending |
-| AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | Pending |
+| AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | In progress — model hashing/hiding done (Task 02); API responses in Task 03 |
 | AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Pending |
 | AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Pending |
 | AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | Pending |
@@ -36,7 +36,7 @@
 | COMP-03 | View company details | `getById`; `CompanyDetailsPage` | `companies.test.js` — found, 404, out of scope | 05 | Pending |
 | COMP-04 | Update company | `update` | `companies.test.js` | 05 | Pending |
 | COMP-05 | Delete or archive company | `archive` (soft delete) | `companies.test.js` — archived hidden from list | 05 | Pending |
-| COMP-06 | All spec company fields (name … created at) | `models/Company.js` | `unit/company.model.test.js` | 02 | Pending |
+| COMP-06 | All spec company fields (name … created at) | `models/Company.js` | `unit/company.model.test.js` | 02 | Done (Task 02) |
 | COMP-07 | Search by name | `list` `search` param | `companies.test.js` | 05 | Pending |
 | COMP-08 | Filter by industry, location, size, status | `list` filters | `companies.test.js` — each filter | 05 | Pending |
 | COMP-09 | Sort by intent score and by revenue | `list` `sort` whitelist + indexes | `companies.test.js` — order asserted | 05 | Pending |
@@ -50,10 +50,10 @@
 | CONT-01 | Add, edit, delete contacts | `contact.service.js`; `ContactsPage` | `integration/contacts.test.js` | 06 | Pending |
 | CONT-02 | View contacts of a company | `list` `companyId`; Company details Contacts tab | `contacts.test.js` | 06 | Pending |
 | CONT-03 | Search contacts | `list` `search` | `contacts.test.js` | 06 | Pending |
-| CONT-04 | Store designation and contact details | `models/Contact.js` | `unit/contact.model.test.js` | 02 | Pending |
+| CONT-04 | Store designation and contact details | `models/Contact.js` | `unit/contact.model.test.js` | 02 | Done (Task 02) |
 | LEAD-01 | Create a lead linked to a company and a contact | `lead.service.js` `create` | `integration/leads.test.js` — contact from other company → 400 | 06 | Pending |
 | LEAD-02 | Assign leads to sales reps | `create` / `update` `assignedTo` | `leads.test.js` — assign rules per role | 06 | Pending |
-| LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | Pending |
+| LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | In progress — enum and model done (Task 02); status changes via API in Task 06 |
 | LEAD-04 | Update lead status | `update` | `leads.test.js` | 06 | Pending |
 | LEAD-05 | Add notes to leads | `addNote` | `leads.test.js` | 06 | Pending |
 | LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + tasks (Module 8) | `leads.test.js`, `tasks.test.js` | 06, 10 | Pending |
@@ -71,7 +71,7 @@
 | TRK-04 | Record brochure download | `tracker.js` click handler → `record` | `activities.test.js` | 07 | Pending |
 | TRK-05 | Record contact form submission and create a lead | `record` → `lead.service` `createFromEnquiry` | `activities.test.js` — lead and contact created | 07 | Pending |
 | TRK-06 | Detect repeated visits | Server-derived `repeat_visit` | `activities.test.js` — exactly one per new session | 07 | Pending |
-| TRK-07 | Activity fields: company/visitor ID, event type, page, timestamp, session ID, metadata | `models/Activity.js` | `unit/activity.model.test.js` | 02 | Pending |
+| TRK-07 | Activity fields: company/visitor ID, event type, page, timestamp, session ID, metadata | `models/Activity.js` | `unit/activity.model.test.js` | 02 | Done (Task 02) |
 | TRK-08 | Visitor associated with a company (simulated identity) | `activity.service.js` `identify` | `activities.test.js` — back-fill earlier events | 07 | Pending |
 | TRK-09 | Activities shown in the company timeline | `GET /api/activities?companyId=`; Activity timeline tab | `activities.test.js` + manual check | 07 | Pending |
 
@@ -96,7 +96,7 @@
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
 | CAMP-01 | Create, edit, delete/archive campaigns | `campaign.service.js`; `CampaignsPage`, `CampaignForm` | `integration/campaigns.test.js` | 09 | Pending |
-| CAMP-02 | Campaign fields: name … created by | `models/Campaign.js` | `unit/campaign.model.test.js` | 02 | Pending |
+| CAMP-02 | Campaign fields: name … created by | `models/Campaign.js` | `unit/campaign.model.test.js` | 02 | Done (Task 02) |
 | CAMP-03 | Define target audience (industry, location, min intent, size) | `campaignTargeting.buildAudienceFilter` | `unit/campaignTargeting.test.js` — spec example | 09 | Pending |
 | CAMP-04 | Select companies for a campaign | `addAccounts`; Audience tab | `campaigns.test.js` — no duplicates | 09 | Pending |
 | CAMP-05 | View companies in a campaign | `listAccounts` | `campaigns.test.js` | 09 | Pending |
@@ -145,7 +145,7 @@
 | NFR-03 | Validate MongoDB ObjectIds; handle missing records | `validate` params; 404 in services | 400 and 404 cases per route | 01–11 | In progress — CastError → 400 and 404 envelope done (Task 01) |
 | NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | Response-shape assertions | 03–11 | Pending |
 | NFR-05 | Secrets in environment variables | `config/env.js`, `server/.env.example`, `client/.env.example`, `.gitignore` | Task 12 secret check | 00, 12 | In progress — `.env.example` files and `.gitignore` done (Task 00) |
-| NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | `unit/pagination.test.js`; index check in Task 02 | 01, 02 | In progress — pagination helper done (Task 01); indexes in Task 02 |
+| NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | `unit/pagination.test.js`; `getIndexes()` on the seeded DB (Task 02) | 01, 02 | Done (Tasks 01–02) — every Arch §4.4 index exists; company list sort uses `isArchived_1_intentScore_-1` |
 | NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | Pending |
 | NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | Pending |
 | NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | Pending |

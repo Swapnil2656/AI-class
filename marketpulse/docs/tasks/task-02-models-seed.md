@@ -1,6 +1,6 @@
 # Task 02: Data Models and Seed Data
 
-**Status:** Not started · **Phase:** P2 in [implementation.md](../implementation.md#phase-2--data-models-and-seed-data) · **Depends on:** Task 01 · **Branch:** `feat/task-02-models-seed`
+**Status:** Done (2026-12-09) · **Phase:** P2 in [implementation.md](../implementation.md#phase-2--data-models-and-seed-data) · **Depends on:** Task 01 · **Branch:** `feat/task-02-models-seed`
 
 ## Objective
 Define all nine Mongoose models with validation, references, timestamps, and indexes, and a seed script that creates a realistic demo dataset.

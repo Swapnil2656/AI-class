@@ -239,14 +239,14 @@ Get a yes/no on each item before Phase 1 starts. Record answers in `architecture
 All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 
 #### 2.2 Seed script (`server/src/seed/seed.js`, `npm run seed`)
-- [ ] Refuses to run when `NODE_ENV=production`.
-- [ ] Clears collections, then creates:
+- [x] Refuses to run when `NODE_ENV=production`.
+- [x] Clears collections, then creates:
   - 1 Admin, 1 Sales Manager, 3 Sales Reps (with `manager` set), 1 Marketing Manager — passwords read from `SEED_DEFAULT_PASSWORD` env var (added to `.env.example`), never hard-coded.
   - ~30 companies across industries (Jewellery, Retail, Manufacturing…), locations (Mumbai, Jaipur, Surat, Delhi…), and sizes; mix of assigned and unassigned.
   - 2–4 contacts per company; ~40 leads across all seven statuses with `estimatedValue` and `createdAt` spread across the last 12 months (for the monthly chart).
-  - Activities for ~10 companies, then run the scoring service (after P8) so scores are consistent with activities.
+  - Activities for ~10 companies, then run the scoring service (after P8) so scores are consistent with activities. *(Done: activities for 20 companies, including `repeat_visit`; scoring call left as a `TODO(Task 08)` in `seed/seedData.js`.)*
   - 2 campaigns (one Active, one Draft) and a few tasks (pending, overdue, completed).
-- [ ] Prints a summary of what was created (counts and seeded user emails, not passwords).
+- [x] Prints a summary of what was created (counts and seeded user emails, not passwords).
 
 #### Tests
 - Model validation: required fields, enums, `end ≥ start`, password hashed and hidden, `domain` and `size` derivation.
