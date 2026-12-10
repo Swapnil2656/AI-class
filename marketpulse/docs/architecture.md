@@ -605,7 +605,7 @@ erDiagram
 | `contacts` | Spec Module 3 fields. Unique compound index on `(company, email)` prevents duplicate people per company. |
 | `leads` | Seven statuses **[Spec]**: New, Contacted, Qualified, Proposal, Negotiation, Converted, Lost. `estimatedValue` is required to compute the dashboard "Revenue Pipeline" (Spec Module 7). Notes are **embedded** (bounded, always read with the lead). `convertedAt` is set when status becomes Converted and drives conversion metrics. |
 | `activities` | Append-only event log. `eventId` unique index = duplicate protection. Event types match Spec Module 4. `repeat_visit` is created by the server, not the client. |
-| `campaigns` | Spec Module 6 fields. Target criteria are arrays so one campaign can target e.g. Medium **and** Large companies (as in the spec example). `targetConversions` **[Proposed]** gives "campaign reaches its target" (Spec Module 8) a concrete meaning. |
+| `campaigns` | Spec Module 6 fields. Target criteria are arrays so one campaign can target e.g. Medium **and** Large companies (as in the spec example). `targetConversions` gives "campaign reaches its target" (Spec Module 8) a concrete meaning: the number of converted leads aimed for (Q-05, approved in Task 09). `startDate` / `endDate` are calendar days stored as UTC midnight; the end date counts as a whole day. Only the creator or an Admin may change a campaign or its accounts. |
 | `campaignaccounts` | Join collection between campaigns and companies **[Spec]**. Unique compound index `(campaign, company)`. A separate collection (not an array on Campaign) because the audience can be large and is queried from both sides. |
 | `tasks` | Spec Module 8 statuses. `Overdue` is set by the scheduled job when `dueDate < now` and status is not Completed. |
 | `notifications` | Persisted history **[Spec]**. `entityType` + `entityId` let the UI link to the related company/lead/task/campaign. `dedupeKey` (e.g. `task:<id>:due-soon`) stops the job or retries from sending the same notification twice. |
@@ -756,15 +756,15 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Campaigns
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/campaigns` | List; `status`, pagination | A, SM, MM | Spec |
-| POST | `/api/campaigns` | Create campaign | A, MM | Spec |
-| GET | `/api/campaigns/:id` | Details + analytics (targeted companies, contacts, enquiries, conversions, conversion rate) | A, SM, MM | Proposed |
-| PUT | `/api/campaigns/:id` | Edit, change status | A, MM | Proposed |
-| DELETE | `/api/campaigns/:id` | Archive | A, MM | Proposed |
-| GET | `/api/campaigns/:id/matching-companies` | Companies matching the target criteria (preview) | A, MM | Proposed |
-| GET | `/api/campaigns/:id/accounts` | Companies in the campaign | A, SM, MM | Proposed |
-| POST | `/api/campaigns/:id/accounts` | Add selected companies `{ companyIds: [] }` | A, MM | Proposed |
-| DELETE | `/api/campaigns/:id/accounts/:companyId` | Remove a company | A, MM | Proposed |
+| GET | `/api/campaigns` | List; `status`, pagination | A, SM, MM | Spec *(Task 09)* |
+| POST | `/api/campaigns` | Create campaign | A, MM | Spec *(Task 09)* |
+| GET | `/api/campaigns/:id` | Details + analytics (targeted companies, contacts, enquiries, conversions, conversion rate) | A, SM, MM | Approved *(Task 09)* |
+| PUT | `/api/campaigns/:id` | Edit, change status | A, MM | Approved *(Task 09)* |
+| DELETE | `/api/campaigns/:id` | Archive | A, MM | Approved *(Task 09)* |
+| GET | `/api/campaigns/:id/matching-companies` | Companies matching the target criteria (preview) | A, MM | Approved *(Task 09)* |
+| GET | `/api/campaigns/:id/accounts` | Companies in the campaign | A, SM, MM | Approved *(Task 09)* |
+| POST | `/api/campaigns/:id/accounts` | Add selected companies `{ companyIds: [] }` | A, MM | Approved *(Task 09)* |
+| DELETE | `/api/campaigns/:id/accounts/:companyId` | Remove a company | A, MM | Approved *(Task 09)* |
 
 #### Tasks
 | Method | Endpoint | Purpose | Access | Status |

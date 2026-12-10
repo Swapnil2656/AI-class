@@ -95,14 +95,14 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| CAMP-01 | Create, edit, delete/archive campaigns | `campaign.service.js`; `CampaignsPage`, `CampaignForm` | `integration/campaigns.test.js` | 09 | Pending |
+| CAMP-01 | Create, edit, delete/archive campaigns | `campaign.service.js`; `CampaignsPage`, `CampaignForm` | `integration/campaigns.test.js` | 09 | Done (Task 09) |
 | CAMP-02 | Campaign fields: name … created by | `models/Campaign.js` | `unit/campaign.model.test.js` | 02 | Done (Task 02) |
-| CAMP-03 | Define target audience (industry, location, min intent, size) | `campaignTargeting.buildAudienceFilter` | `unit/campaignTargeting.test.js` — spec example | 09 | Pending |
-| CAMP-04 | Select companies for a campaign | `addAccounts`; Audience tab | `campaigns.test.js` — no duplicates | 09 | Pending |
-| CAMP-05 | View companies in a campaign | `listAccounts` | `campaigns.test.js` | 09 | Pending |
-| CAMP-06 | Track campaign status (Draft, Active, Completed) | `update` status | `campaigns.test.js` | 09 | Pending |
-| CAMP-07 | Analytics: targeted companies, contacts, enquiries, converted leads, conversion rate | `campaignAnalytics.service.js` | `unit/campaignAnalytics.test.js` — fixture values | 09 | Pending |
-| CAMP-08 | Only marketing roles manage campaigns | `authorize` on campaign routes | `campaigns.test.js` — Sales Rep 403 | 09 | Pending |
+| CAMP-03 | Define target audience (industry, location, min intent, size) | `campaignTargeting.buildAudienceFilter` | `unit/campaignTargeting.test.js` — spec example | 09 | Done (Task 09) |
+| CAMP-04 | Select companies for a campaign | `addAccounts`; Audience tab | `campaigns.test.js` — no duplicates | 09 | Done (Task 09) — adding twice keeps one account (also concurrently) |
+| CAMP-05 | View companies in a campaign | `listAccounts` | `campaigns.test.js` | 09 | Done (Task 09) |
+| CAMP-06 | Track campaign status (Draft, Active, Completed) | `update` status | `campaigns.test.js` | 09 | Done (Task 09) |
+| CAMP-07 | Analytics: targeted companies, contacts, enquiries, converted leads, conversion rate | `campaignAnalytics.service.js` | `unit/campaignAnalytics.test.js` — fixture values | 09 | Done (Task 09) — hand-calculated fixture incl. window edges; checked in the browser |
+| CAMP-08 | Only marketing roles manage campaigns | `authorize` on campaign routes | `campaigns.test.js` — Sales Rep 403 | 09 | Done (Task 09) — Sales Rep 403 on every route; Sales Manager read-only; changes by creator or Admin only |
 
 ## Module 7 — Analytics dashboard (Task 11)
 

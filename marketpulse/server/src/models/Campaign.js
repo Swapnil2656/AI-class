@@ -17,7 +17,7 @@ const campaignSchema = new Schema(
     startDate: { type: Date, required: true },
     endDate: { type: Date, required: true },
     status: { type: String, enum: CAMPAIGN_STATUSES, default: 'Draft' },
-    // What counts as a conversion is open question Q-05 (Task 09).
+    // Q-05: the number of converted leads the campaign aims for (null = no target).
     targetConversions: { type: Number, min: 0, default: null },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     isArchived: { type: Boolean, default: false },

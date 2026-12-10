@@ -78,7 +78,7 @@ Build a working, maintainable, secure application that meets the stated requirem
 ### Unknown — needs an answer
 | Question | Needed by |
 |---|---|
-| Remaining open decisions (Q-03, Q-05, Q-10) | See [decisions.md](./decisions.md) |
+| Remaining open decisions (Q-03, Q-10) | See [decisions.md](./decisions.md) |
 
 Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02).
 
@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 08)
+# Current Project Context — last updated 2026-12-10 (after Task 09)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -166,8 +166,16 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   IntentBreakdown tab (table, bars, total, cap note); client keeps no
   weights — 275 server tests, 76 client tests
 
+- Task 09: /api/campaigns (CRUD, status filter, archive; changes by creator or
+  Admin only; SM read-only; rep 403), matching-companies (audience filter,
+  alreadyAdded), accounts (idempotent upsert add, remove, list),
+  campaignAnalytics (targeted, contacts, enquiries, converted leads, rate,
+  target, weekly trend; end date inclusive; checkTargetReached for Task 10);
+  CampaignsPage, CampaignFormModal, CampaignDetailsPage (KPI cards, trend,
+  Audience tab) — 314 server tests, 82 client tests
+
 ## Current task
-Task 08 done. Next: Task 09 — campaigns.
+Task 09 done. Next: Task 10 — tasks, notifications and real-time.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -183,15 +191,17 @@ Task 08 done. Next: Task 09 — campaigns.
   Q-08 page_view worth 0 points
 - Demo site key is public; TRACKING_SITE_KEY must equal demo-site config
 - Task 08: §3.3 scoring approved as written; scoring only on the server
+- Q-05 targetConversions = converted leads; campaign changes by creator or
+  Admin only; campaign end date counts as a whole day (UTC)
 
 ## Pending
-- Answers to open questions Q-03, Q-05, Q-10 (each before its task)
-- Tasks 09–13 (Task 14 optional)
+- Answers to open questions Q-03, Q-10 (each before its task)
+- Tasks 10–13 (Task 14 optional)
 - Follow-up tasks for leads (LEAD-06) and lead notifications — Task 10
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Start Task 09 (campaigns) on main. Answer Q-05 (what Campaign.targetConversions counts) first. Read its task file first.
+Start Task 10 (tasks, notifications and real-time) on main. Read its task file first; wire notifyLeadChanges, intentScoring previousLevel and campaignAnalytics.checkTargetReached.
 ```

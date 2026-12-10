@@ -465,25 +465,25 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 **Depends on:** P6, P8.
 
 #### 9.1 Backend
-- [ ] `campaign.service.js` — CRUD; list filter by `status`; archive; only the creator or Admin may edit **[Proposed]**; validate dates.
-- [ ] `campaignTargeting.service.js`
+- [x] `campaign.service.js` — CRUD; list filter by `status`; archive; only the creator or Admin may edit **[Proposed]**; validate dates.
+- [x] `campaignTargeting.service.js`
   - `buildAudienceFilter(campaign)` → `{ isArchived: false, industry: { $in }, location: { $in }, size: { $in }, intentScore: { $gte } }` — skip any empty criterion.
   - `findMatchingCompanies(campaign, page)` → paginated companies + `alreadyAdded` flag per company.
   - `addAccounts(campaignId, companyIds, user)` → `insertMany(..., { ordered: false })`, ignore duplicates, return added count.
   - `removeAccount(campaignId, companyId)`, `listAccounts(campaignId, page)`.
-- [ ] `campaignAnalytics.service.js` — one aggregation set per campaign (Arch §9.4 assumptions):
+- [x] `campaignAnalytics.service.js` — one aggregation set per campaign (Arch §9.4 assumptions):
   - Targeted companies = count of campaign accounts.
   - Contacts targeted = contacts whose company is in the campaign.
   - Enquiries = `contact_form_submission` activities of targeted companies between `startDate` and `endDate`.
   - Converted leads = leads of targeted companies with `convertedAt` in the window.
   - Conversion rate = targeted companies with ≥ 1 converted lead ÷ targeted companies × 100.
   - `checkTargetReached(campaign)` — returns true when conversions ≥ `targetConversions` (notification wired in P10).
-- [ ] Routes per Arch §5.4 (`/:id/matching-companies`, `/:id/accounts`).
+- [x] Routes per Arch §5.4 (`/:id/matching-companies`, `/:id/accounts`).
 
 #### 9.2 Frontend
-- [ ] `CampaignsPage` — table (name, status badge, dates, targeted count), status filter, create button for Marketing Manager / Admin.
-- [ ] `CampaignForm` — name, description, multi-selects for industries / locations / sizes, min intent score slider/input, dates, status, target conversions.
-- [ ] `CampaignDetailsPage`
+- [x] `CampaignsPage` — table (name, status badge, dates, targeted count), status filter, create button for Marketing Manager / Admin.
+- [x] `CampaignForm` — name, description, multi-selects for industries / locations / sizes, min intent score slider/input, dates, status, target conversions.
+- [x] `CampaignDetailsPage`
   - KPI cards: targeted companies, contacts, enquiries, converted leads, conversion rate.
   - **Audience** tab: matching companies with checkboxes → "Add selected"; current accounts with remove.
   - Simple chart of enquiries/conversions (reused in P11).

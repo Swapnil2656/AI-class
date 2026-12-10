@@ -42,7 +42,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
         tabIndex={-1}
         className={cn(
           'relative flex max-h-[90vh] w-full flex-col rounded-t-xl bg-white shadow-xl sm:rounded-xl',
-          size === 'sm' ? 'sm:max-w-md' : 'sm:max-w-lg',
+          { sm: 'sm:max-w-md', md: 'sm:max-w-lg', lg: 'sm:max-w-2xl' }[size],
         )}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">

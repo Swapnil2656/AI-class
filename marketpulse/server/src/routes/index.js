@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getHealth } from '../controllers/health.controller.js';
 import activityRoutes from './activity.routes.js';
+import campaignRoutes from './campaign.routes.js';
 import authRoutes from './auth.routes.js';
 import companyRoutes from './company.routes.js';
 import contactRoutes from './contact.routes.js';
@@ -17,5 +18,6 @@ router.use('/companies', companyRoutes);
 router.use('/contacts', contactRoutes);
 router.use('/leads', leadRoutes);
 router.use('/activities', activityRoutes);
+router.use('/campaigns', campaignRoutes);
 
 export default router;

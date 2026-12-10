@@ -1,6 +1,6 @@
 # Task 09: Marketing Campaigns
 
-**Status:** Not started · **Phase:** P9 in [implementation.md](../implementation.md#phase-9--campaigns) · **Depends on:** Tasks 06, 08 · **Branch:** `feat/task-09-campaigns`
+**Status:** Done (2026-12-10) · **Phase:** P9 in [implementation.md](../implementation.md#phase-9--campaigns) · **Depends on:** Tasks 06, 08 · **Branch:** committed directly to `main` (D-03 revised)
 
 ## Objective
 Campaign management with target criteria, matching companies, campaign accounts, and campaign analytics (Spec Module 6).
@@ -30,11 +30,11 @@ Campaign management with target criteria, matching companies, campaign accounts,
 | `validators/campaign.validator.js`, `services/campaign.service.js`, `services/campaignTargeting.service.js`, `services/campaignAnalytics.service.js`, controller, routes, `integration/campaigns.test.js`, `unit/campaignTargeting.test.js`, `unit/campaignAnalytics.test.js`, `client/src/features/campaigns/*`, `pages/campaigns/*` | `routes/index.js`, `App.jsx` |
 
 ## Acceptance criteria
-- [ ] Spec example (Jewellery, India, intent ≥ 60, Medium or Large) returns only matching companies.
-- [ ] Adding the same company twice keeps one campaign account.
-- [ ] Analytics numbers equal hand-calculated values on a fixture; the date window is respected.
-- [ ] Sales Rep → 403 on campaign routes; Sales Manager read-only.
-- [ ] Postman requests added; `npm test` and `npm run lint` pass.
+- [x] Spec example (Jewellery, India, intent ≥ 60, Medium or Large) returns only matching companies.
+- [x] Adding the same company twice keeps one campaign account.
+- [x] Analytics numbers equal hand-calculated values on a fixture; the date window is respected.
+- [x] Sales Rep → 403 on campaign routes; Sales Manager read-only.
+- [x] Postman requests added; `npm test` and `npm run lint` pass.
 
 ## Testing
 - Unit tests for audience filter and analytics; integration tests for routes and roles.
