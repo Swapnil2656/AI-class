@@ -582,19 +582,19 @@ Role shaping: Sales Rep → personal numbers only (rep performance and campaign 
 **Goal:** Close gaps before deployment: complete test coverage of Spec §14, security review, accessibility/responsive pass, and documentation deliverables.
 **Depends on:** P11.
 
-- [ ] Run the full test plan (§5); fix failures; target ≥ 80 % line coverage on `services/`.
-- [ ] Security checklist (Arch §7):
-  - [ ] Every route reviewed for `authenticate` / `authorize` / `validate` (script: list routes and their middleware).
-  - [ ] Try mass-assignment (`role`, `tokenVersion`, `intentScore` in bodies) → rejected.
-  - [ ] Try operator injection in query params (`?industry[$ne]=x`) → rejected.
-  - [ ] No sensitive fields in any response.
-  - [ ] Rate limits active on login and tracking.
-  - [ ] `npm audit` — fix high/critical issues.
-  - [ ] `git log -p | grep -i` for secrets — none.
-- [ ] Frontend: failed API requests show meaningful messages (Spec §14); every page checked at 375 px width; keyboard navigation for forms and modals.
-- [ ] `docs/api.md` — every endpoint: method, path, roles, query/body schema, example success and error responses.
-- [ ] `docs/postman/` — collection organized by module with an environment (`baseUrl`, `token` set automatically by a login test script), plus negative tests (401, 403, 400, 404).
-- [ ] Update `architecture.md`: move adopted Proposed items to Approved; record any changed decision.
+- [x] Run the full test plan (§5); fix failures; target ≥ 80 % line coverage on `services/` (98 %, Task 12).
+- [x] Security checklist (Arch §7):
+  - [x] Every route reviewed for `authenticate` / `authorize` / `validate` (script: list routes and their middleware).
+  - [x] Try mass-assignment (`role`, `tokenVersion`, `intentScore` in bodies) → rejected.
+  - [x] Try operator injection in query params (`?industry[$ne]=x`) → rejected.
+  - [x] No sensitive fields in any response.
+  - [x] Rate limits active on login and tracking.
+  - [x] `npm audit` — fix high/critical issues.
+  - [x] `git log -p | grep -i` for secrets — none.
+- [x] Frontend: failed API requests show meaningful messages (Spec §14); every page checked at 375 px width; keyboard navigation for forms and modals.
+- [x] `docs/api.md` — every endpoint: method, path, roles, query/body schema, example success and error responses.
+- [x] `docs/postman/` — collection organized by module with an environment (`baseUrl`, `token` set automatically by a login test script), plus negative tests (401, 403, 400, 404).
+- [x] Update `architecture.md`: move adopted Proposed items to Approved; record any changed decision.
 
 **Done when:** all Spec §14 scenarios pass; API docs and Postman collection cover every endpoint.
 

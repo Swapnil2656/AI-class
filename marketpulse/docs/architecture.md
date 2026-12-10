@@ -1,10 +1,11 @@
 # MarketPulse — Architecture
 
-> **Status:** Living document · v0.2 (Task 00 done: decisions approved, apps scaffolded) · Last updated 2026-12-09
+> **Status:** Living document · v1.0 (Task 12 done: every built part reviewed and Approved) · Last updated 2026-12-10
 >
-> This is the technical reference for MarketPulse. It is written **before** any code exists.
-> Every section separates what the project specification **requires** from what this document
-> **proposes**. Nothing here describes implemented functionality yet.
+> This is the technical reference for MarketPulse. It was written before any code existed and has
+> been kept in step with the build. Every section separates what the project specification
+> **requires** from what this document chose. Only the optional AI endpoints (Task 14) are still
+> **Proposed**. The endpoint-by-endpoint reference with examples is [api.md](./api.md).
 >
 > Labels used throughout:
 > - **[Spec]** — required by the MarketPulse project specification.
@@ -424,7 +425,7 @@ A `contact_form_submission` event:
 
 Four roles **[Spec §5]**: `admin`, `sales_manager`, `sales_rep`, `marketing_manager`.
 
-Permission matrix **[Proposed — derived from Spec §5]**:
+Permission matrix **[Approved — derived from Spec §5; enforced in Tasks 03–11, reviewed in Task 12]**:
 
 | Capability | Admin | Sales Manager | Sales Rep | Marketing Manager |
 |---|---|---|---|---|
@@ -610,7 +611,7 @@ erDiagram
 | `tasks` | Spec Module 8 statuses. `Overdue` is set by the scheduled job (every 15 minutes and at startup) when `dueDate < now` and status is not Completed; users cannot set it. The Pending and Overdue views also use the due date, so a task shows as overdue before the job marks it. |
 | `notifications` | Persisted history **[Spec]**. `entityType` + `entityId` let the UI link to the related company/lead/task/campaign. `dedupeKey` (e.g. `task:<id>:due-soon:<dueDate>:<userId>`) stops the job or retries from sending the same notification twice. |
 
-### 4.4 Indexes **[Proposed]**
+### 4.4 Indexes **[Approved — Task 02]**
 
 | Collection | Index | Serves |
 |---|---|---|
@@ -654,7 +655,7 @@ erDiagram
 - Lists accept a common query contract: `page`, `limit`, `sort` (e.g. `-intentScore`), `search`, plus module filters.
 - Real-time events go over Socket.IO, never polling.
 
-### 5.2 Response envelope **[Proposed]**
+### 5.2 Response envelope **[Approved — Task 01]**
 
 Success:
 ```json
@@ -1042,7 +1043,7 @@ These rules apply to every contributor, human or AI coding agent. Breaking one r
 - Server-side pagination; centralized error handling; secrets in environment variables.
 
 ### 9.3 Decisions approved by the developer (2026-12-09)
-All items below were proposed in this document and approved in Task 00 (see [decisions.md](./decisions.md)). Endpoints in §5.4 and socket events in §5.5 stay **Proposed** until each is built and reviewed.
+All items below were proposed in this document and approved in Task 00 (see [decisions.md](./decisions.md)). Endpoints in §5.4 and socket events in §5.5 stayed **Proposed** until each was built and reviewed; after the Task 12 review every built endpoint is Approved, and only the optional AI endpoints (Task 14) remain Proposed.
 
 - Repo layout with `client/`, `server/`, `demo-site/` (ADR-02).
 - Vite, Tailwind CSS, Recharts (ADR-03).

@@ -4,6 +4,10 @@
 > will be tested, and its status. Paths are **planned** (from [architecture.md](./architecture.md))
 > until the task is done; then replace them with the real file names.
 >
+> **Task 12 review (2026-12-10):** every row is Done. Known gaps: wide tables scroll inside their
+> cards at 375 px (NFR-09); `npm audit` reports 18 moderate advisories in Jest's development-only
+> `glob`/`minimatch` chain (no high or critical; none ship to production).
+>
 > **Status:** Pending · In progress · Done (verified by a passing test or recorded manual check) · Blocked
 >
 > Server paths are under `server/src/`, test paths under `server/tests/`, client paths under `client/src/`.
@@ -14,14 +18,14 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | In progress — API done (Task 03); page in Task 04 |
-| AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | In progress — API done (Task 03); page in Task 04 |
+| AUTH-01 | User registration | `services/auth.service.js` `register`; `RegisterPage` | `integration/auth.test.js` — valid, duplicate email, invalid input | 03, 04 | Done (Tasks 03–04) — `auth.test.js`; `RegisterPage` checked in browser and at 375 px |
+| AUTH-02 | User login | `auth.service.js` `login`; `LoginPage` | `auth.test.js` — correct, wrong password, unknown email | 03, 04 | Done (Tasks 03–04) — `auth.test.js`, `LoginPage.test.jsx`; checked in browser |
 | AUTH-03 | User logout | `AuthContext` `logout()` clears token | Client test — logout clears session and redirects | 04 | Done (Task 04) — `AuthContext.test.jsx`, `AppLayout.test.jsx`; checked in browser |
 | AUTH-04 | Passwords hashed, never plain text | `models/User.js` pre-save bcrypt, `select: false` | `unit/user.model.test.js` — stored value is a hash; not in responses | 02, 03 | Done (Tasks 02–03) — no auth/user response contains `password` or `tokenVersion` |
 | AUTH-05 | JWT authentication | `auth.service.js` `signToken`; `middleware/authenticate.js` | `auth.test.js` — missing, invalid, expired, outdated token → 401 | 03 | Done (Task 03) |
 | AUTH-06 | Protected frontend routes | `routes/ProtectedRoute.jsx`, `RoleRoute.jsx` | Client test — redirect when logged out; block wrong role | 04 | Done (Task 04) — `routes.test.jsx`; checked in browser |
-| AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | In progress — auth and users routers protected (Task 03) |
-| AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | In progress — `authorize` and all scope helpers done and tested (Task 03); applied per module from Task 05 |
+| AUTH-07 | Protected backend APIs | `authenticate` on every protected router | Every `integration/*.test.js` has a 401 case | 03–11 | Done (Tasks 03–12) — every module suite has a 401 case (Task 12 added `tasks.test.js`); route audit: only register, login, health and the two tracking endpoints lack `authenticate` |
+| AUTH-08 | Role-based authorization (backend-enforced) | `middleware/authorize.js`, `services/accessScope.service.js` | 403 cases per route; `unit/accessScope.test.js` | 03–11 | Done (Tasks 03–12) — 403 and out-of-scope 404 cases in every module suite; route audit of all 48 routes (decisions.md, Task 12) |
 | AUTH-09 | User profile management | `user.service.js` `updateProfile`; `ProfilePage` | `integration/users.test.js` — cannot change own role | 03, 04 | Done (Tasks 03–04) — `ProfilePage` edits name and phone |
 | AUTH-10 | Password change | `auth.service.js` `changePassword` | `auth.test.js` — wrong current password; old token rejected | 03, 04 | Done (Tasks 03–04) — checked in browser: other session gets 401 |
 | AUTH-11 | Invalid login shows a clear error | Generic 401 message; `LoginPage` error display | `auth.test.js` + client form test | 03, 04 | Done (Tasks 03–04) — `LoginPage.test.jsx` |
@@ -141,15 +145,15 @@
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
 | NFR-01 | Centralized error handling, correct status codes | `middleware/errorHandler.js`, `middleware/notFound.js`, `utils/ApiError.js` | `integration/errors.test.js`, `integration/app.test.js` | 01 | Done (Task 01) |
-| NFR-02 | Backend input validation | `middleware/validate.js`, `validators/*` | 400 cases in every integration test | 01–11 | In progress — `validate` middleware done and tested (Task 01); per-route schemas come with each module |
-| NFR-03 | Validate MongoDB ObjectIds; handle missing records | `validate` params; 404 in services | 400 and 404 cases per route | 01–11 | In progress — CastError → 400 and 404 envelope done (Task 01) |
-| NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | Response-shape assertions | 03–11 | Pending |
-| NFR-05 | Secrets in environment variables | `config/env.js`, `server/.env.example`, `client/.env.example`, `.gitignore` | Task 12 secret check | 00, 12 | In progress — `.env.example` files and `.gitignore` done (Task 00) |
+| NFR-02 | Backend input validation | `middleware/validate.js`, `validators/*` | 400 cases in every integration test | 01–11 | Done (Tasks 01–12) — every route with input has a Zod schema; bodies strict; `security.test.js` mass-assignment and operator-injection cases |
+| NFR-03 | Validate MongoDB ObjectIds; handle missing records | `validate` params; 404 in services | 400 and 404 cases per route | 01–11 | Done (Tasks 01–12) — invalid ids → 400 and missing or out-of-scope records → 404 in every module suite |
+| NFR-04 | No sensitive data in responses | `toJSON` transforms, projections | `integration/security.test.js` — recursive key check of responses | 03–11 | Done (Task 12) — `security.test.js` checks 20 responses for `password` and `tokenVersion`; unknown email and wrong password give the same 401 |
+| NFR-05 | Secrets in environment variables | `config/env.js`, `server/.env.example`, `client/.env.example`, `.gitignore` | Task 12 secret check | 00, 12 | Done (Task 12) — Git history scanned: only `.env.example` placeholders and the test-only JWT secret; `.env` files ignored |
 | NFR-06 | Server-side pagination, optimized queries (indexes) | `utils/pagination.js`, model indexes | `unit/pagination.test.js`; `getIndexes()` on the seeded DB (Task 02) | 01, 02 | Done (Tasks 01–02) — every Arch §4.4 index exists; company list sort uses `isArchived_1_intentScore_-1` |
-| NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | In progress — components and toasts done (Task 04); applied per page |
-| NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | In progress — `lib/formErrors.js`, auth/user/profile forms (Task 04) |
-| NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | In progress — shell, auth and users pages checked at 375 px (Task 04) |
-| NFR-10 | Reusable UI components | `components/ui`, `components/data`, `components/charts` | Code review | 04 | In progress — `ui` and `data` done (Task 04); `charts` in Task 11 |
+| NFR-07 | Loading, error, success messages in UI | `components/ui/*`, `ToastContext` | Client tests + manual check | 04–11 | Done (Tasks 04–12) — Task 12 added error messages to the company picker, notification bell and mark-read; API-down check: "Cannot reach the server" with Try again |
+| NFR-08 | Forms with meaningful validation errors | React Hook Form + server error mapping | Client form tests | 04–11 | Done (Tasks 04–12) — every form maps server `details` to its fields; client form tests per page |
+| NFR-09 | Responsive layout | Tailwind layouts | Manual check at 375 px | 04–12 | Done (Task 12) — every page checked at 375 px with no page-level horizontal scroll. Known gap: wide tables (companies, contacts, users) scroll inside their cards on phones |
+| NFR-10 | Reusable UI components | `components/ui`, `components/data`, `components/charts` | Code review | 04 | Done (Tasks 04–11) — `components/ui`, `components/data`, `components/charts` reused across pages |
 
 ## Deliverables (Spec §15)
 

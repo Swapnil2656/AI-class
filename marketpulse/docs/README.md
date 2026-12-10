@@ -42,7 +42,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 
 | # | Module | Key features | Status |
 |---|---|---|---|
-| 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
+| 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Done (Tasks 03–04) |
 | 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
 | 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Tasks 06, 10) |
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Done (Task 07) |
@@ -95,7 +95,7 @@ cd marketpulse/client && npm install
 
 Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env`, then fill in real values.
 
-## 9. Environment variables *(Planned)*
+## 9. Environment variables *(Verified)*
 
 | App | Variable | Purpose |
 |---|---|---|
@@ -105,6 +105,8 @@ Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client
 | server | `CLIENT_URL`, `DEMO_SITE_URL` | CORS allowlist |
 | server | `TRACKING_SITE_KEY` | Key expected from the demo site |
 | server | `SEED_DEFAULT_PASSWORD` | Password for seeded demo users (development only) |
+| server | `NODE_ENV` | `development`, `test` or `production` |
+| server | `LLM_API_KEY` | Optional AI features (Task 14); leave empty |
 | client | `VITE_API_URL`, `VITE_SOCKET_URL` | API and Socket.IO URLs |
 
 Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#74-environment-variables-and-secrets).
@@ -120,7 +122,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 | Server | `npm run dev` (in `server/`, auto-restarts) or `npm start` | http://localhost:5000/api/health | Verified |
 | Demo site | `python3 -m http.server 3000 --directory demo-site` (or `npx serve demo-site`); needs the API running, with `TRACKING_SITE_KEY` in `server/.env` equal to `SITE_KEY` in `demo-site/js/config.js` | http://localhost:3000 | Verified (Python server) |
 | Seed data | `npm run seed` (in `server/`) — **replaces all data** in `MONGODB_URI`; refuses when `NODE_ENV=production` | — | Verified |
-| API manual tests | Import `docs/postman/MarketPulse.postman_collection.json` and `MarketPulse.local.postman_environment.json`; set `password` to `SEED_DEFAULT_PASSWORD`; run in order | — | Requests verified against the running API (not yet run inside the Postman app) |
+| API manual tests | Import `docs/postman/MarketPulse.postman_collection.json` and `MarketPulse.postman_environment.json`; set `password` to `SEED_DEFAULT_PASSWORD`; run in order | — | Requests verified against the running API (not yet run inside the Postman app) |
 | Server tests | `npm test` / `npm run test:coverage` (in `server/`) | — | Verified |
 | Client tests | `npm test` (in `client/`, Vitest) | — | Verified |
 
@@ -128,7 +130,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 
 REST API under `/api`, JSON responses, JWT in the `Authorization` header. Endpoint groups: `auth`, `users`, `companies`, `contacts`, `leads`, `activities`, `campaigns`, `tasks`, `notifications`, `analytics`.
 
-Endpoint list, with what the spec requires and what is proposed: [architecture.md §5.4](./architecture.md#54-endpoints). A full API reference (`api.md`) will be written in Task 12.
+Full reference — every endpoint with roles, inputs, and example success and error responses: [api.md](./api.md). Endpoint list with design status: [architecture.md §5.4](./architecture.md#54-endpoints). Postman collection and environment: [`postman/`](./postman/).
 
 ## 12. Database overview
 
@@ -168,7 +170,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 08–13 — build, test, deploy |
+| Requirements analysis | Task 13 — deploy and demo |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
@@ -184,5 +186,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 09 — campaigns API (CRUD, creator-or-Admin edits, audience matching, accounts, analytics with date window and weekly trend) and Campaigns / Campaign Details pages | |
 | Task 10 — tasks API (scoped views, assignment rules, links), notification service with the five triggers, Socket.IO delivery, reminder job (due soon, overdue) and Tasks / Notifications pages, notification bell, "Add follow-up task" | |
 | Task 11 — analytics API (`GET /api/analytics/dashboard`: metrics and chart series per role from aggregation pipelines) and Dashboard page (KPI cards, Recharts bar and line charts with table views, refresh after changes) | |
+| Task 12 — security review and tests, error messages and modal focus trap, 375 px and keyboard checks, `api.md`, complete Postman collection | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

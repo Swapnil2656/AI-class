@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 11)
+# Current Project Context — last updated 2026-12-10 (after Task 12)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -187,9 +187,15 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   BarChartCard, LineChartCard, ChartCard (loading, empty, table view);
   Recharts; dashboard refreshes after any change and on live notifications
   — 375 server tests, 103 client tests
+- Task 12: security review (route audit, security.test.js: mass assignment,
+  operator injection, sensitive fields, limiters; live 429 check; npm audit
+  with ws override; no secrets in history), services coverage 98%; error
+  messages for picker/bell/mark-read; Modal focus trap; 375 px and keyboard
+  checks; docs/api.md; Postman covers every endpoint
+  — 405 server tests, 107 client tests
 
 ## Current task
-Task 11 done. Next: Task 12 — hardening, testing and documentation.
+Task 12 done. Next: Task 13 — deployment and demo.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -214,13 +220,16 @@ Task 11 done. Next: Task 12 — hardening, testing and documentation.
 
 ## Pending
 - Answers to open questions Q-03, Q-10 (each before its task)
-- Tasks 12–13 (Task 14 optional)
+- Task 13 (Task 14 optional)
 
 ## Known issues
 - An open socket is not closed when its user is deactivated or changes
   password; it receives only that user's own notifications until it
   reconnects (the handshake then refuses it)
+- npm audit: 18 moderate advisories in Jest's dev-only glob/minimatch chain
+- Wide tables (companies, contacts, users) scroll inside their cards at 375 px
 
 ## Next action
-Start Task 12 (hardening, testing and documentation) on main. Read its task file first.
+Start Task 13 (deployment and demo) on main. Read its task file first; Q-03
+(hosting providers) must be answered before it starts.
 ```

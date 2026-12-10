@@ -1,6 +1,6 @@
 # Task 12: Hardening, Testing and API Documentation
 
-**Status:** Not started · **Phase:** P12 in [implementation.md](../implementation.md#phase-12--hardening-testing-and-documentation) · **Depends on:** Task 11 · **Branch:** `feat/task-12-hardening`
+**Status:** Done (2026-12-10) · **Phase:** P12 in [implementation.md](../implementation.md#phase-12--hardening-testing-and-documentation) · **Depends on:** Task 11 · **Branch:** `feat/task-12-hardening`
 
 ## Objective
 Close gaps before deployment: full Spec §14 test coverage, a security review, a responsive and error-handling pass, and the API documentation deliverables.
@@ -36,11 +36,11 @@ Close gaps before deployment: full Spec §14 test coverage, a security review, a
 | `docs/api.md`, `docs/postman/MarketPulse.postman_collection.json`, `docs/postman/MarketPulse.postman_environment.json`, any missing tests | Files with defects found; `docs/architecture.md` (Proposed → Approved), `docs/decisions.md` |
 
 ## Acceptance criteria
-- [ ] All Spec §14 scenarios pass (see [implementation.md §5.2](../implementation.md#52-spec-14-coverage)).
-- [ ] Coverage report shows ≥ 80% on services.
-- [ ] Security checklist completed with evidence for each item.
-- [ ] `api.md` and the Postman collection cover every endpoint.
-- [ ] `npm test` and `npm run lint` pass in both apps.
+- [x] All Spec §14 scenarios pass (see [implementation.md §5.2](../implementation.md#52-spec-14-coverage)).
+- [x] Coverage report shows ≥ 80% on services (98% lines).
+- [x] Security checklist completed with evidence for each item ([decisions.md](../decisions.md) change log, Task 12).
+- [x] `api.md` and the Postman collection cover every endpoint.
+- [x] `npm test` and `npm run lint` pass in both apps (405 server, 107 client tests).
 
 ## Testing
 - Full test suites, coverage report, Postman collection run.
