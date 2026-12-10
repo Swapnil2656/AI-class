@@ -2,7 +2,7 @@ import { Campaign, CampaignAccount } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ROLES } from '../utils/constants.js';
 import { buildMeta, parsePagination } from '../utils/pagination.js';
-import { getCampaignAnalytics } from './campaignAnalytics.service.js';
+import { getCampaignAnalytics, notifyIfTargetReached } from './campaignAnalytics.service.js';
 import * as targeting from './campaignTargeting.service.js';
 
 // Campaigns (Spec Module 6). Route guards decide which roles may read or write; this service adds
@@ -76,6 +76,8 @@ export async function updateCampaign(actor, id, changes) {
   const campaign = await findChangeable(actor, id);
   campaign.set(changes);
   await campaign.save(); // the model rejects an end date before the start date
+  // A new target, dates or status can mean the target is already reached.
+  await notifyIfTargetReached(campaign);
   return campaign.populate('createdBy', CREATOR_FIELDS);
 }
 
@@ -97,7 +99,10 @@ export async function listAccounts(id, query) {
 
 export async function addAccounts(actor, id, companyIds) {
   const campaign = await findChangeable(actor, id);
-  return targeting.addAccounts(campaign, companyIds, actor);
+  const result = await targeting.addAccounts(campaign, companyIds, actor);
+  // Added companies may bring converted leads with them.
+  await notifyIfTargetReached(campaign);
+  return result;
 }
 
 export async function removeAccount(actor, id, companyId) {

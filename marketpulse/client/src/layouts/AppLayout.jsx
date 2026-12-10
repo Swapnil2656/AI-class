@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { navItemsFor } from '../constants/navigation.js';
 import { ROLE_LABELS } from '../constants/roles.js';
+import { NotificationBell } from '../features/notifications/components/NotificationBell.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { cn } from '../utils/cn.js';
 
@@ -82,14 +83,7 @@ export function AppLayout() {
             ☰
           </button>
           <div className="flex-1" />
-          {/* Notification bell: live count arrives with Socket.IO in Task 10. */}
-          <Link
-            to="/notifications"
-            className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
-            aria-label="Notifications"
-          >
-            🔔
-          </Link>
+          <NotificationBell />
           <UserMenu />
         </header>
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">

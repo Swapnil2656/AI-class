@@ -504,31 +504,31 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 **Depends on:** P6, P8 (and P9 for the campaign-target trigger).
 
 #### 10.1 Tasks — backend
-- [ ] `task.service.js` — scoped list with `view=pending` (Pending + In Progress), `view=overdue`, `status`, `assignedTo`; create (reps assign to self; managers to own team; Admin anyone); update (status change to Completed sets `completedAt`); delete (creator, Admin, Sales Manager).
-- [ ] Optional links to `company` / `lead` must be inside the creator's scope.
+- [x] `task.service.js` — scoped list with `view=pending` (Pending + In Progress), `view=overdue`, `status`, `assignedTo`; create (reps assign to self; managers to own team; Admin anyone); update (status change to Completed sets `completedAt`); delete (creator, Admin, Sales Manager).
+- [x] Optional links to `company` / `lead` must be inside the creator's scope.
 
 #### 10.2 Notifications — backend
-- [ ] `notification.service.js`
+- [x] `notification.service.js`
   - `notify({ recipients, type, title, message, entityType, entityId, dedupeKey })` → insert (skip on duplicate `dedupeKey`) → emit `notification:new` to each `user:<id>` room.
   - `list(user, page)` + `unreadCount`; `markRead(user, id)`; `markAllRead(user)`.
-- [ ] `sockets/index.js` — `initSocket(httpServer)`; CORS = `CLIENT_URL`; handshake middleware verifies JWT (same checks as `authenticate`); `socket.join('user:' + id)`; export `getIO()`.
-- [ ] `server.js` — call `initSocket` and start jobs after DB connect.
-- [ ] Wire triggers (Arch §5.6):
-  - [ ] `intentScoring.recalculate` → level changed to `High` → `high_intent_company`.
-  - [ ] `lead.service` create/update with new assignee → `lead_assigned`.
-  - [ ] `lead.service` status change → `lead_status_changed` (rep + manager, excluding the actor).
-  - [ ] `lead.service` conversion → `campaignAnalytics.checkTargetReached` for active campaigns containing that company → `campaign_target_reached` with `dedupeKey: campaign:<id>:target`.
-- [ ] `jobs/taskReminders.job.js` (`node-cron`, every 15 min **[Proposed]**):
-  - Tasks due within 24 h, not Completed → `task_due_soon` with `dedupeKey: task:<id>:due-soon`.
+- [x] `sockets/index.js` — `initSocket(httpServer)`; CORS = `CLIENT_URL`; handshake middleware verifies JWT (same checks as `authenticate`); `socket.join('user:' + id)`; export `getIO()`.
+- [x] `server.js` — call `initSocket` and start jobs after DB connect.
+- [x] Wire triggers (Arch §5.6):
+  - [x] `intentScoring.recalculate` → level changed to `High` → `high_intent_company`.
+  - [x] `lead.service` create/update with new assignee → `lead_assigned`.
+  - [x] `lead.service` status change → `lead_status_changed` (rep + manager, excluding the actor).
+  - [x] `lead.service` conversion → `campaignAnalytics.checkTargetReached` for active campaigns containing that company → `campaign_target_reached` with `dedupeKey: campaign:<id>:target` (also checked when the creator adds companies or edits the campaign).
+- [x] `jobs/taskReminders.job.js` (`node-cron`, every 15 min **[Approved — Task 10]**):
+  - Tasks due within 24 h, not Completed → `task_due_soon` with `dedupeKey: task:<id>:due-soon:<dueDate>` (a rescheduled task is reminded again). Also runs once at startup.
   - Tasks past `dueDate`, not Completed/Overdue → set `Overdue`.
   - Skip scheduling when `NODE_ENV=test`; export the handler for direct testing.
 
 #### 10.3 Frontend
-- [ ] `TasksPage` — tabs: Pending, Overdue, Completed; create/edit modal (title, description, due date, assignee for managers, optional company/lead link); "Mark complete" action; overdue rows highlighted.
-- [ ] "Add follow-up task" button on lead and company details.
-- [ ] `context/SocketContext.jsx` — connect after login with the token, disconnect on logout; on `notification:new` → toast, increment unread count, invalidate notifications query.
-- [ ] Notification bell in `AppLayout` (unread badge, dropdown of latest 5, "View all").
-- [ ] `NotificationsPage` — paginated list, unread styling, click → mark read and navigate to the related entity, "Mark all read".
+- [x] `TasksPage` — tabs: Pending, Overdue, Completed; create/edit modal (title, description, due date, assignee for managers, optional company/lead link); "Mark complete" action; overdue rows highlighted.
+- [x] "Add follow-up task" button on lead and company details.
+- [x] `context/SocketContext.jsx` — connect after login with the token, disconnect on logout; on `notification:new` → toast, increment unread count, invalidate notifications query.
+- [x] Notification bell in `AppLayout` (unread badge, dropdown of latest 5, "Mark all read", "View all").
+- [x] `NotificationsPage` — paginated list, unread styling, click → mark read and navigate to the related entity, "Mark all read".
 
 #### Tests
 - Each of the five triggers creates exactly one notification for the right recipients.

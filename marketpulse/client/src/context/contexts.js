@@ -4,3 +4,4 @@ import { createContext } from 'react';
 // (keeps React Fast Refresh working).
 export const AuthContext = createContext(null);
 export const ToastContext = createContext(null);
+export const SocketContext = createContext({ connected: false });

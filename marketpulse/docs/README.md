@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 09 done — campaigns with target criteria, matching companies, campaign accounts and analytics (KPI cards, weekly trend); tasks, notifications and real-time next (Task 10).** Commands marked *Verified*
+> **Current status: Task 10 done — follow-up tasks (Pending / Overdue / Completed, assignment rules, reminders), stored notifications for the five Spec triggers, and live delivery over Socket.IO with a notification bell; analytics dashboard next (Task 11).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -44,12 +44,12 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 |---|---|---|---|
 | 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
 | 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
-| 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Task 06; follow-up tasks in Task 10) |
+| 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Tasks 06, 10) |
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Done (Task 07) |
 | 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Done (Task 08) |
 | 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Done (Task 09) |
 | 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Pending |
-| 8 | Tasks and notifications | Follow-up tasks, overdue tracking, Socket.IO real-time notifications | Pending |
+| 8 | Tasks and notifications | Follow-up tasks, overdue tracking, Socket.IO real-time notifications | Done (Task 10) |
 | — | AI extensions *(optional)* | Account summary, sales assistant, natural-language search, campaign generator | Not planned yet |
 
 ## 5. Tech stack
@@ -182,5 +182,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 07 — demo website and tracker, tracking API (site key, duplicate protection, repeat visits, identify back-fill, enquiry → contact + lead, Prospect for unknown domains) and the company activity timeline | |
 | Task 08 — intent scoring engine (once per session per event type, cap 100, idempotent recalculation on every event and in the seed) and the Intent breakdown tab | |
 | Task 09 — campaigns API (CRUD, creator-or-Admin edits, audience matching, accounts, analytics with date window and weekly trend) and Campaigns / Campaign Details pages | |
+| Task 10 — tasks API (scoped views, assignment rules, links), notification service with the five triggers, Socket.IO delivery, reminder job (due soon, overdue) and Tasks / Notifications pages, notification bell, "Add follow-up task" | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

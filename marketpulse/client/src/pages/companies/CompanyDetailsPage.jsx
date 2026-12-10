@@ -23,6 +23,7 @@ import { ActivityTimeline } from '../../features/activities/components/ActivityT
 import { ContactsList } from '../../features/contacts/components/ContactsList.jsx';
 import { LeadsList } from '../../features/leads/components/LeadsList.jsx';
 import { useLocalParams } from '../../hooks/useLocalParams.js';
+import { AddFollowUpTask } from '../../features/tasks/components/AddFollowUpTask.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useQueryParams } from '../../hooks/useQueryParams.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -187,18 +188,19 @@ export default function CompanyDetailsPage() {
             </span>
           </div>
         </div>
-        {canManage && (
-          <div className="flex shrink-0 gap-2">
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <AddFollowUpTask company={company} />
+          {canManage && (
             <Button variant="secondary" onClick={() => setIsEditing(true)}>
               Edit
             </Button>
-            {canArchiveCompanies(user.role) && (
-              <Button variant="danger" onClick={() => setIsArchiving(true)}>
-                Archive
-              </Button>
-            )}
-          </div>
-        )}
+          )}
+          {canManage && canArchiveCompanies(user.role) && (
+            <Button variant="danger" onClick={() => setIsArchiving(true)}>
+              Archive
+            </Button>
+          )}
+        </div>
       </div>
 
       <InfoPanel company={company} />

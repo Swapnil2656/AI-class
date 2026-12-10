@@ -1,6 +1,6 @@
 # Task 10: Tasks, Notifications and Real-Time Delivery
 
-**Status:** Not started · **Phase:** P10 in [implementation.md](../implementation.md#phase-10--tasks-notifications-and-real-time) · **Depends on:** Tasks 06, 08, 09 · **Branch:** `feat/task-10-tasks-notifications`
+**Status:** Done (2026-12-10) · **Phase:** P10 in [implementation.md](../implementation.md#phase-10--tasks-notifications-and-real-time) · **Depends on:** Tasks 06, 08, 09 · **Branch:** committed directly to `main` (D-03 revised)
 
 ## Objective
 Follow-up task management, stored notifications, real-time delivery with Socket.IO, and time-based reminders (Spec Module 8).
@@ -31,12 +31,12 @@ Follow-up task management, stored notifications, real-time delivery with Socket.
 | `validators/task.validator.js`, `services/task.service.js`, `services/notification.service.js`, task and notification controllers and routes, `sockets/index.js`, `jobs/taskReminders.job.js`, `integration/tasks.test.js`, `integration/notifications.test.js`, `integration/socket.test.js`, `unit/taskReminders.test.js`, `client/src/context/SocketContext.jsx`, `features/tasks/*`, `features/notifications/*`, `pages/tasks/*`, `pages/notifications/*` | `server.js`, `routes/index.js`, `lead.service.js`, `intentScoring.service.js`, `campaignAnalytics.service.js`, `AppLayout.jsx`, lead and company detail pages, `main.jsx` |
 
 ## Acceptance criteria
-- [ ] A rep sees a live toast when a lead is assigned to them; the notification is also on the Notifications page later.
-- [ ] Each of the five triggers creates exactly one notification for the right recipients.
-- [ ] Running the reminder job twice sends one due-soon notification; overdue tasks get status Overdue.
-- [ ] A socket without a valid token is refused; events reach only the recipient.
-- [ ] A rep cannot read or change another rep's task (404).
-- [ ] `npm test` and `npm run lint` pass.
+- [x] A rep sees a live toast when a lead is assigned to them; the notification is also on the Notifications page later.
+- [x] Each of the five triggers creates exactly one notification for the right recipients.
+- [x] Running the reminder job twice sends one due-soon notification; overdue tasks get status Overdue.
+- [x] A socket without a valid token is refused; events reach only the recipient.
+- [x] A rep cannot read or change another rep's task (404).
+- [x] `npm test` and `npm run lint` pass.
 
 ## Testing
 - Integration tests for tasks, notifications, sockets; unit test for the reminder job.

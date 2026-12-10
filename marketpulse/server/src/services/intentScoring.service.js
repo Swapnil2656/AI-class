@@ -6,6 +6,7 @@ import {
   MAX_INTENT_SCORE,
   SCORE_WEIGHTS,
 } from '../utils/constants.js';
+import { notify, salesManagerIds } from './notification.service.js';
 
 // Intent scoring engine (Spec Module 5, architecture §3.3, ADR-09). Scores are always rebuilt from
 // the stored activities — never incremented — so recalculating is idempotent and a retried event
@@ -70,6 +71,19 @@ export async function calculate(companyId) {
   return scoreFromCounts(sessionCounts);
 }
 
+/** high_intent_company → the assigned rep; if none, every Sales Manager (architecture §5.6). */
+async function notifyHighIntent(company, score) {
+  if (company.isArchived) return;
+  await notify({
+    recipients: company.assignedTo ? [company.assignedTo] : await salesManagerIds(),
+    type: 'high_intent_company',
+    title: 'High-intent company',
+    message: `${company.name} reached an intent score of ${score}.`,
+    entityType: 'company',
+    entityId: company._id,
+  });
+}
+
 /**
  * Recomputes and stores intentScore, intentLevel, intentBreakdown and lastActivityAt.
  *
@@ -77,9 +91,10 @@ export async function calculate(companyId) {
  * The write is skipped when the stored lastActivityAt is newer than this snapshot's, so two
  * events arriving together can never leave the older result behind.
  * @returns {Promise<null | { previousLevel, score, level, raw, breakdown, lastActivityAt, updated }>}
- *   null when the company does not exist. `previousLevel` lets Task 10 notify on a change to High.
+ *   null when the company does not exist. A change to High sends `high_intent_company` unless
+ *   `notify: false`.
  */
-export async function recalculate(companyId) {
+export async function recalculate(companyId, { notify: notifyChange = true } = {}) {
   const { sessionCounts, lastActivityAt } = await readActivities(companyId);
   const result = scoreFromCounts(sessionCounts);
 
@@ -94,10 +109,16 @@ export async function recalculate(companyId) {
       intentBreakdown: result.breakdown,
       lastActivityAt,
     },
-    { projection: { intentLevel: 1 } },
+    { projection: { intentLevel: 1, name: 1, assignedTo: 1, isArchived: 1 } },
   );
-  if (before)
+  if (before) {
+    // findOneAndUpdate returns the old level atomically, so only one recalculation sees the
+    // change to High: the notification is sent once per rise (Spec Module 8).
+    if (notifyChange && result.level === 'High' && before.intentLevel !== 'High') {
+      await notifyHighIntent(before, result.score);
+    }
     return { previousLevel: before.intentLevel, ...result, lastActivityAt, updated: true };
+  }
 
   const current = await Company.findById(companyId).select('intentLevel');
   if (!current) return null;
@@ -105,12 +126,15 @@ export async function recalculate(companyId) {
   return { previousLevel: current.intentLevel, ...result, lastActivityAt, updated: false };
 }
 
-/** Recalculates every company (used by the seed script). Returns how many were updated. */
+/**
+ * Recalculates every company (used by the seed script). A rebuild, not new activity, so it sends
+ * no notifications. Returns how many were updated.
+ */
 export async function recalculateAll() {
   const ids = await Company.distinct('_id');
   let updated = 0;
   for (const id of ids) {
-    const result = await recalculate(id);
+    const result = await recalculate(id, { notify: false });
     if (result?.updated) updated += 1;
   }
   return updated;

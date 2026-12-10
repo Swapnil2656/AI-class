@@ -607,8 +607,8 @@ erDiagram
 | `activities` | Append-only event log. `eventId` unique index = duplicate protection. Event types match Spec Module 4. `repeat_visit` is created by the server, not the client. |
 | `campaigns` | Spec Module 6 fields. Target criteria are arrays so one campaign can target e.g. Medium **and** Large companies (as in the spec example). `targetConversions` gives "campaign reaches its target" (Spec Module 8) a concrete meaning: the number of converted leads aimed for (Q-05, approved in Task 09). `startDate` / `endDate` are calendar days stored as UTC midnight; the end date counts as a whole day. Only the creator or an Admin may change a campaign or its accounts. |
 | `campaignaccounts` | Join collection between campaigns and companies **[Spec]**. Unique compound index `(campaign, company)`. A separate collection (not an array on Campaign) because the audience can be large and is queried from both sides. |
-| `tasks` | Spec Module 8 statuses. `Overdue` is set by the scheduled job when `dueDate < now` and status is not Completed. |
-| `notifications` | Persisted history **[Spec]**. `entityType` + `entityId` let the UI link to the related company/lead/task/campaign. `dedupeKey` (e.g. `task:<id>:due-soon`) stops the job or retries from sending the same notification twice. |
+| `tasks` | Spec Module 8 statuses. `Overdue` is set by the scheduled job (every 15 minutes and at startup) when `dueDate < now` and status is not Completed; users cannot set it. The Pending and Overdue views also use the due date, so a task shows as overdue before the job marks it. |
+| `notifications` | Persisted history **[Spec]**. `entityType` + `entityId` let the UI link to the related company/lead/task/campaign. `dedupeKey` (e.g. `task:<id>:due-soon:<dueDate>:<userId>`) stops the job or retries from sending the same notification twice. |
 
 ### 4.4 Indexes **[Proposed]**
 
@@ -769,17 +769,18 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Tasks
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/tasks` | List; `status`, `view=pending` or `view=overdue`, `assignedTo`, pagination | All (scoped) | Spec |
-| POST | `/api/tasks` | Create task | All (assignment scoped) | Spec |
-| PUT | `/api/tasks/:id` | Update / change status / complete | All (scoped) | Proposed |
-| DELETE | `/api/tasks/:id` | Delete task | Creator, A, SM | Proposed |
+| GET | `/api/tasks` | List; `view` (`pending` = Pending/In Progress not yet due, `overdue` = Overdue or open and past due, `completed`), `status`, `assignedTo`, `sort` (`dueDate`, `createdAt`, `completedAt`), pagination | All (scoped) | Spec *(Task 10)* |
+| POST | `/api/tasks` | Create task; assignee defaults to the caller (rep and Marketing Manager: self only; SM: self or own team; Admin: any active user); `company` / `lead` must be in the caller's scope, a lead brings its company; `dueDate` is an ISO date-time with a time zone | All (assignment scoped) | Spec *(Task 10)* |
+| GET | `/api/tasks/:id` | Task details; outside the caller's scope → 404 | All (scoped) | Approved *(Task 10)* |
+| PUT | `/api/tasks/:id` | Update / change status / complete (`completedAt` set); `Overdue` cannot be set by hand; a past-due task moved to a future date becomes Pending | All (scoped) | Approved *(Task 10)* |
+| DELETE | `/api/tasks/:id` | Delete task (others → 403) | Creator, A, SM | Approved *(Task 10)* |
 
 #### Notifications
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/notifications` | Own notifications + unread count, pagination | All | Spec |
-| PATCH | `/api/notifications/:id/read` | Mark one as read | All (own) | Proposed |
-| PATCH | `/api/notifications/read-all` | Mark all as read | All (own) | Proposed |
+| GET | `/api/notifications` | Own notifications, newest first; `unread=true`; pagination; `meta.unreadCount` | All | Spec *(Task 10)* |
+| PATCH | `/api/notifications/:id/read` | Mark one as read (someone else's → 404) | All (own) | Approved *(Task 10)* |
+| PATCH | `/api/notifications/read-all` | Mark all as read; returns `{ updated }` | All (own) | Approved *(Task 10)* |
 
 #### Analytics
 | Method | Endpoint | Purpose | Access | Status |
@@ -794,24 +795,24 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 | POST | `/api/ai/search` | Natural-language → company filters (Spec §12.3) | Proposed, optional |
 | POST | `/api/ai/campaign-content` | Campaign description generator (Spec §12.5) | Proposed, optional |
 
-### 5.5 Socket.IO events **[Proposed]**
+### 5.5 Socket.IO events **[Approved — Task 10]**
 
 | Direction | Event | Payload | Notes |
 |---|---|---|---|
-| client → server | *(handshake)* | `{ auth: { token } }` | Invalid token → connection refused |
-| server → client | `notification:new` | Notification document | Sent to room `user:<id>` after the DB insert succeeds |
+| client → server | *(handshake)* | `{ auth: { token } }` | Same checks as `authenticate` (signature, active user, `tokenVersion`); missing or invalid token → connection refused. Clients send no other events. |
+| server → client | `notification:new` | Notification document | Sent to room `user:<id>` (every open tab of that user) after the DB insert succeeds |
 
-The server always **saves first, emits second**, so a user who is offline still sees the notification in the Notifications page.
+The server always **saves first, emits second**, so a user who is offline still sees the notification in the Notifications page. Recipients who are inactive are skipped; `dedupeKey` is stored per recipient (`<key>:<userId>`). A failed notification is logged and never undoes the change that caused it.
 
 ### 5.6 Notification triggers **[Spec Module 8]**
 
 | Trigger | Generated in | Recipients |
 |---|---|---|
-| High-intent company identified | `intentScoring.service` (level becomes High) | Assigned rep; if none, Sales Managers |
-| New lead assigned | `lead.service` (assignee set or changed) | New assignee |
-| Task approaching due date | `taskReminders.job` (due within 24 h) | Task assignee |
-| Lead status changed | `lead.service` | Assigned rep and their manager (not the user who made the change) |
-| Campaign reached its target | `campaignAnalytics.service` (conversions ≥ `targetConversions`) | Campaign creator |
+| High-intent company identified | `intentScoring.service` (level becomes High; not for the seed's `recalculateAll`) | Assigned rep; if none, Sales Managers |
+| New lead assigned | `lead.service` (assignee set or changed; a new lead with no assignee, e.g. a website enquiry, goes to every Sales Manager) | New assignee (not when they assigned it themselves) |
+| Task approaching due date | `taskReminders.job` (due within 24 h; once per task and due date) | Task assignee |
+| Lead status changed | `lead.service` | Assigned rep and their manager; Sales Managers if unassigned (never the user who made the change, nor a new assignee already sent `lead_assigned`) |
+| Campaign reached its target | `campaignAnalytics.service` (conversions ≥ `targetConversions`; Active campaigns; checked on a conversion, on adding companies and on edits; once per campaign) | Campaign creator |
 
 ### 5.7 Validation approach
 

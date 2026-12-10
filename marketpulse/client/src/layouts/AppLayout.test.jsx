@@ -1,10 +1,17 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ROLES } from '../constants/roles.js';
+import * as notificationsApi from '../features/notifications/notifications.api.js';
 import { makeUser, renderWithAuth } from '../test/renderWithAuth.jsx';
 import { AppLayout } from './AppLayout.jsx';
+
+vi.mock('../features/notifications/notifications.api.js');
+
+beforeEach(() => {
+  notificationsApi.listNotifications.mockResolvedValue({ items: [], meta: { unreadCount: 0 } });
+});
 
 const renderLayout = (role) =>
   renderWithAuth(
@@ -37,5 +44,34 @@ describe('AppLayout sidebar', () => {
     await userEvent.click(screen.getByRole('button', { name: /test sales_rep/i }));
     await userEvent.click(screen.getByRole('menuitem', { name: 'Log out' }));
     expect(auth.logout).toHaveBeenCalledOnce();
+  });
+});
+
+describe('AppLayout notification bell', () => {
+  it('shows the unread count and the latest notifications', async () => {
+    notificationsApi.listNotifications.mockResolvedValue({
+      items: [
+        {
+          _id: 'n1',
+          title: 'High-intent company',
+          message: 'Mine Co reached an intent score of 80.',
+          entityType: 'company',
+          entityId: 'c1',
+          read: false,
+          createdAt: '2026-12-10T09:00:00.000Z',
+        },
+      ],
+      meta: { unreadCount: 3 },
+    });
+    renderLayout(ROLES.SALES_REP);
+    const bell = await screen.findByRole('button', { name: 'Notifications, 3 unread' });
+    expect(notificationsApi.listNotifications).toHaveBeenCalledWith({ limit: 5 });
+
+    await userEvent.click(bell);
+    expect(screen.getByText('Mine Co reached an intent score of 80.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View all' })).toHaveAttribute(
+      'href',
+      '/notifications',
+    );
   });
 });

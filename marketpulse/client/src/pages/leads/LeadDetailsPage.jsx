@@ -16,6 +16,7 @@ import { useAssignableReps } from '../../features/leads/useAssignableReps.js';
 import { LeadStatusBadge } from '../../features/leads/components/LeadStatusBadge.jsx';
 import { editLeadSchema, toDateInput, toLeadBody } from '../../features/leads/leads.schemas.js';
 import { useDeleteLead, useLead, useUpdateLead } from '../../features/leads/leads.hooks.js';
+import { AddFollowUpTask } from '../../features/tasks/components/AddFollowUpTask.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
 import { applyServerErrors } from '../../lib/formErrors.js';
@@ -175,11 +176,14 @@ export default function LeadDetailsPage() {
             {lead.convertedAt && <span>· Converted {formatDate(lead.convertedAt)}</span>}
           </div>
         </div>
-        {canDeleteLeads(user.role) && (
-          <Button variant="danger" className="shrink-0" onClick={() => setIsDeleting(true)}>
-            Delete
-          </Button>
-        )}
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <AddFollowUpTask company={lead.company} lead={lead} />
+          {canDeleteLeads(user.role) && (
+            <Button variant="danger" onClick={() => setIsDeleting(true)}>
+              Delete
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">

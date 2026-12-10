@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 09)
+# Current Project Context — last updated 2026-12-10 (after Task 10)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -174,8 +174,17 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   CampaignsPage, CampaignFormModal, CampaignDetailsPage (KPI cards, trend,
   Audience tab) — 314 server tests, 82 client tests
 
+- Task 10: /api/tasks (views pending/overdue/completed by status and due date,
+  assignment rules, scoped links, GET/PUT/DELETE), notification.service
+  (save then emit, per-recipient dedupeKey), /api/notifications (unread,
+  unreadCount, read, read-all), Socket.IO (JWT handshake, user rooms),
+  five triggers wired, taskReminders job (node-cron 15 min + startup);
+  SocketContext (toast + query refresh), NotificationBell, TasksPage,
+  NotificationsPage, "Add follow-up task" on lead and company pages
+  — 363 server tests, 95 client tests
+
 ## Current task
-Task 09 done. Next: Task 10 — tasks, notifications and real-time.
+Task 10 done. Next: Task 11 — analytics dashboard.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -193,15 +202,18 @@ Task 09 done. Next: Task 10 — tasks, notifications and real-time.
 - Task 08: §3.3 scoring approved as written; scoring only on the server
 - Q-05 targetConversions = converted leads; campaign changes by creator or
   Admin only; campaign end date counts as a whole day (UTC)
+- Task 10: nobody is notified of their own change; unassigned records go to
+  Sales Managers; Overdue set only by the job; a linked lead brings its company
 
 ## Pending
 - Answers to open questions Q-03, Q-10 (each before its task)
-- Tasks 10–13 (Task 14 optional)
-- Follow-up tasks for leads (LEAD-06) and lead notifications — Task 10
+- Tasks 11–13 (Task 14 optional)
 
 ## Known issues
-- None (no code yet)
+- An open socket is not closed when its user is deactivated or changes
+  password; it receives only that user's own notifications until it
+  reconnects (the handshake then refuses it)
 
 ## Next action
-Start Task 10 (tasks, notifications and real-time) on main. Read its task file first; wire notifyLeadChanges, intentScoring previousLevel and campaignAnalytics.checkTargetReached.
+Start Task 11 (analytics dashboard) on main. Read its task file first.
 ```

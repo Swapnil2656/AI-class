@@ -6,6 +6,8 @@ import authRoutes from './auth.routes.js';
 import companyRoutes from './company.routes.js';
 import contactRoutes from './contact.routes.js';
 import leadRoutes from './lead.routes.js';
+import notificationRoutes from './notification.routes.js';
+import taskRoutes from './task.routes.js';
 import userRoutes from './user.routes.js';
 
 // Mounts every module router under /api. Module routers are added task by task.
@@ -19,5 +21,7 @@ router.use('/contacts', contactRoutes);
 router.use('/leads', leadRoutes);
 router.use('/activities', activityRoutes);
 router.use('/campaigns', campaignRoutes);
+router.use('/tasks', taskRoutes);
+router.use('/notifications', notificationRoutes);
 
 export default router;

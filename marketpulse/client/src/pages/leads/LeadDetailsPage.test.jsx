@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as contactsApi from '../../features/contacts/contacts.api.js';
 import * as leadsApi from '../../features/leads/leads.api.js';
+import * as tasksApi from '../../features/tasks/tasks.api.js';
 import * as usersApi from '../../features/users/users.api.js';
 import { makeUser, renderWithAuth } from '../../test/renderWithAuth.jsx';
 import LeadDetailsPage from './LeadDetailsPage.jsx';
@@ -11,6 +12,7 @@ import LeadDetailsPage from './LeadDetailsPage.jsx';
 vi.mock('../../features/leads/leads.api.js');
 vi.mock('../../features/contacts/contacts.api.js');
 vi.mock('../../features/users/users.api.js');
+vi.mock('../../features/tasks/tasks.api.js');
 
 const lead = {
   _id: 'l1',
@@ -166,5 +168,25 @@ describe('LeadDetailsPage', () => {
     leadsApi.getLead.mockRejectedValue(Object.assign(new Error('Lead not found'), { status: 404 }));
     renderPage('sales_rep');
     expect(await screen.findByText('Lead not found')).toBeInTheDocument();
+  });
+
+  it('adds a follow-up task linked to the lead and its company', async () => {
+    const user = userEvent.setup();
+    tasksApi.createTask.mockImplementation(async (body) => ({ _id: 't1', ...body }));
+    renderPage('sales_rep');
+    await user.click(await screen.findByRole('button', { name: '+ Add follow-up task' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Add follow-up task' }));
+    expect(dialog.getByText('Mine ERP rollout · Mine Co')).toBeInTheDocument();
+    await user.type(dialog.getByLabelText(/^Title/), 'Call about the proposal');
+    await user.click(dialog.getByRole('button', { name: 'Create task' }));
+
+    await waitFor(() => expect(tasksApi.createTask).toHaveBeenCalled());
+    expect(tasksApi.createTask.mock.calls[0][0]).toMatchObject({
+      title: 'Call about the proposal',
+      status: 'Pending',
+      lead: 'l1',
+      company: 'c1',
+    });
+    expect(tasksApi.createTask.mock.calls[0][0]).not.toHaveProperty('assignedTo');
   });
 });

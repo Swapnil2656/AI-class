@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
-import { Activity, CampaignAccount, Contact, Lead } from '../models/index.js';
+import { Activity, Campaign, CampaignAccount, Contact, Lead } from '../models/index.js';
 import { EVENT_TYPES } from '../utils/constants.js';
+import { notify } from './notification.service.js';
 
 // Campaign performance (Spec Module 6, architecture §9.4, decisions.md A-04, A-05, Q-05).
 // An enquiry or conversion counts for a campaign when it comes from a company in the campaign
@@ -104,6 +105,38 @@ export async function checkTargetReached(campaign) {
   if (companyIds.length === 0) return false;
   const { total } = await countConversions(companyIds, campaignWindow(campaign));
   return isTargetReached(campaign, total);
+}
+
+/**
+ * campaign_target_reached → the campaign's creator, once per campaign (the dedupeKey makes a
+ * second call a no-op). Only Active, non-archived campaigns notify.
+ */
+export async function notifyIfTargetReached(campaign) {
+  if (campaign.isArchived || campaign.status !== 'Active') return false;
+  if (!(await checkTargetReached(campaign))) return false;
+  const sent = await notify({
+    recipients: [campaign.createdBy?._id ?? campaign.createdBy],
+    type: 'campaign_target_reached',
+    title: 'Campaign reached its target',
+    message: `${campaign.name} reached its target of ${campaign.targetConversions} converted leads.`,
+    entityType: 'campaign',
+    entityId: campaign._id,
+    dedupeKey: `campaign:${campaign._id}:target`,
+  });
+  return sent.length > 0;
+}
+
+/** After a lead of this company converts: check every Active campaign the company is in. */
+export async function notifyTargetsForCompany(companyId) {
+  const campaignIds = await CampaignAccount.distinct('campaign', { company: companyId });
+  if (campaignIds.length === 0) return;
+  const campaigns = await Campaign.find({
+    _id: trusted({ $in: campaignIds }),
+    status: 'Active',
+    isArchived: false,
+    targetConversions: trusted({ $ne: null }),
+  });
+  for (const campaign of campaigns) await notifyIfTargetReached(campaign);
 }
 
 /**

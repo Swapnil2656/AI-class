@@ -5,6 +5,8 @@ import { CLOSED_LEAD_STATUSES, ROLES } from '../utils/constants.js';
 import { buildMeta, parsePagination } from '../utils/pagination.js';
 import { LEAD_SORT_FIELDS, UNASSIGNED } from '../validators/lead.validator.js';
 import { companyScope, leadScope } from './accessScope.service.js';
+import { notifyTargetsForCompany } from './campaignAnalytics.service.js';
+import { notify, salesManagerIds } from './notification.service.js';
 
 const LIST_POPULATE = [
   { path: 'company', select: 'name domain' },
@@ -21,12 +23,65 @@ const DETAIL_POPULATE = [
 const sameId = (a, b) => String(a ?? '') === String(b ?? '');
 const invalid = (field, message) => ApiError.validation([{ field, message }]);
 
+const withoutActor = (ids, actor) => ids.filter((id) => !sameId(id, actor?._id));
+
+/** The rep on the lead and their manager; Sales Managers when the lead has no rep yet. */
+async function leadWatchers(lead) {
+  if (!lead.assignedTo) return salesManagerIds();
+  const rep = await User.findById(lead.assignedTo).select('manager');
+  return [lead.assignedTo, rep?.manager].filter(Boolean);
+}
+
 /**
- * Notification call site (Task 06 rule 6). Task 10 wires notification.service here:
- * `lead_assigned` when the assignee changes, `lead_status_changed` when the status changes.
+ * Lead notifications (architecture §3.5, §5.6). `previous` is the lead before the change
+ * (`{ status: null, assignedTo: null }` for a new lead); `actor` is null for website enquiries.
+ * Nobody is notified about their own change.
+ * - lead_assigned: the new assignee; a new lead without one goes to every Sales Manager.
+ * - lead_status_changed: the rep and their manager, minus anyone already told it was assigned.
+ * - A conversion may complete a campaign's target (campaign_target_reached).
  */
-function notifyLeadChanges(_change) {
-  // Intentionally empty until Task 10. _change = { actor, lead, previous: { status, assignedTo } }.
+async function notifyLeadChanges({ actor, lead, previous }) {
+  const isNew = previous.status === null;
+  const assigned = [];
+
+  if (lead.assignedTo && !sameId(lead.assignedTo, previous.assignedTo)) {
+    assigned.push(...withoutActor([lead.assignedTo], actor));
+    await notify({
+      recipients: assigned,
+      type: 'lead_assigned',
+      title: 'Lead assigned to you',
+      message: `${lead.title} is now yours.`,
+      entityType: 'lead',
+      entityId: lead._id,
+    });
+  } else if (isNew && !lead.assignedTo) {
+    await notify({
+      recipients: withoutActor(await salesManagerIds(), actor),
+      type: 'lead_assigned',
+      title: 'New lead to assign',
+      message: `${lead.title} has no owner yet.`,
+      entityType: 'lead',
+      entityId: lead._id,
+    });
+  }
+
+  if (!isNew && lead.status !== previous.status) {
+    const recipients = withoutActor(await leadWatchers(lead), actor).filter(
+      (id) => !assigned.some((other) => sameId(other, id)),
+    );
+    await notify({
+      recipients,
+      type: 'lead_status_changed',
+      title: 'Lead status changed',
+      message: `${lead.title} moved from ${previous.status} to ${lead.status}${actor ? ` by ${actor.name}` : ''}.`,
+      entityType: 'lead',
+      entityId: lead._id,
+    });
+  }
+
+  if (lead.status === 'Converted' && previous.status !== 'Converted') {
+    await notifyTargetsForCompany(lead.company);
+  }
 }
 
 async function findScopedOr404(actor, id) {
@@ -117,7 +172,7 @@ export async function createLead(actor, data) {
   await assertAssignable(actor, assignedTo);
 
   const lead = await Lead.create({ ...data, assignedTo, source: 'manual' });
-  notifyLeadChanges({ actor, lead, previous: { status: null, assignedTo: null } });
+  await notifyLeadChanges({ actor, lead, previous: { status: null, assignedTo: null } });
   return lead.populate(DETAIL_POPULATE);
 }
 
@@ -132,7 +187,7 @@ export async function updateLead(actor, id, changes) {
   // Lead.pre('validate') sets convertedAt on Converted and clears it when leaving Converted.
   lead.set(changes);
   await lead.save();
-  notifyLeadChanges({ actor, lead, previous });
+  await notifyLeadChanges({ actor, lead, previous });
   return lead.populate(DETAIL_POPULATE);
 }
 
@@ -206,6 +261,6 @@ export async function createFromEnquiry(company, form) {
     source: 'website_enquiry',
     notes: note,
   });
-  notifyLeadChanges({ actor: null, lead, previous: { status: null, assignedTo: null } });
+  await notifyLeadChanges({ actor: null, lead, previous: { status: null, assignedTo: null } });
   return { lead, created: true };
 }

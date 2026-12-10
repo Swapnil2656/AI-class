@@ -56,7 +56,7 @@
 | LEAD-03 | Seven lead stages | `utils/constants.js` `LEAD_STATUSES`; `models/Lead.js` | `unit/lead.model.test.js` | 02, 06 | Done (Tasks 02, 06) |
 | LEAD-04 | Update lead status | `update` | `leads.test.js` | 06 | Done (Task 06) |
 | LEAD-05 | Add notes to leads | `addNote` | `leads.test.js` | 06 | Done (Task 06) |
-| LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + tasks (Module 8) | `leads.test.js`, `tasks.test.js` | 06, 10 | In progress — `nextFollowUpAt` set and shown (Task 06); follow-up tasks in Task 10 |
+| LEAD-06 | Schedule follow-ups | `nextFollowUpAt` + follow-up tasks (Module 8) | `leads.test.js`, `tasks.test.js`, `LeadDetailsPage.test.jsx` | 06, 10 | Done (Tasks 06, 10) |
 | LEAD-07 | Track lead conversion | `convertedAt` set on Converted | `leads.test.js` | 06 | Done (Task 06) |
 | LEAD-08 | Reps see and update only assigned leads | `accessScope.leadScope` | `leads.test.js` — other rep's lead → 404 | 06 | Done (Task 06) |
 | LEAD-09 | Managers see their team's leads | `accessScope.leadScope` | `leads.test.js` | 06 | Done (Task 06) |
@@ -123,18 +123,18 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| TASK-01 | Create tasks and assign to users | `task.service.js`; `TasksPage` | `integration/tasks.test.js` | 10 | Pending |
-| TASK-02 | Link tasks to companies or leads | `models/Task.js` refs | `tasks.test.js` — out-of-scope link rejected | 10 | Pending |
-| TASK-03 | Due dates, status updates, mark completed | `update`, `completedAt` | `tasks.test.js` | 10 | Pending |
-| TASK-04 | View pending and overdue tasks | `list` `view` param | `tasks.test.js` | 10 | Pending |
-| TASK-05 | Statuses Pending, In Progress, Completed, Overdue | `constants.js`; reminder job sets Overdue | `unit/taskReminders.test.js` | 10 | Pending |
-| NOTIF-01 | Notify: high-intent company identified | `intentScoring` → `notification.service` | `integration/notifications.test.js` | 10 | Pending |
-| NOTIF-02 | Notify: new lead assigned | `lead.service` → `notify` | `notifications.test.js` | 10 | Pending |
-| NOTIF-03 | Notify: task approaching due date | `jobs/taskReminders.job.js` | `taskReminders.test.js` — sent once | 10 | Pending |
-| NOTIF-04 | Notify: lead status changed | `lead.service` → `notify` | `notifications.test.js` | 10 | Pending |
-| NOTIF-05 | Notify: campaign reached its target | `campaignAnalytics.checkTargetReached` | `notifications.test.js` | 10 | Pending |
-| NOTIF-06 | Real-time delivery with Socket.IO | `sockets/index.js`; `SocketContext` | `integration/socket.test.js` — auth + room | 10 | Pending |
-| NOTIF-07 | Notifications stored in MongoDB; history viewable | `models/Notification.js`; `NotificationsPage` | `notifications.test.js` | 10 | Pending |
+| TASK-01 | Create tasks and assign to users | `task.service.js` (`assertAssignable`); `TasksPage`, `TaskFormModal` | `integration/tasks.test.js` — assignment rules per role; `TasksPage.test.jsx` | 10 | Done (Task 10) |
+| TASK-02 | Link tasks to companies or leads | `models/Task.js` refs; `task.service.resolveLinks`; "Add follow-up task" on lead and company pages | `tasks.test.js` — out-of-scope link rejected, a lead brings its company; `LeadDetailsPage.test.jsx` | 10 | Done (Task 10) |
+| TASK-03 | Due dates, status updates, mark completed | `updateTask`, `completedAt`; Complete button | `tasks.test.js`; `TasksPage.test.jsx` | 10 | Done (Task 10) |
+| TASK-04 | View pending and overdue tasks | `listTasks` `view` param; Pending / Overdue / Completed tabs | `tasks.test.js` — views by status and due date | 10 | Done (Task 10) |
+| TASK-05 | Statuses Pending, In Progress, Completed, Overdue | `constants.js`; reminder job sets Overdue | `unit/taskReminders.test.js` | 10 | Done (Task 10) |
+| NOTIF-01 | Notify: high-intent company identified | `intentScoring.recalculate` → `notification.service` | `integration/notifications.test.js` — once per rise; rep or Sales Managers | 10 | Done (Task 10) |
+| NOTIF-02 | Notify: new lead assigned | `lead.service.notifyLeadChanges` → `notify` | `notifications.test.js`; `socket.test.js` — live event | 10 | Done (Task 10) |
+| NOTIF-03 | Notify: task approaching due date | `jobs/taskReminders.job.js` | `taskReminders.test.js` — sent once when run twice | 10 | Done (Task 10) |
+| NOTIF-04 | Notify: lead status changed | `lead.service.notifyLeadChanges` → `notify` | `notifications.test.js` — rep and manager, never the actor | 10 | Done (Task 10) |
+| NOTIF-05 | Notify: campaign reached its target | `campaignAnalytics.notifyIfTargetReached` (uses `checkTargetReached`) | `notifications.test.js` — once per campaign | 10 | Done (Task 10) |
+| NOTIF-06 | Real-time delivery with Socket.IO | `sockets/index.js`; `SocketContext`; `NotificationBell` | `integration/socket.test.js` — auth + room; `SocketContext.test.jsx` | 10 | Done (Task 10) |
+| NOTIF-07 | Notifications stored in MongoDB; history viewable | `models/Notification.js`; `NotificationsPage` | `notifications.test.js` — own only, read, read all; `NotificationsPage.test.jsx` | 10 | Done (Task 10) |
 
 ## Non-functional requirements (Spec §10, §11)
 

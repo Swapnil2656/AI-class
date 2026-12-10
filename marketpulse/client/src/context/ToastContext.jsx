@@ -24,6 +24,8 @@ export function ToastProvider({ children }) {
     () => ({
       success: (message) => show('success', message),
       error: (message) => show('error', message),
+      // A live notification (SocketContext).
+      info: (message) => show('info', message),
     }),
     [show],
   );
