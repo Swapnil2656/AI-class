@@ -1,0 +1,31 @@
+# Render Blueprint for the MarketPulse API (Task 13, ADR-14, decisions.md Q-03).
+# The client and the demo site are on Vercel; the database is MongoDB Atlas.
+# Values marked `sync: false` are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: marketpulse-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: marketpulse/server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CLIENT_URL
+        sync: false
+      - key: DEMO_SITE_URL
+        sync: false
+      - key: TRACKING_SITE_KEY
+        value: gemledger-demo-public-key
