@@ -35,4 +35,22 @@ describe('Modal', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
   });
+
+  it('keeps Tab and Shift+Tab inside the open dialog', async () => {
+    render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    const name = screen.getByLabelText('Name');
+    const close = screen.getByRole('button', { name: 'Close' });
+    const last = screen.getByRole('button', { name: /re-render parent/i });
+    expect(name).toHaveFocus();
+
+    await userEvent.tab();
+    expect(last).toHaveFocus();
+    // Past the last element: back to the first (the header's Close button), not the page.
+    await userEvent.tab();
+    expect(close).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(last).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Open' })).not.toHaveFocus();
+  });
 });

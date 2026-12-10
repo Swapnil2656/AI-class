@@ -1,7 +1,13 @@
 import { useEffect, useId, useRef } from 'react';
 import { cn } from '../../utils/cn.js';
 
-/** Accessible dialog: Escape and backdrop click close it; focus moves inside on open. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Accessible dialog: Escape and backdrop click close it; focus moves inside on open, Tab and
+ * Shift+Tab stay inside while it is open, and focus returns to the opener on close.
+ */
 export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
   const titleId = useId();
   const panelRef = useRef(null);
@@ -21,7 +27,30 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
     );
     (firstField ?? panelRef.current)?.focus();
 
-    const onKeyDown = (event) => event.key === 'Escape' && onCloseRef.current();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      // Focus trap: wrap from the last element to the first and back.
+      const items = [...panelRef.current.querySelectorAll(FOCUSABLE)];
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items.at(-1);
+      const active = document.activeElement;
+      const outside = !panelRef.current.contains(active);
+      if (event.shiftKey && (active === first || active === panelRef.current || outside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || outside)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
