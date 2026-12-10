@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 07 done — demo website (GemLedger ERP) with tracking script, tracking API, enquiry-to-lead flow and the company activity timeline; intent scoring next (Task 08).** Commands marked *Verified*
+> **Current status: Task 08 done — intent scoring engine (per-session points, cap at 100, Low/Medium/High), recalculated on every tracked event, with the Intent breakdown tab; campaigns next (Task 09).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -46,7 +46,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 | 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
 | 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Task 06; follow-up tasks in Task 10) |
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Done (Task 07) |
-| 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Pending |
+| 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Done (Task 08) |
 | 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Pending |
 | 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Pending |
 | 8 | Tasks and notifications | Follow-up tasks, overdue tracking, Socket.IO real-time notifications | Pending |
@@ -180,5 +180,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 05 — companies API (CRUD, archive, prefix search, filters, sorts, pagination, scoped filter values) and Companies / Company Details pages | |
 | Task 06 — contacts and leads API (scoped CRUD, assignment rules, notes, conversion date) and Contacts / Leads / Lead Details pages with Company Details tabs | |
 | Task 07 — demo website and tracker, tracking API (site key, duplicate protection, repeat visits, identify back-fill, enquiry → contact + lead, Prospect for unknown domains) and the company activity timeline | |
+| Task 08 — intent scoring engine (once per session per event type, cap 100, idempotent recalculation on every event and in the seed) and the Intent breakdown tab | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

@@ -12,11 +12,11 @@ import {
   canManageCompanies,
   STATUS_TONES,
 } from '../../constants/companies.js';
-import { eventLabel } from '../../constants/activities.js';
 import { canAccessPage } from '../../constants/navigation.js';
 import { ROLES } from '../../constants/roles.js';
 import { CompanyFormModal } from '../../features/companies/components/CompanyFormModal.jsx';
 import { IntentBadge } from '../../features/companies/components/IntentBadge.jsx';
+import { IntentBreakdown } from '../../features/companies/components/IntentBreakdown.jsx';
 import { useArchiveCompany, useCompany } from '../../features/companies/companies.hooks.js';
 import { useUsers } from '../../features/users/users.hooks.js';
 import { ActivityTimeline } from '../../features/activities/components/ActivityTimeline.jsx';
@@ -74,38 +74,6 @@ function InfoPanel({ company }) {
         ))}
       </dl>
     </section>
-  );
-}
-
-function IntentPanel({ company }) {
-  const entries = Object.entries(company.intentBreakdown ?? {}).filter(
-    ([, points]) => typeof points === 'number',
-  );
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <p className="text-3xl font-semibold text-slate-900 tabular-nums">{company.intentScore}</p>
-        <div>
-          <IntentBadge score={company.intentScore} level={company.intentLevel} />
-          <p className="mt-1 text-xs text-slate-500">Intent score out of 100</p>
-        </div>
-      </div>
-      {entries.length > 0 ? (
-        <ul className="divide-y divide-slate-100 rounded-lg ring-1 ring-slate-200">
-          {entries.map(([event, points]) => (
-            <li key={event} className="flex justify-between px-4 py-2 text-sm">
-              <span className="text-slate-700">{eventLabel(event)}</span>
-              <span className="font-medium text-slate-900 tabular-nums">+{points}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <EmptyState
-          title="No scored activity yet"
-          message="Points from website visits, downloads and enquiries appear here once tracking is live (Task 08)."
-        />
-      )}
-    </div>
   );
 }
 
@@ -190,7 +158,17 @@ export default function CompanyDetailsPage() {
       content: <LeadsList params={leadParams} setParams={setLeadParams} company={companyRef} />,
     },
     { id: 'activity', label: 'Activity', content: <ActivityTimeline companyId={company._id} /> },
-    { id: 'intent', label: 'Intent breakdown', content: <IntentPanel company={company} /> },
+    {
+      id: 'intent',
+      label: 'Intent breakdown',
+      content: (
+        <IntentBreakdown
+          score={company.intentScore}
+          level={company.intentLevel}
+          breakdown={company.intentBreakdown}
+        />
+      ),
+    },
   ].filter(Boolean);
 
   return (

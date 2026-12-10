@@ -79,17 +79,17 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| SCORE-01 | Weights: home 5, product 10, pricing 20, brochure 15, contact 30, repeat 10 | `utils/constants.js` `SCORE_WEIGHTS` | `unit/intentScoring.test.js` | 08 | Pending |
-| SCORE-02 | Score normalized to max 100 | `intentScoring.calculate` cap | `intentScoring.test.js` — multi-session total = 100 | 08 | Pending |
-| SCORE-03 | Low 0–39, Medium 40–69, High 70–100 | `intentScoring.classify` | `intentScoring.test.js` — 39/40/69/70 boundaries | 08 | Pending |
-| SCORE-04 | Spec example (5 events) = 80, High | `calculate` | `intentScoring.test.js` | 08 | Pending |
-| SCORE-05 | Recalculated automatically on new activity | `activity.service` → `recalculate` | `activities.test.js` — score changes after event | 08 | Pending |
-| SCORE-06 | Company intent score updated | `recalculate` writes Company | `intentScoring.test.js` | 08 | Pending |
-| SCORE-07 | Score shown in company list | `IntentBadge` in `CompaniesPage` | Manual check | 08 | Pending |
-| SCORE-08 | Score breakdown in company details | `intentBreakdown`; Intent breakdown tab | `companies.test.js` + manual check | 08 | Pending |
+| SCORE-01 | Weights: home 5, product 10, pricing 20, brochure 15, contact 30, repeat 10 | `utils/constants.js` `SCORE_WEIGHTS` | `unit/intentScoring.test.js` | 08 | Done (Task 08) |
+| SCORE-02 | Score normalized to max 100 | `intentScoring.calculate` cap | `intentScoring.test.js` — multi-session total = 100 | 08 | Done (Task 08) |
+| SCORE-03 | Low 0–39, Medium 40–69, High 70–100 | `intentScoring.classify` | `intentScoring.test.js` — 39/40/69/70 boundaries | 08 | Done (Task 08) |
+| SCORE-04 | Spec example (5 events) = 80, High | `calculate` | `intentScoring.test.js` | 08 | Done (Task 08) |
+| SCORE-05 | Recalculated automatically on new activity | `activity.service` → `recalculate` | `activities.test.js` — score changes after event | 08 | Done (Task 08) |
+| SCORE-06 | Company intent score updated | `recalculate` writes Company | `intentScoring.test.js` | 08 | Done (Task 08) |
+| SCORE-07 | Score shown in company list | `IntentBadge` in `CompaniesPage` | Manual check | 08 | Done (Task 08) — `IntentBadge` in list and header; checked in the browser |
+| SCORE-08 | Score breakdown in company details | `intentBreakdown`; Intent breakdown tab | `companies.test.js` + manual check | 08 | Done (Task 08) — `IntentBreakdown.test.jsx`; checked in the browser |
 | SCORE-09 | Sort companies by intent score | See COMP-09 | `companies.test.js` | 05 | Done (Task 05) |
-| SCORE-10 | Scoring on backend only | No scoring code in `client/` | Code review | 08 | Pending |
-| SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | In progress — duplicate `eventId` stored once and not reprocessed (Task 07); per-session counting in Task 08 |
+| SCORE-10 | Scoring on backend only | No scoring code in `client/` | Code review | 08 | Done (Task 08) — client shows server numbers only; event weights removed from `client/src/constants/activities.js` |
+| SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | Done (Tasks 07, 08) — duplicate `eventId` stored once; per-session counting in `calculate` |
 
 ## Module 6 — Marketing campaigns (Task 09)
 

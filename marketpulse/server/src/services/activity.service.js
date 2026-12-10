@@ -73,14 +73,6 @@ async function resolveCompany(payload) {
   return last ? Company.findById(last.company).select('name domain assignedTo isArchived') : null;
 }
 
-async function touchCompany(companyId, at) {
-  // Keeps the latest time only, so out-of-order events never move it backwards.
-  await Company.updateOne(
-    { _id: companyId, lastActivityAt: trusted({ $not: { $gte: at } }) },
-    { lastActivityAt: at },
-  );
-}
-
 /**
  * Server-derived repeat_visit (Spec Module 5): the first event of a returning visitor's new
  * session adds one. Its eventId is derived from the session, so the unique index stores it once
@@ -114,6 +106,8 @@ async function addRepeatVisit({ visitorId, sessionId, page }, companyId, occurre
 /**
  * POST /api/activities (Task 07 requirement 6). A repeated eventId is a retry: it is reported
  * as a duplicate and nothing else happens (no repeat_visit, no rescoring, no second lead).
+ * Otherwise the company's score is recalculated (Task 08). The response never reveals the score,
+ * because this endpoint is public.
  * @returns {{ eventId, duplicate: boolean }}
  */
 export async function record(payload) {
@@ -140,7 +134,7 @@ export async function record(payload) {
   await addRepeatVisit(payload, companyId, occurredAt);
 
   if (companyId) {
-    await touchCompany(companyId, occurredAt);
+    // Rebuilds the score and lastActivityAt from stored activities (Task 08).
     await recalculate(companyId);
     if (payload.eventType === EVENT_TYPES.CONTACT_FORM_SUBMISSION) {
       const { lead, created } = await createFromEnquiry(company, payload.metadata);
@@ -166,13 +160,7 @@ export async function identify({ visitorId, domain }) {
     { visitorId, company: null },
     { company: company._id },
   );
-  if (modifiedCount > 0) {
-    const latest = await Activity.findOne({ visitorId, company: company._id })
-      .sort({ occurredAt: -1 })
-      .select('occurredAt');
-    await touchCompany(company._id, latest.occurredAt);
-    await recalculate(company._id);
-  }
+  if (modifiedCount > 0) await recalculate(company._id);
   return { identified: true, updated: modifiedCount };
 }
 

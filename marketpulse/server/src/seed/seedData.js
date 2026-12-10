@@ -11,6 +11,7 @@ import {
   Task,
   User,
 } from '../models/index.js';
+import { recalculateAll } from '../services/intentScoring.service.js';
 import { EVENT_TYPES, LEAD_STATUSES, ROLES } from '../utils/constants.js';
 import { password as passwordPolicy } from '../validators/common.validator.js';
 
@@ -305,9 +306,8 @@ export async function seedDatabase({ password, now = Date.now(), randomSeed = 20
   const { campaigns, accounts } = await createCampaigns(companies, marketingManager, now);
   const tasks = await createTasks(random, leads, salesManager, now);
 
-  // TODO(Task 08): recalculate intent scores for every company that has activities, e.g.
-  //   await recalculateAllScores();
-  // Until then companies keep intentScore 0 / intentLevel "Low".
+  // Scores come only from stored activities, through the same engine the API uses (Task 08).
+  await recalculateAll();
 
   return {
     users: 3 + reps.length,

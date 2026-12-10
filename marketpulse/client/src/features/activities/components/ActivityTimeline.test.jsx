@@ -47,7 +47,7 @@ beforeEach(() => {
 });
 
 describe('ActivityTimeline', () => {
-  it('groups events by day with labels, points and enquiry details', async () => {
+  it('groups events by day with labels and enquiry details', async () => {
     renderTimeline();
     const days = await screen.findAllByRole('heading', { level: 3 });
     expect(days.map((d) => d.textContent)).toEqual(['Sat, 5 Dec 2026', 'Thu, 3 Dec 2026']);
@@ -56,7 +56,6 @@ describe('ActivityTimeline', () => {
     );
 
     const enquiry = timeline().getByText('Enquiry form submitted').closest('li');
-    expect(enquiry).toHaveTextContent('+30 pts');
     expect(within(enquiry).getByRole('link', { name: 'priya@mine.example' })).toHaveAttribute(
       'href',
       'mailto:priya@mine.example',
@@ -72,8 +71,6 @@ describe('ActivityTimeline', () => {
     await waitFor(() => expect(timeline().getByText('Page view')).toBeInTheDocument());
     expect(screen.getByText('Showing 4 of 4')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument();
-    // Page views are not scored (Q-08).
-    expect(timeline().getByText('Page view').closest('li')).not.toHaveTextContent('pts');
   });
 
   it('filters by event type and says when nothing matches', async () => {

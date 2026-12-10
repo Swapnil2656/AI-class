@@ -3416,6 +3416,36 @@
           }
         },
         {
+          "name": "Get company — intent score recalculated from its activities",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"homepage 5 + pricing 20 + repeat visit 10 + enquiry 30 = 65, Medium\", () => pm.expect(pm.response.json().data).to.include({ intentScore: 65, intentLevel: \"Medium\" }));",
+                  "pm.test(\"breakdown explains every point\", () => pm.expect(pm.response.json().data.intentBreakdown).to.eql({ homepage_visit: { count: 1, weight: 5, points: 5 }, pricing_page_visit: { count: 1, weight: 20, points: 20 }, contact_form_submission: { count: 1, weight: 30, points: 30 }, repeat_visit: { count: 1, weight: 10, points: 10 } }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/companies/{{pipelineCompanyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "companies",
+                "{{pipelineCompanyId}}"
+              ]
+            }
+          }
+        },
+        {
           "name": "List leads — the enquiry became a website_enquiry lead",
           "event": [
             {

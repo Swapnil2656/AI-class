@@ -39,7 +39,10 @@ beforeEach(async () => {
       status: 'Customer',
       intentScore: 80,
       intentLevel: 'High',
-      intentBreakdown: { pricing_page_visit: 40, homepage_visit: 40 },
+      intentBreakdown: {
+        pricing_page_visit: { count: 2, weight: 20, points: 40 },
+        homepage_visit: { count: 8, weight: 5, points: 40 },
+      },
       assignedTo: rep.user._id,
     }),
     companyData({
@@ -187,7 +190,10 @@ describe('GET /api/companies/:id', () => {
       name: 'Acme Corp',
       domain: 'acme.example',
       size: 'Large',
-      intentBreakdown: { pricing_page_visit: 40, homepage_visit: 40 },
+      intentBreakdown: {
+        pricing_page_visit: { count: 2, weight: 20, points: 40 },
+        homepage_visit: { count: 8, weight: 5, points: 40 },
+      },
       assignedTo: { _id: rep.user._id.toString(), name: rep.user.name },
     });
   });

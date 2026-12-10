@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 07)
+# Current Project Context — last updated 2026-12-10 (after Task 08)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -118,7 +118,7 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   with every Arch §4.4 index; normalizeDomain() util; deterministic seed
   (npm run seed: 6 users of all roles, 30 companies, 40 leads over 12
   months, activities, 2 campaigns, 15 tasks) — 96 tests passing.
-  Intent scores stay 0 until Task 08 (TODO in seed/seedData.js)
+  Intent scores are computed from the seeded activities (Task 08)
 
 - Task 03: /api/auth (register → sales_rep, login rate-limited on failures,
   me, password) and /api/users (Admin CRUD + deactivate, SM sees own team,
@@ -159,8 +159,15 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   GET /api/activities; Company Details Activity timeline (by day, filter, load
   more) — 258 server tests, 73 client tests
 
+- Task 08: intentScoring.service (calculate: one $facet aggregation, each
+  scoring type once per session, cap 100; classify; recalculate writes score,
+  level, breakdown {count, weight, points} and lastActivityAt, skips stale
+  writes, returns previousLevel for Task 10; recalculateAll in the seed);
+  IntentBreakdown tab (table, bars, total, cap note); client keeps no
+  weights — 275 server tests, 76 client tests
+
 ## Current task
-Task 07 done. Next: Task 08 — intent scoring engine.
+Task 08 done. Next: Task 09 — campaigns.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -175,15 +182,16 @@ Task 07 done. Next: Task 08 — intent scoring engine.
 - Q-04 auto-create Prospect for unknown work domains (not free mail);
   Q-08 page_view worth 0 points
 - Demo site key is public; TRACKING_SITE_KEY must equal demo-site config
+- Task 08: §3.3 scoring approved as written; scoring only on the server
 
 ## Pending
 - Answers to open questions Q-03, Q-05, Q-10 (each before its task)
-- Tasks 08–13 (Task 14 optional)
+- Tasks 09–13 (Task 14 optional)
 - Follow-up tasks for leads (LEAD-06) and lead notifications — Task 10
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Start Task 08 (intent scoring engine) on main: implement intentScoring.recalculate (already called by activity.service). Read its task file first.
+Start Task 09 (campaigns) on main. Answer Q-05 (what Campaign.targetConversions counts) first. Read its task file first.
 ```

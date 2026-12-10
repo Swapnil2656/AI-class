@@ -392,11 +392,11 @@ Scoring weights **[Spec]**:
 
 Classification **[Spec]**: 0–39 Low · 40–69 Medium · 70–100 High.
 
-Calculation method **[Proposed]**:
+Calculation method **[Approved — Task 08]**:
 1. Each scoring event type counts **once per session** (refreshing the pricing page ten times in one session is still +20). This makes the Spec example (one session with five events = 80) hold exactly and stops page-refresh inflation.
 2. Points from all sessions are summed and **capped at 100** (normalization required by Spec).
 3. The score is **recalculated from stored activities** with an aggregation pipeline, not incremented. Recalculation is idempotent: re-processing the same data always gives the same score, so a retried request can never double-count.
-4. Result is written to `Company.intentScore`, `Company.intentLevel`, `Company.intentBreakdown` (per-event-type count and points, used by Company Details), and `Company.lastActivityAt`.
+4. Result is written to `Company.intentScore`, `Company.intentLevel`, `Company.intentBreakdown` (per event type `{ count, weight, points }`, where `count` is the number of sessions; used by the Company Details Intent breakdown tab), and `Company.lastActivityAt` (the latest event of any type, `page_view` included). The write is skipped when the stored `lastActivityAt` is newer than the snapshot the result came from, so two events arriving together can never leave the older result behind. `recalculate` returns `{ previousLevel, score, level, raw, breakdown, lastActivityAt, updated }`; `previousLevel` is for Task 10. The seed scores every company through the same engine (`recalculateAll`).
 5. If `intentLevel` changes to `High`, a `high_intent_company` notification is generated.
 
 Duplicate protection has two layers: (a) `tracker.js` generates a UUID `eventId` per event and the `activities.eventId` unique index rejects re-sent events; (b) the per-session counting above means even distinct-but-redundant events do not inflate the score.

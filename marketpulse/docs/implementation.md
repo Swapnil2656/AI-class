@@ -433,19 +433,19 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 **Depends on:** P7. Reference: Arch §3.3.
 
 #### 8.1 Backend — `services/intentScoring.service.js`
-- [ ] `calculate(companyId)` — pure aggregation, no writes:
+- [x] `calculate(companyId)` — pure aggregation, no writes:
   1. `$match` `{ company: companyId, eventType: { $in: scoringTypes } }`
   2. `$group` by `{ sessionId, eventType }` → one row per event type per session
   3. `$group` by `eventType` → `{ count: { $sum: 1 } }`
   4. In JS: `points = count × SCORE_WEIGHTS[eventType]`; `raw = Σ points`; `score = Math.min(100, raw)`.
   5. Return `{ score, level, breakdown: { [eventType]: { count, points } }, raw }`.
-- [ ] `classify(score)` — `< 40 → Low`, `< 70 → Medium`, else `High` (thresholds from `constants.js`).
-- [ ] `recalculate(companyId)` — run `calculate`, read previous level, `updateOne` the company (`intentScore`, `intentLevel`, `intentBreakdown`, `lastActivityAt`); return `{ previousLevel, ...result }` so callers can trigger notifications (P10).
-- [ ] Wire into `activity.service.record` and `identify`; add a `recalculateAll()` used by the seed script.
+- [x] `classify(score)` — `< 40 → Low`, `< 70 → Medium`, else `High` (thresholds from `constants.js`).
+- [x] `recalculate(companyId)` — run `calculate`, read previous level, `updateOne` the company (`intentScore`, `intentLevel`, `intentBreakdown`, `lastActivityAt`); return `{ previousLevel, ...result }` so callers can trigger notifications (P10).
+- [x] Wire into `activity.service.record` and `identify`; add a `recalculateAll()` used by the seed script.
 
 #### 8.2 Frontend
-- [ ] `IntentBadge` component (score + level colour) used in the companies table and details header.
-- [ ] Company details → **Intent breakdown** tab: table of event type, count, points per event, subtotal, total, cap note; small bar chart of points by event type.
+- [x] `IntentBadge` component (score + level colour) used in the companies table and details header.
+- [x] Company details → **Intent breakdown** tab: table of event type, count, points per event, subtotal, total, cap note; small bar chart of points by event type.
 
 #### Tests (unit, highest priority)
 - Spec example: one session with homepage, product, pricing, brochure, contact form → **80, High**.

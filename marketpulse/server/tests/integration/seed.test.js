@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Activity, CampaignAccount, Company, Lead, Task, User } from '../../src/models/index.js';
 import { seedDatabase } from '../../src/seed/seedData.js';
 import { ROLE_VALUES, LEAD_STATUSES } from '../../src/utils/constants.js';
@@ -50,5 +51,21 @@ describe('seedDatabase', () => {
 
     expect(await Activity.countDocuments({ eventType: 'repeat_visit' })).toBeGreaterThan(0);
     expect(await Task.countDocuments({ status: 'Overdue' })).toBeGreaterThan(0);
+  });
+
+  it('scores companies from their seeded activities', async () => {
+    await seedDatabase({ password: PASSWORD, now: NOW });
+
+    const visited = await Activity.distinct('company');
+    const scored = await Company.find({ intentScore: mongoose.trusted({ $gt: 0 }) });
+    expect(scored.length).toBe(visited.length);
+    for (const company of scored) {
+      expect(company.lastActivityAt).not.toBeNull();
+      const points = Object.values(company.intentBreakdown).reduce((sum, b) => sum + b.points, 0);
+      expect(company.intentScore).toBe(Math.min(100, points));
+    }
+    expect(await Company.countDocuments({ intentScore: 0, lastActivityAt: null })).toBe(
+      30 - visited.length,
+    );
   });
 });

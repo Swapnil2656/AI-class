@@ -65,12 +65,7 @@ function TimelineItem({ activity }) {
       </span>
       <div className="min-w-0 flex-1 pt-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <p className="text-sm font-medium text-slate-900">
-            {eventLabel(activity.eventType)}
-            {type?.points > 0 && (
-              <span className="ml-2 text-xs font-normal text-slate-500">+{type.points} pts</span>
-            )}
-          </p>
+          <p className="text-sm font-medium text-slate-900">{eventLabel(activity.eventType)}</p>
           <time dateTime={activity.occurredAt} className="text-xs text-slate-500 tabular-nums">
             {formatTime(activity.occurredAt)}
           </time>

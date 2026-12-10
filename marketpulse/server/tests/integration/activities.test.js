@@ -105,7 +105,10 @@ describe('POST /api/activities — recording', () => {
     const stored = await Activity.findOne({ eventId: body.eventId });
     expect(stored.company).toEqual(mine._id);
     expect(stored.eventType).toBe('pricing_page_visit');
-    expect((await Company.findById(mine._id)).lastActivityAt).toEqual(stored.occurredAt);
+    // Task 08: the score is recalculated as soon as the event is stored.
+    const company = await Company.findById(mine._id);
+    expect(company).toMatchObject({ intentScore: 20, intentLevel: 'Low' });
+    expect(company.lastActivityAt).toEqual(stored.occurredAt);
   });
 
   it('keeps an anonymous visitor unattributed', async () => {
@@ -121,6 +124,7 @@ describe('POST /api/activities — recording', () => {
     expect(again.status).toBe(200);
     expect(again.body.data).toEqual({ eventId: body.eventId, duplicate: true });
     expect(await Activity.countDocuments({ eventId: body.eventId })).toBe(1);
+    expect((await Company.findById(mine._id)).intentScore).toBe(5);
   });
 
   it("adds exactly one repeat_visit for a returning visitor's new session", async () => {
@@ -141,6 +145,11 @@ describe('POST /api/activities — recording', () => {
 
     const repeats = await Activity.find({ eventType: 'repeat_visit' });
     expect(repeats).toHaveLength(1);
+    // Session 1: homepage 5 + product 10; session 2: homepage 5 + pricing 20 + brochure 15 + repeat 10.
+    expect(await Company.findById(mine._id)).toMatchObject({
+      intentScore: 65,
+      intentLevel: 'Medium',
+    });
     expect(repeats[0]).toMatchObject({ sessionId: second, company: mine._id });
     // Dated just before the event that revealed it, so the timeline reads in order.
     const firstOfSession = await Activity.findOne({
@@ -173,6 +182,8 @@ describe('POST /api/activities/identify', () => {
     expect(res.body.data).toEqual({ identified: true, updated: 2 });
     expect(await Activity.countDocuments({ visitorId, company: mine._id })).toBe(2);
     expect((await Activity.findOne({ eventId: stranger.eventId })).company).toBeNull();
+    // Back-filled events count towards the score: homepage 5 + product 10.
+    expect(await Company.findById(mine._id)).toMatchObject({ intentScore: 15 });
     expect((await Company.findById(mine._id)).lastActivityAt).not.toBeNull();
   });
 
