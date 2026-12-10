@@ -175,10 +175,10 @@ async function createLeads(random, companies, contacts, now) {
 async function createActivities(random, companies, now) {
   const pages = {
     [EVENT_TYPES.HOMEPAGE_VISIT]: '/',
-    [EVENT_TYPES.PRODUCT_PAGE_VISIT]: '/products',
-    [EVENT_TYPES.PRICING_PAGE_VISIT]: '/pricing',
-    [EVENT_TYPES.BROCHURE_DOWNLOAD]: '/products/brochure.pdf',
-    [EVENT_TYPES.CONTACT_FORM_SUBMISSION]: '/contact',
+    [EVENT_TYPES.PRODUCT_PAGE_VISIT]: '/product.html',
+    [EVENT_TYPES.PRICING_PAGE_VISIT]: '/pricing.html',
+    [EVENT_TYPES.BROCHURE_DOWNLOAD]: '/product.html',
+    [EVENT_TYPES.CONTACT_FORM_SUBMISSION]: '/contact.html',
   };
   const journeys = [
     [EVENT_TYPES.HOMEPAGE_VISIT],

@@ -7,7 +7,8 @@ const { Schema } = mongoose;
 const noteSchema = new Schema(
   {
     text: { type: String, required: true, trim: true, maxlength: 2000 },
-    author: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    // Null for the message of a website enquiry, which no user wrote (Task 07).
+    author: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     createdAt: { type: Date, default: Date.now },
   },
   { _id: true },

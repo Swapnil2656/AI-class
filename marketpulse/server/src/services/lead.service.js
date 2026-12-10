@@ -1,6 +1,7 @@
+import mongoose from 'mongoose';
 import { Company, Contact, Lead, User } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
-import { ROLES } from '../utils/constants.js';
+import { CLOSED_LEAD_STATUSES, ROLES } from '../utils/constants.js';
 import { buildMeta, parsePagination } from '../utils/pagination.js';
 import { LEAD_SORT_FIELDS, UNASSIGNED } from '../validators/lead.validator.js';
 import { companyScope, leadScope } from './accessScope.service.js';
@@ -146,4 +147,65 @@ export async function deleteLead(actor, id) {
   const lead = await findScopedOr404(actor, id);
   await lead.deleteOne();
   return { _id: lead._id };
+}
+
+const splitName = (name) => {
+  const [firstName, ...rest] = name.trim().split(/\s+/);
+  // Contact.lastName is required; a one-word name keeps a dash until a rep edits it.
+  return { firstName, lastName: rest.join(' ') || '-' };
+};
+
+/** Finds the enquirer's contact at the company (by email) or creates it. */
+async function findOrCreateEnquiryContact(company, form) {
+  const existing = await Contact.findOne({ company: company._id, email: form.email });
+  if (existing) return existing;
+  try {
+    return await Contact.create({
+      ...splitName(form.name),
+      email: form.email,
+      phone: form.phone || undefined,
+      company: company._id,
+    });
+  } catch (error) {
+    // Two submissions at once: the other one created it.
+    if (error?.code === 11000) return Contact.findOne({ company: company._id, email: form.email });
+    throw error;
+  }
+}
+
+/**
+ * A contact-form submission from the demo site (architecture §3.5): find or create the contact,
+ * then create a New `website_enquiry` lead assigned to the company's rep (or unassigned) with the
+ * message as its first note. A second enquiry from the same contact while their earlier website
+ * lead is still open adds a note to that lead instead of opening another one.
+ * @returns {{ lead, created: boolean }}
+ */
+export async function createFromEnquiry(company, form) {
+  const contact = await findOrCreateEnquiryContact(company, form);
+  const note = form.message ? [{ text: form.message, author: null }] : [];
+
+  const open = await Lead.findOne({
+    contact: contact._id,
+    source: 'website_enquiry',
+    status: mongoose.trusted({ $nin: CLOSED_LEAD_STATUSES }),
+  });
+  if (open) {
+    open.notes.push(
+      ...(note.length ? note : [{ text: 'Sent another website enquiry', author: null }]),
+    );
+    await open.save();
+    return { lead: open, created: false };
+  }
+
+  const lead = await Lead.create({
+    title: `Website enquiry — ${company.name}`,
+    company: company._id,
+    contact: contact._id,
+    assignedTo: company.assignedTo ?? null,
+    estimatedValue: 0,
+    source: 'website_enquiry',
+    notes: note,
+  });
+  notifyLeadChanges({ actor: null, lead, previous: { status: null, assignedTo: null } });
+  return { lead, created: true };
 }

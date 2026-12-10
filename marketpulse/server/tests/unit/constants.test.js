@@ -16,6 +16,7 @@ describe('constants', () => {
       brochure_download: 15,
       contact_form_submission: 30,
       repeat_visit: 10,
+      page_view: 0,
     });
   });
 

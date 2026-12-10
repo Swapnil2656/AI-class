@@ -78,7 +78,7 @@ Build a working, maintainable, secure application that meets the stated requirem
 ### Unknown — needs an answer
 | Question | Needed by |
 |---|---|
-| Remaining open decisions (Q-03 to Q-05, Q-08, Q-10) | See [decisions.md](./decisions.md) |
+| Remaining open decisions (Q-03, Q-05, Q-10) | See [decisions.md](./decisions.md) |
 
 Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02).
 
@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 06)
+# Current Project Context — last updated 2026-12-10 (after Task 07)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -149,8 +149,18 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   for reps), LeadDetailsPage (edit form, notes timeline), CompanyPicker,
   Company Details Contacts/Leads tabs — 230 server tests, 68 client tests
 
+- Task 07: demo-site/ (GemLedger ERP: 5 pages, brochure PDF, Simulate visitor
+  banner, enquiry form; tracker.js with visitorId/sessionId, UUID eventId and
+  one retry); POST /api/activities and /identify (X-Site-Key, rate limited,
+  strict Zod, no client repeat_visit/occurredAt); activity.service (company
+  resolution, duplicate → 200, repeat_visit once per session, identify
+  back-fill, enquiry → contact + website_enquiry lead, Prospect for unknown
+  domains); scoring stub intentScoring.recalculate for Task 08;
+  GET /api/activities; Company Details Activity timeline (by day, filter, load
+  more) — 258 server tests, 73 client tests
+
 ## Current task
-Task 06 done. Next: Task 07 — demo website and activity tracking.
+Task 07 done. Next: Task 08 — intent scoring engine.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -162,15 +172,18 @@ Task 06 done. Next: Task 07 — demo website and activity tracking.
 - Q-06 Admin-only archive; Q-07 prefix search; Q-09 GET /companies/filters
 - Task 06: contact delete unlinks leads; company fixed after creation;
   invalid assignee → 400; rep's new lead assigned to the rep
+- Q-04 auto-create Prospect for unknown work domains (not free mail);
+  Q-08 page_view worth 0 points
+- Demo site key is public; TRACKING_SITE_KEY must equal demo-site config
 
 ## Pending
-- Answers to open questions Q-03 to Q-05, Q-08, Q-10 (each before its task)
-- Tasks 07–13 (Task 14 optional)
+- Answers to open questions Q-03, Q-05, Q-10 (each before its task)
+- Tasks 08–13 (Task 14 optional)
 - Follow-up tasks for leads (LEAD-06) and lead notifications — Task 10
 
 ## Known issues
 - None (no code yet)
 
 ## Next action
-Start Task 07 (demo website and activity tracking) on main. Read its task file for any open questions first.
+Start Task 08 (intent scoring engine) on main: implement intentScoring.recalculate (already called by activity.service). Read its task file first.
 ```

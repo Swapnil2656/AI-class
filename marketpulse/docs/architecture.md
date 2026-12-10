@@ -405,11 +405,12 @@ Duplicate protection has two layers: (a) `tracker.js` generates a UUID `eventId`
 
 ### 3.4 Visitor identity on the demo site (Spec Module 4)
 
-The spec explicitly allows simulated identities. Approach **[Proposed]**:
+The spec explicitly allows simulated identities. Approach **[Approved — Task 07]**:
 - `tracker.js` creates a `visitorId` (localStorage) and a `sessionId` (sessionStorage, new after 30 minutes of inactivity).
 - A visitor becomes linked to a company when they (a) submit the contact form with a work email, or (b) use a small "Simulate visitor as company" form on the demo site that takes a company website domain.
 - The server resolves the domain to `Company.domain`. Earlier anonymous activities with the same `visitorId` are back-filled with the `companyId`, then the score is recalculated.
 - Activities whose domain matches no company are stored with `company: null` and do not affect any score.
+- *Task 07:* after identify, the tracker also sends the identified `domain` with every event. The server resolves an event's company in this order: contact-form work-email domain (an unknown one creates a Prospect — Q-04; free-mail domains are skipped) → `domain` → the visitor's most recent attributed activity.
 
 ### 3.5 Lead creation from an enquiry
 
@@ -748,9 +749,9 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Activities
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/activities` | Timeline; `companyId`, `eventType`, date range, pagination | All (scoped) | Spec |
-| POST | `/api/activities` | Record a tracking event from the demo site | Site key (public, rate limited) | Spec |
-| POST | `/api/activities/identify` | Link a `visitorId` to a company domain | Site key (public, rate limited) | Proposed |
+| GET | `/api/activities` | Timeline; `companyId`, `eventType`, `from`, `to`, pagination; newest first; no visitor or session ids | All (scoped) | Spec *(Task 07)* |
+| POST | `/api/activities` | Record a tracking event (`X-Site-Key` header): 201, or 200 `{ duplicate: true }` for a repeated `eventId`; `repeat_visit`, `occurredAt` and `company` are rejected (400) | Site key (public, rate limited) | Spec *(Task 07)* |
+| POST | `/api/activities/identify` | Link a `visitorId` to a company domain; back-fills earlier anonymous events; answers `{ identified, updated }` | Site key (public, rate limited) | Approved *(Task 07)* |
 
 #### Campaigns
 | Method | Endpoint | Purpose | Access | Status |
@@ -1072,7 +1073,6 @@ All items below were proposed in this document and approved in Task 00 (see [dec
 *Resolved in Task 00: individual project (Q-01); no fixed deadline (Q-02); client and tooling versions are recorded in each `package.json`. Server runtime libraries are pinned when each is added.*
 
 - Final hosting providers and domains for client, server, and demo site.
-- Whether a contact-form submission from an **unknown** company domain should auto-create a Prospect company or stay unattributed (current design: unattributed).
 - Whether Sales Managers should be able to archive companies.
 - Value and meaning of `targetConversions` per campaign (count of converted leads vs. enquiries).
 - Which, if any, optional AI features (Spec §12) will be built, and which LLM provider.

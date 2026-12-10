@@ -73,7 +73,7 @@ export function LeadNotes({ lead }) {
             <li key={note._id} className="border-l-2 border-indigo-200 pl-3">
               <p className="text-sm whitespace-pre-wrap text-slate-800">{note.text}</p>
               <p className="mt-1 text-xs text-slate-500">
-                {note.author?.name ?? 'Former user'} ·{' '}
+                {note.author ? note.author.name : 'Website enquiry'} ·{' '}
                 <time dateTime={note.createdAt}>{formatDateTime(note.createdAt)}</time>
               </p>
             </li>

@@ -1577,7 +1577,7 @@
       "name": "Contacts",
       "item": [
         {
-          "name": "Create company for contacts and leads — admin (saves pipelineCompanyId)",
+          "name": "Create company for contacts, leads and activities — admin (saves pipelineCompanyId, pipelineDomain)",
           "event": [
             {
               "listen": "test",
@@ -1585,7 +1585,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
-                  "if (pm.response.code === 201) pm.environment.set(\"pipelineCompanyId\", pm.response.json().data._id);"
+                  "if (pm.response.code === 201) pm.environment.set(\"pipelineCompanyId\", pm.response.json().data._id);",
+                  "if (pm.response.code === 201) pm.environment.set(\"pipelineDomain\", pm.response.json().data.domain);"
                 ]
               }
             }
@@ -2852,6 +2853,710 @@
                 "leads",
                 "{{leadId}}"
               ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "Record event — no site key",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"trackVisitorId\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.environment.set(\"trackSessionId\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.environment.set(\"trackEventId\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"homepage_visit\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — wrong site key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "wrong-key"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"homepage_visit\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — client-sent repeat_visit is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"error names eventType\", () => pm.expect(JSON.stringify(pm.response.json().error)).to.include(\"eventType\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"repeat_visit\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — anonymous homepage visit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"not a duplicate\", () => pm.expect(pm.response.json().data.duplicate).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"homepage_visit\",\n  \"page\": \"/index.html\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — same eventId again is stored once",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"reported as duplicate\", () => pm.expect(pm.response.json().data.duplicate).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"homepage_visit\",\n  \"page\": \"/index.html\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Identify visitor — back-fills earlier anonymous events",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"identified and back-filled\", () => pm.expect(pm.response.json().data).to.eql({ identified: true, updated: 1 }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities/identify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities",
+                "identify"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"domain\": \"{{pipelineDomain}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Identify visitor — unknown domain",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"not identified\", () => pm.expect(pm.response.json().data.identified).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities/identify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities",
+                "identify"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"domain\": \"nobody-{{$timestamp}}.example\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — returning visitor, new session (server adds repeat_visit)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"trackSessionId\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.environment.set(\"trackEventId\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"pricing_page_visit\",\n  \"page\": \"/pricing.html\",\n  \"domain\": \"{{pipelineDomain}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — contact form with invalid email",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"trackEventId\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"contact_form_submission\",\n  \"metadata\": {\n    \"name\": \"Ravi Kumar\",\n    \"email\": \"not-an-email\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Record event — contact form (creates contact and website_enquiry lead)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"trackEventId\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Site-Key",
+                "value": "{{siteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{trackEventId}}\",\n  \"visitorId\": \"{{trackVisitorId}}\",\n  \"sessionId\": \"{{trackSessionId}}\",\n  \"eventType\": \"contact_form_submission\",\n  \"page\": \"/contact.html\",\n  \"metadata\": {\n    \"name\": \"Ravi Kumar\",\n    \"email\": \"ravi@{{pipelineDomain}}\",\n    \"phone\": \"+91 98450 00000\",\n    \"companyName\": \"Postman Pipeline Co\",\n    \"message\": \"Please call me about a demo.\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "List activities — company timeline, newest first",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"form, repeat visit and back-filled visit are all there\", () => { const types = pm.response.json().data.map((a) => a.eventType); [\"contact_form_submission\", \"repeat_visit\", \"pricing_page_visit\", \"homepage_visit\"].forEach((t) => pm.expect(types).to.include(t)); });",
+                  "pm.test(\"newest first\", () => { const d = pm.response.json().data.map((a) => a.occurredAt); pm.expect([...d].sort().reverse()).to.eql(d); });",
+                  "pm.test(\"visitor ids are not exposed\", () => pm.response.json().data.forEach((a) => pm.expect(a).to.not.have.property(\"visitorId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activities?companyId={{pipelineCompanyId}}&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ],
+              "query": [
+                {
+                  "key": "companyId",
+                  "value": "{{pipelineCompanyId}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List activities — exactly one repeat_visit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"one repeat visit\", () => pm.expect(pm.response.json().meta.total).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activities?companyId={{pipelineCompanyId}}&eventType=repeat_visit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ],
+              "query": [
+                {
+                  "key": "companyId",
+                  "value": "{{pipelineCompanyId}}"
+                },
+                {
+                  "key": "eventType",
+                  "value": "repeat_visit"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List leads — the enquiry became a website_enquiry lead",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"website enquiry lead exists\", () => pm.expect(pm.response.json().data.some((l) => l.source === \"website_enquiry\" && l.contact.email === `ravi@${pm.environment.get(\"pipelineDomain\")}`)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?companyId={{pipelineCompanyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "companyId",
+                  "value": "{{pipelineCompanyId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List activities — sales rep cannot see an unassigned company",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"empty\", () => pm.expect(pm.response.json().meta.total).to.eql(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activities?companyId={{pipelineCompanyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ],
+              "query": [
+                {
+                  "key": "companyId",
+                  "value": "{{pipelineCompanyId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{repToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List activities — date range must be ordered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activities?from=2026-12-05&to=2026-12-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-05"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List activities — no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
             }
           }
         }

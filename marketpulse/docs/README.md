@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 06 done — contacts and the lead pipeline (API + Contacts, Leads and Lead Details pages, Company Details tabs); activity tracking next (Task 07).** Commands marked *Verified*
+> **Current status: Task 07 done — demo website (GemLedger ERP) with tracking script, tracking API, enquiry-to-lead flow and the company activity timeline; intent scoring next (Task 08).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -45,7 +45,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 | 1 | Authentication and users | Register, login, logout, JWT, bcrypt, role-based access, profile, change password | Pending |
 | 2 | Companies | CRUD, archive, search, filter, sort, server-side pagination | Done (Task 05) |
 | 3 | Contacts and leads | Contacts per company, 7-stage lead pipeline, assignment, notes, follow-ups | Done (Task 06; follow-up tasks in Task 10) |
-| 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Pending |
+| 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Done (Task 07) |
 | 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Pending |
 | 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Pending |
 | 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Pending |
@@ -76,7 +76,7 @@ Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural
 marketpulse/
 ├── client/      React single-page app (Vite, Tailwind, React Router, TanStack Query)
 ├── server/      Express API, Socket.IO, scheduled jobs (empty tree — code from Task 01)
-├── demo-site/   Fictional ERP vendor website with tracking script (empty tree — Task 07)
+├── demo-site/   GemLedger ERP — fictional vendor website with tracking script (static HTML, CSS, JS)
 ├── docs/        All project documentation (this folder)
 ├── .gitignore
 └── .prettierrc.json   Shared formatting rules for both apps
@@ -118,7 +118,7 @@ Never commit `.env` files. Full list: [architecture.md §7.4](./architecture.md#
 | Lint | `npm run lint` (in `server/` and `client/`) | — | Verified |
 | Format | `npm run format` / `npm run format:check` (both apps) | — | Verified |
 | Server | `npm run dev` (in `server/`, auto-restarts) or `npm start` | http://localhost:5000/api/health | Verified |
-| Demo site | `npx serve demo-site` | http://localhost:3000 | Planned — Task 07 |
+| Demo site | `python3 -m http.server 3000 --directory demo-site` (or `npx serve demo-site`); needs the API running, with `TRACKING_SITE_KEY` in `server/.env` equal to `SITE_KEY` in `demo-site/js/config.js` | http://localhost:3000 | Verified (Python server) |
 | Seed data | `npm run seed` (in `server/`) — **replaces all data** in `MONGODB_URI`; refuses when `NODE_ENV=production` | — | Verified |
 | API manual tests | Import `docs/postman/MarketPulse.postman_collection.json` and `MarketPulse.local.postman_environment.json`; set `password` to `SEED_DEFAULT_PASSWORD`; run in order | — | Requests verified against the running API (not yet run inside the Postman app) |
 | Server tests | `npm test` / `npm run test:coverage` (in `server/`) | — | Verified |
@@ -168,7 +168,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 
 | Done | Pending |
 |---|---|
-| Requirements analysis | Tasks 07–13 — build, test, deploy |
+| Requirements analysis | Tasks 08–13 — build, test, deploy |
 | Architecture document | Task 14 — optional AI extensions |
 | Implementation plan | |
 | Task specifications, traceability matrix, AI workflow docs | |
@@ -179,5 +179,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 04 — React app shell, role-aware navigation, UI kit, Login/Register/Profile/Users pages | |
 | Task 05 — companies API (CRUD, archive, prefix search, filters, sorts, pagination, scoped filter values) and Companies / Company Details pages | |
 | Task 06 — contacts and leads API (scoped CRUD, assignment rules, notes, conversion date) and Contacts / Leads / Lead Details pages with Company Details tabs | |
+| Task 07 — demo website and tracker, tracking API (site key, duplicate protection, repeat visits, identify back-fill, enquiry → contact + lead, Prospect for unknown domains) and the company activity timeline | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

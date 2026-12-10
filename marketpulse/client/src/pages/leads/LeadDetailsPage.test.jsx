@@ -83,6 +83,20 @@ describe('LeadDetailsPage', () => {
     expect(items[1]).toHaveTextContent('Rahul Verma');
   });
 
+  it('labels the message of a website enquiry, which no user wrote', async () => {
+    leadsApi.getLead.mockResolvedValue({
+      ...lead,
+      source: 'website_enquiry',
+      notes: [
+        { _id: 'n0', text: 'Need a quote', author: null, createdAt: '2026-12-01T08:00:00.000Z' },
+      ],
+    });
+    renderPage('sales_rep');
+    const notes = within(await screen.findByRole('region', { name: 'Notes and interactions' }));
+    expect(notes.getByRole('listitem')).toHaveTextContent('Need a quote');
+    expect(notes.getByRole('listitem')).toHaveTextContent('Website enquiry ·');
+  });
+
   it('adds a note and refuses an empty one', async () => {
     leadsApi.addLeadNote.mockResolvedValue({
       ...lead,

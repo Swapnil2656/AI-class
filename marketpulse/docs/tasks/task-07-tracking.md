@@ -1,6 +1,6 @@
 # Task 07: Demo Website and Activity Tracking
 
-**Status:** Not started · **Phase:** P7 in [implementation.md](../implementation.md#phase-7--demo-website-and-activity-tracking) · **Depends on:** Task 05 (Task 06 for lead creation) · **Branch:** `feat/task-07-tracking`
+**Status:** Done (2026-12-10) · **Phase:** P7 in [implementation.md](../implementation.md#phase-7--demo-website-and-activity-tracking) · **Depends on:** Task 05 (Task 06 for lead creation) · **Branch:** committed directly to `main` (D-03 revised)
 
 ## Objective
 A fictional ERP vendor website that sends tracking events, an ingestion API that stores them safely and links them to companies, and the company activity timeline (Spec Module 4).
@@ -25,7 +25,7 @@ A fictional ERP vendor website that sends tracking events, an ingestion API that
 ## Technical constraints
 - Demo site is static HTML, CSS, and vanilla JavaScript — no framework.
 - `demo-site/js/config.js` holds only the API URL and public site key.
-- Unknown-domain enquiries handled per Q-04.
+- Unknown-domain enquiries handled per Q-04: a Prospect company is created (free-mail domains never create one).
 
 ## Expected files
 | Create | Modify |
@@ -33,13 +33,13 @@ A fictional ERP vendor website that sends tracking events, an ingestion API that
 | `demo-site/*.html`, `demo-site/css/*`, `demo-site/js/config.js`, `demo-site/js/tracker.js`, `demo-site/assets/brochure.pdf`, `middleware/trackingKey.js`, `validators/activity.validator.js`, `services/activity.service.js`, `controllers/activity.controller.js`, `routes/activity.routes.js`, `integration/activities.test.js`, `client/src/features/activities/*` | `services/lead.service.js` (`createFromEnquiry`), `routes/index.js`, `utils/constants.js` (per Q-08), `CompanyDetailsPage.jsx` |
 
 ## Acceptance criteria
-- [ ] Opening each demo page, downloading the brochure, and submitting the form create activities visible in the company's timeline.
-- [ ] Same `eventId` sent twice → stored once.
-- [ ] Missing or wrong site key → 401; client-sent `repeat_visit` → 400.
-- [ ] A returning visitor's new session creates exactly one `repeat_visit`.
-- [ ] Identify back-fills earlier anonymous events.
-- [ ] Contact form creates a contact and a `website_enquiry` lead.
-- [ ] `npm test` and `npm run lint` pass.
+- [x] Opening each demo page, downloading the brochure, and submitting the form create activities visible in the company's timeline.
+- [x] Same `eventId` sent twice → stored once.
+- [x] Missing or wrong site key → 401; client-sent `repeat_visit` → 400.
+- [x] A returning visitor's new session creates exactly one `repeat_visit`.
+- [x] Identify back-fills earlier anonymous events.
+- [x] Contact form creates a contact and a `website_enquiry` lead.
+- [x] `npm test` and `npm run lint` pass.
 
 ## Testing
 - `integration/activities.test.js` covering every criterion; manual check in the browser network tab.

@@ -41,6 +41,8 @@ export const EVENT_TYPES = Object.freeze({
   BROCHURE_DOWNLOAD: 'brochure_download',
   CONTACT_FORM_SUBMISSION: 'contact_form_submission',
   REPEAT_VISIT: 'repeat_visit',
+  // About and Contact page views: shown in the timeline, worth no points (decisions.md Q-08).
+  PAGE_VIEW: 'page_view',
 });
 export const EVENT_TYPE_VALUES = Object.freeze(Object.values(EVENT_TYPES));
 // repeat_visit is derived by the server and must never be accepted from the tracker.
@@ -56,8 +58,31 @@ export const SCORE_WEIGHTS = Object.freeze({
   [EVENT_TYPES.BROCHURE_DOWNLOAD]: 15,
   [EVENT_TYPES.CONTACT_FORM_SUBMISSION]: 30,
   [EVENT_TYPES.REPEAT_VISIT]: 10,
+  [EVENT_TYPES.PAGE_VIEW]: 0,
 });
 export const MAX_INTENT_SCORE = 100;
+
+// Enquiries from these email domains are personal, so the domain never names a company
+// (no Prospect is auto-created for them — decisions.md Q-04).
+export const FREE_EMAIL_DOMAINS = Object.freeze([
+  'gmail.com',
+  'googlemail.com',
+  'yahoo.com',
+  'yahoo.co.in',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'msn.com',
+  'icloud.com',
+  'me.com',
+  'aol.com',
+  'proton.me',
+  'protonmail.com',
+  'rediffmail.com',
+  'zoho.com',
+  'gmx.com',
+  'yandex.com',
+]);
 
 export const INTENT_LEVELS = Object.freeze(['Low', 'Medium', 'High']);
 // Spec Module 5: 0–39 Low, 40–69 Medium, 70–100 High.

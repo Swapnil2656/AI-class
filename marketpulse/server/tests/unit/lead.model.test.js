@@ -48,7 +48,11 @@ describe('Lead model', () => {
     expect(lead.notes[0].createdAt).toBeInstanceOf(Date);
     await expectValidationError(new Lead(leadData({ notes: [{ text: '' }] })).validate(), [
       'notes.0.text',
-      'notes.0.author',
     ]);
+  });
+
+  it('allows a note without an author (a website enquiry message)', async () => {
+    const lead = await Lead.create(leadData({ notes: [{ text: 'Please send pricing' }] }));
+    expect(lead.notes[0].author).toBeNull();
   });
 });

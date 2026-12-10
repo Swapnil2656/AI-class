@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact sales — GemLedger ERP</title>
+    <meta name="description" content="Talk to the GemLedger sales team." />
+    <link rel="stylesheet" href="css/site.css" />
+    <script src="js/config.js" defer></script>
+    <script src="js/tracker.js" defer></script>
+    <script src="js/site.js" defer></script>
+  </head>
+  <body data-page-event="page_view" data-nav="contact.html">
+    <main id="main">
+      <section class="container page-intro">
+        <h1>Talk to sales</h1>
+        <p class="lead">Tell us about your business and we will reply within one working day.</p>
+      </section>
+      <section class="container narrow">
+        <form id="enquiry-form" class="enquiry" novalidate>
+          <div class="field">
+            <label for="enquiry-name">Full name <span aria-hidden="true">*</span></label>
+            <input
+              id="enquiry-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+              aria-describedby="enquiry-name-error"
+            />
+            <p class="field-error" id="enquiry-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="enquiry-email">Work email <span aria-hidden="true">*</span></label>
+            <input
+              id="enquiry-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+              aria-describedby="enquiry-email-hint enquiry-email-error"
+            />
+            <p class="field-hint" id="enquiry-email-hint">
+              Use your company email so we can find your account.
+            </p>
+            <p class="field-error" id="enquiry-email-error"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="enquiry-phone">Phone</label>
+              <input
+                id="enquiry-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                maxlength="20"
+                aria-describedby="enquiry-phone-error"
+              />
+              <p class="field-error" id="enquiry-phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="enquiry-company">Company name</label>
+              <input
+                id="enquiry-company"
+                name="companyName"
+                type="text"
+                autocomplete="organization"
+                maxlength="150"
+                aria-describedby="enquiry-company-error"
+              />
+              <p class="field-error" id="enquiry-company-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="enquiry-message">How can we help?</label>
+            <textarea
+              id="enquiry-message"
+              name="message"
+              rows="5"
+              maxlength="1000"
+              aria-describedby="enquiry-message-error"
+            ></textarea>
+            <p class="field-error" id="enquiry-message-error"></p>
+          </div>
+          <p class="form-status" data-form-status role="alert"></p>
+          <button type="submit" class="button">Send enquiry</button>
+        </form>
+        <div id="enquiry-thanks" class="thanks" tabindex="-1" hidden>
+          <h2>Thank you!</h2>
+          <p>Your enquiry has reached our sales team. Expect a reply within one working day.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

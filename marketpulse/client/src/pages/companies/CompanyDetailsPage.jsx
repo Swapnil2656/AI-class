@@ -12,12 +12,14 @@ import {
   canManageCompanies,
   STATUS_TONES,
 } from '../../constants/companies.js';
+import { eventLabel } from '../../constants/activities.js';
 import { canAccessPage } from '../../constants/navigation.js';
 import { ROLES } from '../../constants/roles.js';
 import { CompanyFormModal } from '../../features/companies/components/CompanyFormModal.jsx';
 import { IntentBadge } from '../../features/companies/components/IntentBadge.jsx';
 import { useArchiveCompany, useCompany } from '../../features/companies/companies.hooks.js';
 import { useUsers } from '../../features/users/users.hooks.js';
+import { ActivityTimeline } from '../../features/activities/components/ActivityTimeline.jsx';
 import { ContactsList } from '../../features/contacts/components/ContactsList.jsx';
 import { LeadsList } from '../../features/leads/components/LeadsList.jsx';
 import { useLocalParams } from '../../hooks/useLocalParams.js';
@@ -33,8 +35,6 @@ const BackLink = () => (
 );
 
 const websiteHref = (website) => (/^https?:\/\//i.test(website) ? website : `https://${website}`);
-const eventLabel = (key) => key.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
-
 function InfoPanel({ company }) {
   const rows = [
     [
@@ -108,10 +108,6 @@ function IntentPanel({ company }) {
     </div>
   );
 }
-
-const comingSoon = (title, task) => (
-  <EmptyState title={`${title} coming soon`} message={`This tab is built in Task ${task}.`} />
-);
 
 export default function CompanyDetailsPage() {
   const { id } = useParams();
@@ -193,7 +189,7 @@ export default function CompanyDetailsPage() {
       label: 'Leads',
       content: <LeadsList params={leadParams} setParams={setLeadParams} company={companyRef} />,
     },
-    { id: 'activity', label: 'Activity', content: comingSoon('Activity timeline', '07') },
+    { id: 'activity', label: 'Activity', content: <ActivityTimeline companyId={company._id} /> },
     { id: 'intent', label: 'Intent breakdown', content: <IntentPanel company={company} /> },
   ].filter(Boolean);
 

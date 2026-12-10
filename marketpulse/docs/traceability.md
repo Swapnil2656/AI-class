@@ -65,15 +65,15 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| TRK-01 | Demo website: home, product, pricing, about, contact, brochure download | `demo-site/*.html`, `assets/brochure.pdf` | Manual check in browser | 07 | Pending |
-| TRK-02 | Tracking script sends events to the backend | `demo-site/js/tracker.js` | Manual check: requests visible in network tab | 07 | Pending |
-| TRK-03 | Record homepage, product, pricing visits | `activity.service.js` `record` | `integration/activities.test.js` | 07 | Pending |
-| TRK-04 | Record brochure download | `tracker.js` click handler → `record` | `activities.test.js` | 07 | Pending |
-| TRK-05 | Record contact form submission and create a lead | `record` → `lead.service` `createFromEnquiry` | `activities.test.js` — lead and contact created | 07 | Pending |
-| TRK-06 | Detect repeated visits | Server-derived `repeat_visit` | `activities.test.js` — exactly one per new session | 07 | Pending |
+| TRK-01 | Demo website: home, product, pricing, about, contact, brochure download | `demo-site/*.html`, `assets/brochure.pdf` | Manual check in browser (Task 07) | 07 | Done (Task 07) |
+| TRK-02 | Tracking script sends events to the backend | `demo-site/js/tracker.js` | Manual check: events stored for each page, brochure and form | 07 | Done (Task 07) |
+| TRK-03 | Record homepage, product, pricing visits | `activity.service.js` `record` | `integration/activities.test.js` | 07 | Done (Task 07) |
+| TRK-04 | Record brochure download | `tracker.js` click handler → `record` | `activities.test.js` | 07 | Done (Task 07) |
+| TRK-05 | Record contact form submission and create a lead | `record` → `lead.service` `createFromEnquiry` | `activities.test.js` — lead and contact created | 07 | Done (Task 07) |
+| TRK-06 | Detect repeated visits | Server-derived `repeat_visit` | `activities.test.js` — exactly one per new session | 07 | Done (Task 07) |
 | TRK-07 | Activity fields: company/visitor ID, event type, page, timestamp, session ID, metadata | `models/Activity.js` | `unit/activity.model.test.js` | 02 | Done (Task 02) |
-| TRK-08 | Visitor associated with a company (simulated identity) | `activity.service.js` `identify` | `activities.test.js` — back-fill earlier events | 07 | Pending |
-| TRK-09 | Activities shown in the company timeline | `GET /api/activities?companyId=`; Activity timeline tab | `activities.test.js` + manual check | 07 | Pending |
+| TRK-08 | Visitor associated with a company (simulated identity) | `activity.service.js` `identify` | `activities.test.js` — back-fill earlier events | 07 | Done (Task 07) |
+| TRK-09 | Activities shown in the company timeline | `GET /api/activities?companyId=`; Activity timeline tab | `activities.test.js` + manual check; `ActivityTimeline.test.jsx` | 07 | Done (Task 07) |
 
 ## Module 5 — Buying intent scoring (Task 08)
 
@@ -89,7 +89,7 @@
 | SCORE-08 | Score breakdown in company details | `intentBreakdown`; Intent breakdown tab | `companies.test.js` + manual check | 08 | Pending |
 | SCORE-09 | Sort companies by intent score | See COMP-09 | `companies.test.js` | 05 | Done (Task 05) |
 | SCORE-10 | Scoring on backend only | No scoring code in `client/` | Code review | 08 | Pending |
-| SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | Pending |
+| SCORE-11 | No duplicate event processing | Unique `eventId` + per-session counting | `activities.test.js`, `intentScoring.test.js` | 07, 08 | In progress — duplicate `eventId` stored once and not reprocessed (Task 07); per-session counting in Task 08 |
 
 ## Module 6 — Marketing campaigns (Task 09)
 

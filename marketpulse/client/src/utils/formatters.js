@@ -23,6 +23,30 @@ export function formatDateTime(value) {
   return date ? dateTimeFormat.format(date) : '—';
 }
 
+const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' });
+const dayFormat = new Intl.DateTimeFormat('en-IN', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+export function formatTime(value) {
+  const date = toDate(value);
+  return date ? timeFormat.format(date) : '—';
+}
+
+/** "Today", "Yesterday", or e.g. "Mon, 7 Dec 2026" (local calendar days). */
+export function formatDayHeading(value, now = new Date()) {
+  const date = toDate(value);
+  if (!date) return '—';
+  const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((startOf(now) - startOf(date)) / 86_400_000);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  return dayFormat.format(date);
+}
+
 export function formatDate(value) {
   if (!value) return '—';
   const date = new Date(value);
