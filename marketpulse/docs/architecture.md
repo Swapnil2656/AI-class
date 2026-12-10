@@ -235,7 +235,7 @@ marketpulse/
 │   │   │   ├── ui/                  # Button, Input, Select, Modal, ConfirmDialog, Badge, Spinner,
 │   │   │   │                        # EmptyState, ErrorState, Toast
 │   │   │   ├── data/                # DataTable, Pagination, SearchInput, SortHeader
-│   │   │   └── charts/              # Recharts wrappers: BarChartCard, PieChartCard, LineChartCard, StatCard
+│   │   │   └── charts/              # Recharts wrappers: ChartCard, BarChartCard, LineChartCard, StatCard
 │   │   ├── context/
 │   │   │   ├── contexts.js          # Context objects (kept apart so provider files export only components)
 │   │   │   ├── AuthContext.jsx      # token, current user, login(), logout()
@@ -785,7 +785,7 @@ Logout is client-side (discard token) because JWTs are stateless; no endpoint is
 #### Analytics
 | Method | Endpoint | Purpose | Access | Status |
 |---|---|---|---|---|
-| GET | `/api/analytics/dashboard` | All Spec Module 7 metrics + chart series, scoped to the caller's role | All | Spec |
+| GET | `/api/analytics/dashboard` | `{ role, metrics, charts }`: the eight Spec Module 7 metrics and six chart series, each query starting from the caller's scope; widgets a role does not get are left out (rep: no campaigns or rep comparison; Marketing Manager: no lead widgets) | All | Spec *(Task 11)* |
 
 #### AI **[Optional — not in core scope]**
 | Method | Endpoint | Purpose | Status |

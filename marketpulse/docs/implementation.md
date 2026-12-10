@@ -556,17 +556,17 @@ All schemas: `{ timestamps: true }`, enums imported from `utils/constants.js`.
 | Converted leads, conversion rate | `$group` leads by status → derive converted ÷ total × 100 |
 | Revenue pipeline | `$match` status ∉ {Converted, Lost} → `$sum: estimatedValue` |
 | Leads by status | `$group: { _id: '$status', count }` — fill missing statuses with 0 |
-| Companies by industry | `$group: { _id: '$industry', count }`, sort desc |
+| Companies by industry | `$group: { _id: '$industry', count }`, sort desc; top 8, the rest summed as "Other" |
 | Monthly lead generation | last 12 months, `$group` by `$dateTrunc: { date: '$createdAt', unit: 'month' }` — fill empty months |
-| Campaign performance | per active/completed campaign: targeted, enquiries, converted (reuse `campaignAnalytics`) — limit to latest N |
-| High-intent companies | top 10 by `intentScore` within scope |
+| Campaign performance | per active/completed campaign: targeted, enquiries, converted (reuse `campaignAnalytics`) — latest 6 by start date |
+| High-intent companies | top 10 with `intentLevel: 'High'` by `intentScore` within scope |
 | Sales rep performance | leads `$group` by `assignedTo` → total, converted, pipeline value → `$lookup` users for names |
 
-Role shaping: Sales Rep → personal numbers only (rep performance chart omitted); Sales Manager → team; Marketing Manager → companies, intent, and campaign widgets (no rep performance); Admin → global.
+Role shaping: Sales Rep → personal numbers only (rep performance and campaign widgets omitted — reps have no campaign access); Sales Manager → team; Marketing Manager → companies, intent, and campaign widgets (no rep performance); Admin → global.
 
 #### 11.2 Frontend
-- [ ] `components/charts/`: `StatCard`, `BarChartCard`, `PieChartCard` (or donut), `LineChartCard` — each with loading and empty states.
-- [ ] `DashboardPage` — KPI row (8 metrics), then the six charts in a responsive grid; widgets hidden when absent from the response; refetch on window focus and after relevant mutations.
+- [x] `components/charts/`: `StatCard`, `BarChartCard`, `LineChartCard` and the shared `ChartCard` frame (title, loading, empty, "Table" view) — no pie chart: seven statuses and up to nine industries read better as bars (decisions.md, Task 11).
+- [x] `DashboardPage` — KPI row (8 metrics), then the six charts in a responsive grid; widgets hidden when absent from the response; refetch on window focus and after relevant mutations.
 
 #### Tests
 - Each metric equals a hand-computed value on a fixed fixture dataset.

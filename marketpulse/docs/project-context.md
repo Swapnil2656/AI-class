@@ -87,7 +87,7 @@ Answered in Task 00: **individual project** (Q-01); **no fixed deadline** (Q-02)
 ## Part B — Current project context *(update after every task)*
 
 ```
-# Current Project Context — last updated 2026-12-10 (after Task 10)
+# Current Project Context — last updated 2026-12-10 (after Task 11)
 
 ## Project
 MarketPulse — B2B sales and marketing intelligence platform (MERN)
@@ -182,9 +182,14 @@ TanStack Query, static demo site with tracker. See docs/architecture.md.
   SocketContext (toast + query refresh), NotificationBell, TasksPage,
   NotificationsPage, "Add follow-up task" on lead and company pages
   — 363 server tests, 95 client tests
+- Task 11: GET /api/analytics/dashboard (8 metrics, 6 chart series, all from
+  scoped aggregations; widgets shaped per role), DashboardPage with StatCard,
+  BarChartCard, LineChartCard, ChartCard (loading, empty, table view);
+  Recharts; dashboard refreshes after any change and on live notifications
+  — 375 server tests, 103 client tests
 
 ## Current task
-Task 10 done. Next: Task 11 — analytics dashboard.
+Task 11 done. Next: Task 12 — hardening, testing and documentation.
 
 ## Important decisions
 - MERN + JWT + bcrypt + Socket.IO (required by spec)
@@ -204,10 +209,12 @@ Task 10 done. Next: Task 11 — analytics dashboard.
   Admin only; campaign end date counts as a whole day (UTC)
 - Task 10: nobody is notified of their own change; unassigned records go to
   Sales Managers; Overdue set only by the job; a linked lead brings its company
+- A-03, A-06 confirmed; dashboard has no pie chart (bars compare better);
+  reps get no campaign widgets, Marketing Managers no lead widgets
 
 ## Pending
 - Answers to open questions Q-03, Q-10 (each before its task)
-- Tasks 11–13 (Task 14 optional)
+- Tasks 12–13 (Task 14 optional)
 
 ## Known issues
 - An open socket is not closed when its user is deactivated or changes
@@ -215,5 +222,5 @@ Task 10 done. Next: Task 11 — analytics dashboard.
   reconnects (the handshake then refuses it)
 
 ## Next action
-Start Task 11 (analytics dashboard) on main. Read its task file first.
+Start Task 12 (hardening, testing and documentation) on main. Read its task file first.
 ```

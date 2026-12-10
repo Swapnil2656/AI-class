@@ -2,7 +2,7 @@
 
 **AI-powered B2B sales and marketing intelligence platform** · *Build. Analyze. Prioritize. Convert.*
 
-> **Current status: Task 10 done — follow-up tasks (Pending / Overdue / Completed, assignment rules, reminders), stored notifications for the five Spec triggers, and live delivery over Socket.IO with a notification bell; analytics dashboard next (Task 11).** Commands marked *Verified*
+> **Current status: Task 11 done — role-aware analytics dashboard (8 metrics, 6 charts from aggregation pipelines, table views, live refresh); hardening, testing and documentation next (Task 12).** Commands marked *Verified*
 > have been run successfully; anything not yet built is marked *Planned*. This file only states
 > verified facts.
 
@@ -48,7 +48,7 @@ Permissions are enforced on the backend. See [architecture.md §3.6](./architect
 | 4 | Activity tracking | Demo ERP website, tracking script, company activity timeline | Done (Task 07) |
 | 5 | Intent scoring | Backend score (0–100), Low/Medium/High, breakdown, duplicate protection | Done (Task 08) |
 | 6 | Campaigns | Target criteria, matching companies, campaign accounts, campaign analytics | Done (Task 09) |
-| 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Pending |
+| 7 | Analytics dashboard | 8 metrics, 6 charts, aggregation pipelines, role-scoped data | Done (Task 11) |
 | 8 | Tasks and notifications | Follow-up tasks, overdue tracking, Socket.IO real-time notifications | Done (Task 10) |
 | — | AI extensions *(optional)* | Account summary, sales assistant, natural-language search, campaign generator | Not planned yet |
 
@@ -183,5 +183,6 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | Task 08 — intent scoring engine (once per session per event type, cap 100, idempotent recalculation on every event and in the seed) and the Intent breakdown tab | |
 | Task 09 — campaigns API (CRUD, creator-or-Admin edits, audience matching, accounts, analytics with date window and weekly trend) and Campaigns / Campaign Details pages | |
 | Task 10 — tasks API (scoped views, assignment rules, links), notification service with the five triggers, Socket.IO delivery, reminder job (due soon, overdue) and Tasks / Notifications pages, notification bell, "Add follow-up task" | |
+| Task 11 — analytics API (`GET /api/analytics/dashboard`: metrics and chart series per role from aggregation pipelines) and Dashboard page (KPI cards, Recharts bar and line charts with table views, refresh after changes) | |
 
 Progress is tracked in [traceability.md](./traceability.md) and [project-context.md](./project-context.md).

@@ -5198,6 +5198,152 @@
           }
         }
       ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard — admin, every metric and chart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"eight metrics\", () => pm.expect(pm.response.json().data.metrics).to.have.all.keys(\"totalCompanies\", \"totalContacts\", \"totalLeads\", \"highIntentAccounts\", \"activeCampaigns\", \"convertedLeads\", \"conversionRate\", \"revenuePipeline\"));",
+                  "pm.test(\"six charts\", () => pm.expect(pm.response.json().data.charts).to.have.all.keys(\"leadsByStatus\", \"companiesByIndustry\", \"monthlyLeads\", \"campaignPerformance\", \"highIntentCompanies\", \"repPerformance\"));",
+                  "pm.test(\"seven statuses and twelve months\", () => { const c = pm.response.json().data.charts; pm.expect(c.leadsByStatus).to.have.length(7); pm.expect(c.monthlyLeads).to.have.length(12); });",
+                  "pm.test(\"conversion rate = converted ÷ total × 100 (A-03)\", () => { const m = pm.response.json().data.metrics; pm.expect(m.conversionRate).to.eql(m.totalLeads ? Math.round(m.convertedLeads / m.totalLeads * 1000) / 10 : 0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard — sales rep, personal numbers only",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"no campaign or rep widgets\", () => { const d = pm.response.json().data; pm.expect(d.role).to.eql(\"sales_rep\"); pm.expect(d.metrics).to.not.have.property(\"activeCampaigns\"); pm.expect(d.charts).to.have.all.keys(\"leadsByStatus\", \"companiesByIndustry\", \"monthlyLeads\", \"highIntentCompanies\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "dashboard"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{repToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard — marketing manager, no lead widgets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"companies, intent and campaigns\", () => { const d = pm.response.json().data; pm.expect(d.metrics).to.have.all.keys(\"totalCompanies\", \"totalContacts\", \"highIntentAccounts\", \"activeCampaigns\"); pm.expect(d.charts).to.have.all.keys(\"companiesByIndustry\", \"highIntentCompanies\", \"campaignPerformance\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "dashboard"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{mmToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard — no token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "dashboard"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
     }
   ]
 }

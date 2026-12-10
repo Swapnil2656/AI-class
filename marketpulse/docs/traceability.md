@@ -108,16 +108,16 @@
 
 | ID | Requirement | Implementation | Test | Task | Status |
 |---|---|---|---|---|---|
-| DASH-01 | Metrics: total companies, contacts, leads | `analytics.service.getDashboard` | `integration/analytics.test.js` | 11 | Pending |
-| DASH-02 | High-intent accounts, active campaigns | `getDashboard` | `analytics.test.js` | 11 | Pending |
-| DASH-03 | Converted leads, conversion rate | `getDashboard` | `analytics.test.js` | 11 | Pending |
-| DASH-04 | Revenue pipeline | `getDashboard` (`estimatedValue` sum) | `analytics.test.js` | 11 | Pending |
-| DASH-05 | Charts: leads by status, companies by industry, monthly leads | Aggregations + chart components | `analytics.test.js` — empty months = 0 | 11 | Pending |
-| DASH-06 | Charts: campaign performance, high-intent companies, rep performance | Aggregations + chart components | `analytics.test.js` | 11 | Pending |
-| DASH-07 | Data from backend APIs and real records; nothing hard-coded | `GET /api/analytics/dashboard` | `analytics.test.js` + code review | 11 | Pending |
-| DASH-08 | Updates when records change | Query invalidation after mutations | Manual check | 11 | Pending |
-| DASH-09 | Users only see data they may access | Scope filters in every pipeline | `analytics.test.js` — rep sees own numbers | 11 | Pending |
-| DASH-10 | Aggregation pipelines used | `analytics.service.js` | Code review | 11 | Pending |
+| DASH-01 | Metrics: total companies, contacts, leads | `analytics.service.getDashboard` (`countDocuments` on scope); `StatCard` | `integration/analytics.test.js` — hand-calculated fixture | 11 | Done (Task 11) |
+| DASH-02 | High-intent accounts, active campaigns | `getDashboard` | `analytics.test.js` — archived campaign and company excluded | 11 | Done (Task 11) |
+| DASH-03 | Converted leads, conversion rate | `leadTotals` (one `$group` by status; A-03) | `analytics.test.js` — 33.3 % admin, 28.6 % manager, 25 % rep | 11 | Done (Task 11) |
+| DASH-04 | Revenue pipeline | `leadTotals` (`estimatedValue` of open leads; A-06) | `analytics.test.js` | 11 | Done (Task 11) |
+| DASH-05 | Charts: leads by status, companies by industry, monthly leads | `leadTotals`, `companiesByIndustry`, `monthlyLeads` (`$dateTrunc` by month); `BarChartCard`, `LineChartCard` | `analytics.test.js` — all seven statuses, empty months = 0, window edges; `DashboardPage.test.jsx` | 11 | Done (Task 11) |
+| DASH-06 | Charts: campaign performance, high-intent companies, rep performance | `campaignPerformance` (reuses `campaignAnalytics`), `highIntentCompanies`, `repPerformance` (`$lookup` from users) | `analytics.test.js` | 11 | Done (Task 11) |
+| DASH-07 | Data from backend APIs and real records; nothing hard-coded | `GET /api/analytics/dashboard`; the client only formats | `analytics.test.js`; `DashboardPage.test.jsx`; live numbers matched direct MongoDB counts | 11 | Done (Task 11) |
+| DASH-08 | Updates when records change | Any successful mutation and any live notification invalidate the dashboard query; refetch on window focus | `analytics.test.js` — create and convert change the numbers; `queryClient.test.js`; manual check in the browser | 11 | Done (Task 11) |
+| DASH-09 | Users only see data they may access | Every pipeline starts from `accessScope`; role-shaped widgets | `analytics.test.js` — rep, manager and Marketing Manager | 11 | Done (Task 11) |
+| DASH-10 | Aggregation pipelines used | `analytics.service.js` (`aggregate`, `countDocuments`; no documents counted in JavaScript) | Code review | 11 | Done (Task 11) |
 
 ## Module 8 — Tasks and notifications (Task 10)
 

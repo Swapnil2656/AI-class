@@ -5,6 +5,7 @@ import { ENTITY_QUERY_KEYS } from '../constants/notifications.js';
 import { notificationsKey } from '../features/notifications/notifications.hooks.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import { dashboardKey } from '../lib/queryClient.js';
 import { tokenStorage } from '../lib/tokenStorage.js';
 import { SocketContext } from './contexts.js';
 
@@ -39,6 +40,8 @@ export function SocketProvider({ children }) {
       queryClient.invalidateQueries({ queryKey: notificationsKey });
       const related = ENTITY_QUERY_KEYS[notification.entityType];
       if (related) queryClient.invalidateQueries({ queryKey: related });
+      // Lead, intent and campaign events change dashboard numbers too.
+      queryClient.invalidateQueries({ queryKey: dashboardKey });
     });
 
     return () => {
