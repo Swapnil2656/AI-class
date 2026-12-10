@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { useToast } from '../../../hooks/useToast.js';
 import { useMarkAllRead, useNotifications } from '../notifications.hooks.js';
 import { useOpenNotification } from '../useOpenNotification.js';
 import { NotificationItem } from './NotificationItem.jsx';
@@ -12,6 +13,7 @@ export function NotificationBell() {
   const ref = useRef(null);
   const query = useNotifications(LATEST);
   const markAllRead = useMarkAllRead();
+  const toast = useToast();
   const openNotification = useOpenNotification();
   const unread = query.data?.meta.unreadCount ?? 0;
   const items = query.data?.items ?? [];
@@ -60,14 +62,20 @@ export function NotificationBell() {
             {unread > 0 && (
               <button
                 type="button"
-                onClick={() => markAllRead.mutate()}
+                onClick={() =>
+                  markAllRead.mutate(undefined, { onError: (e) => toast.error(e.message) })
+                }
                 className="text-xs font-medium text-indigo-700 hover:underline"
               >
                 Mark all read
               </button>
             )}
           </div>
-          {items.length === 0 ? (
+          {query.isError ? (
+            <p role="alert" className="px-4 py-6 text-center text-sm text-red-700">
+              Notifications could not be loaded. {query.error.message}
+            </p>
+          ) : items.length === 0 ? (
             <p className="px-4 py-6 text-center text-sm text-slate-500">
               {query.isPending ? 'Loading…' : 'No notifications yet'}
             </p>

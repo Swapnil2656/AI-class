@@ -74,4 +74,38 @@ describe('AppLayout notification bell', () => {
       '/notifications',
     );
   });
+
+  // A 4xx is not retried, so the error shows straight away.
+  const failure = (message) => Object.assign(new Error(message), { status: 403 });
+
+  it('says so when notifications cannot be loaded', async () => {
+    notificationsApi.listNotifications.mockRejectedValue(failure('Access denied'));
+    renderLayout(ROLES.SALES_REP);
+    await userEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Notifications could not be loaded. Access denied',
+    );
+    expect(screen.queryByText('No notifications yet')).not.toBeInTheDocument();
+  });
+
+  it('shows an error toast when "Mark all read" fails', async () => {
+    notificationsApi.listNotifications.mockResolvedValue({
+      items: [
+        {
+          _id: 'n1',
+          title: 'Lead assigned to you',
+          entityType: 'lead',
+          entityId: 'l1',
+          read: false,
+          createdAt: '2026-12-10T09:00:00.000Z',
+        },
+      ],
+      meta: { unreadCount: 1 },
+    });
+    notificationsApi.markAllRead.mockRejectedValue(failure('Session expired'));
+    renderLayout(ROLES.SALES_REP);
+    await userEvent.click(await screen.findByRole('button', { name: 'Notifications, 1 unread' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mark all read' }));
+    expect(await screen.findByText('Session expired')).toBeInTheDocument();
+  });
 });

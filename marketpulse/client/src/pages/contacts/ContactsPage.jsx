@@ -13,7 +13,10 @@ export default function ContactsPage() {
   // The URL only holds the id; the name for the filter chip comes from the company itself.
   const filterCompany = useCompany(params.companyId);
   const selected = params.companyId
-    ? { _id: params.companyId, name: filterCompany.data?.name ?? 'Loading…' }
+    ? {
+        _id: params.companyId,
+        name: filterCompany.isError ? 'Unknown company' : (filterCompany.data?.name ?? 'Loading…'),
+      }
     : null;
 
   return (

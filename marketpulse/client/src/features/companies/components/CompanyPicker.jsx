@@ -113,7 +113,11 @@ export function CompanyPicker({
           role="listbox"
           className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-sm shadow-lg ring-1 ring-slate-200"
         >
-          {options.length === 0 ? (
+          {results.isError ? (
+            <li role="alert" className="px-3 py-2 text-red-700">
+              Companies could not be loaded. {results.error.message}
+            </li>
+          ) : options.length === 0 ? (
             <li className="px-3 py-2 text-slate-500">No companies found</li>
           ) : (
             options.map((company, index) => (
