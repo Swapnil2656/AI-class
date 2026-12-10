@@ -58,6 +58,20 @@ beforeEach(async () => {
   ]);
 });
 
+describe('authentication', () => {
+  it.each([
+    ['get', ''],
+    ['post', ''],
+    ['get', `/${objectId()}`],
+    ['put', `/${objectId()}`],
+    ['delete', `/${objectId()}`],
+  ])('%s /api/tasks%s without a token → 401', async (method, url) => {
+    const res = await request(app)[method](`/api/tasks${url}`);
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHORIZED');
+  });
+});
+
 describe('POST /api/tasks', () => {
   const body = (overrides = {}) => ({
     title: 'Send proposal',
