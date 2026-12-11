@@ -3,7 +3,7 @@
 > These rules apply to every AI coding agent working on MarketPulse (Codex, Claude Code, or similar).
 > This file lives in `docs/` by project decision (D-01 in [decisions.md](./decisions.md)), so agents
 > do **not** load it automatically. Every task prompt must begin with:
-> *"Read `marketpulse/docs/AGENTS.md` first and follow it."*
+> *"Read `docs/AGENTS.md` first and follow it."*
 >
 > **Check it loaded:** ask the agent to "Summarize the current instructions" before the first task.
 > Its answer must mention the read-first list and restrictions below.
@@ -135,4 +135,4 @@ Never write "tests pass" unless you ran them and saw them pass.
 | Format | `npm run format` / `format:check` ✔ | `npm run format` / `format:check` ✔ |
 | Seed data | `npm run seed` ✔ (replaces all data) | — |
 
-✔ = verified (Tasks 00–04). Others are added by the task shown. Formatting rules live in `marketpulse/.prettierrc.json` and are shared by both apps.
+✔ = verified (Tasks 00–04). Others are added by the task shown. Formatting rules live in `.prettierrc.json` at the repository root and are shared by both apps.

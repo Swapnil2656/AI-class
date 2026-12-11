@@ -200,7 +200,7 @@ sequenceDiagram
 The repository is a single Git repo with three independent apps. There is **no shared code package** between client and server — enum values (roles, statuses) are duplicated deliberately in one constants file on each side (see Rule R9).
 
 ```
-marketpulse/
+(repository root)
 ├── client/                          # React SPA (Vite)
 │   ├── public/
 │   ├── src/

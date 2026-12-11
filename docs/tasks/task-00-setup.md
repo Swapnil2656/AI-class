@@ -13,7 +13,7 @@ Settle open decisions, produce Milestone 1 planning artefacts, and create an emp
 ## Requirements
 1. Record answers to Q-01 and Q-02, and approve or change every **Proposed** ADR in [decisions.md](../decisions.md).
 2. Create low-fidelity wireframes for Login, Dashboard, Companies list, Company details, Leads, Campaign details, Tasks, Notifications in `docs/wireframes/`.
-3. Create `marketpulse/.gitignore` ignoring `node_modules/`, `.env`, `.env.*` (keep `.env.example`), `dist/`, `coverage/`, `.DS_Store`.
+3. Create `.gitignore` ignoring `node_modules/`, `.env`, `.env.*` (keep `.env.example`), `dist/`, `coverage/`, `.DS_Store`.
 4. Initialise `server/` as an ES-module Node project with the empty folder tree from architecture §2.
 5. Initialise `client/` with Vite's React template.
 6. Create the empty `demo-site/` folder tree.

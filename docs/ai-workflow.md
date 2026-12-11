@@ -83,9 +83,9 @@ and confirm the next task from implementation.md. Do not write code yet.
 ### 4.2 Repository inspection — coding agent, read-only
 
 ```
-Read marketpulse/docs/AGENTS.md first and follow it.
+Read docs/AGENTS.md first and follow it.
 
-Inspect the marketpulse/ folder WITHOUT modifying any files or installing packages.
+Inspect the repository WITHOUT modifying any files or installing packages.
 
 Report:
 1. Folder structure of client/, server/, demo-site/ (what exists today).
@@ -108,9 +108,9 @@ Replace `NN` and the title. Everything task-specific is already in the task file
 # Task NN: <title>
 
 Read first, in this order:
-1. marketpulse/docs/AGENTS.md — follow it for the whole task
-2. marketpulse/docs/project-context.md
-3. marketpulse/docs/tasks/task-NN-<name>.md — this is the scope
+1. docs/AGENTS.md — follow it for the whole task
+2. docs/project-context.md
+3. docs/tasks/task-NN-<name>.md — this is the scope
 4. The architecture.md sections the task file lists
 
 Then, before editing anything:

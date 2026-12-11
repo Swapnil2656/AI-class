@@ -73,11 +73,12 @@ Reasons for each choice: [architecture.md §6](./architecture.md#6-architectural
 ## 7. Repository layout
 
 ```
-marketpulse/
+(repository root)
 ├── client/      React single-page app (Vite, Tailwind, React Router, TanStack Query)
-├── server/      Express API, Socket.IO, scheduled jobs (empty tree — code from Task 01)
+├── server/      Express API, Socket.IO, scheduled jobs
 ├── demo-site/   GemLedger ERP — fictional vendor website with tracking script (static HTML, CSS, JS)
 ├── docs/        All project documentation (this folder)
+├── render.yaml  Render Blueprint for the API (Task 13)
 ├── .gitignore
 └── .prettierrc.json   Shared formatting rules for both apps
 ```
@@ -87,10 +88,10 @@ Full tree with responsibilities: [architecture.md §2](./architecture.md#2-folde
 ## 8. Installation *(Verified)*
 
 ```bash
-cd marketpulse/server && npm install
+cd server && npm install
 ```
 ```bash
-cd marketpulse/client && npm install
+cd client && npm install
 ```
 
 Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env`, then fill in real values.
@@ -164,7 +165,7 @@ Full rules: [AGENTS.md](./AGENTS.md) and [architecture.md §8](./architecture.md
 | [ai-workflow.md](./ai-workflow.md) | How we work with AI tools, with ready prompts | Workflow changes |
 | [wireframes/](./wireframes/README.md) | Low-fidelity layouts of the main pages | A page layout changes |
 
-> **AGENTS.md location:** all docs live in `docs/` by project decision (D-01 in [decisions.md](./decisions.md)). Coding agents such as Codex load `AGENTS.md` automatically only from the repository root down to the folder they work in, so they will **not** find `docs/AGENTS.md` on their own. Every agent prompt must start with "Read `marketpulse/docs/AGENTS.md` first" (the prompts in [ai-workflow.md](./ai-workflow.md) already do).
+> **AGENTS.md location:** all docs live in `docs/` by project decision (D-01 in [decisions.md](./decisions.md)). Coding agents such as Codex load `AGENTS.md` automatically only from the repository root down to the folder they work in, so they will **not** find `docs/AGENTS.md` on their own. Every agent prompt must start with "Read `docs/AGENTS.md` first" (the prompts in [ai-workflow.md](./ai-workflow.md) already do).
 
 ## 15. Current status
 

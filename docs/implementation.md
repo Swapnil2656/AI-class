@@ -46,7 +46,7 @@ Ordering principles:
 3. **Dependencies drive order.** Leads need companies and contacts; scoring needs activities; campaign analytics needs leads and activities; the dashboard needs everything.
 4. **One phase = one pull request** (or a small number of PRs), reviewed against the Definition of Done (§3.4).
 
-All paths below are relative to the `marketpulse/` folder of the repository.
+All paths below are relative to the repository root.
 
 ---
 
@@ -175,7 +175,7 @@ Get a yes/no on each item before Phase 1 starts. Record answers in `architecture
 - [ ] Low-fidelity wireframes for: Login, Dashboard, Companies list, Company details, Leads (table + status), Campaign details, Tasks, Notifications. Store in `docs/wireframes/` and add that folder to Arch §2 in the same PR.
 
 #### 0.3 Repository skeleton
-- [ ] `marketpulse/.gitignore` — `node_modules/`, `.env`, `.env.*` (but not `.env.example`), `dist/`, `coverage/`, `.DS_Store`.
+- [ ] `.gitignore` — `node_modules/`, `.env`, `.env.*` (but not `.env.example`), `dist/`, `coverage/`, `.DS_Store`.
 - [ ] `server/` — `npm init`, `"type": "module"`, folder tree from Arch §2 with empty `src/` subfolders.
 - [ ] `client/` — `npm create vite@latest client -- --template react`.
 - [ ] `demo-site/` — empty folder structure from Arch §2.
@@ -674,7 +674,7 @@ Maps to Spec §15.
 
 | # | Deliverable | Produced in | Location |
 |---|---|---|---|
-| 1 | GitHub repository | P0 → P13 | this repository, `marketpulse/` |
+| 1 | GitHub repository | P0 → P13 | this repository |
 | 2 | Project documentation | P0, P12 | `docs/` (README, architecture, decisions, this file, tasks, traceability) |
 | 3 | Database design | P0, P2 | `docs/architecture.md` §4 (ER diagram) |
 | 4 | API documentation | P12 | `docs/api.md` |
