@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { Button } from '../../components/ui/Button.jsx';
 import { FormField } from '../../components/ui/FormField.jsx';
 import { Input } from '../../components/ui/Input.jsx';
+import { PasswordInput } from '../../components/ui/PasswordInput.jsx';
 import { loginSchema } from '../../features/auth/auth.schemas.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { redirectTarget } from '../../routes/redirectTarget.js';
@@ -32,9 +33,14 @@ export default function LoginPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-lg font-semibold text-slate-900">Log in to your account</h1>
+      <h1 className="font-display text-2xl font-semibold tracking-tight text-slate-900">
+        Welcome back
+      </h1>
+      <p className="mt-1 mb-7 text-sm text-slate-500">
+        Log in to see which accounts are showing buying intent.
+      </p>
       {location.state?.reason === 'expired' && !serverError && (
-        <p role="status" className="mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p role="status" className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
           Your session has ended. Please log in again.
         </p>
       )}
@@ -43,21 +49,21 @@ export default function LoginPage() {
           <Input type="email" autoComplete="email" {...register('email')} />
         </FormField>
         <FormField label="Password" htmlFor="password" error={errors.password?.message}>
-          <Input type="password" autoComplete="current-password" {...register('password')} />
+          <PasswordInput autoComplete="current-password" {...register('password')} />
         </FormField>
         {serverError && (
-          <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
             {serverError}
           </p>
         )}
-        <Button type="submit" className="w-full" isLoading={isSubmitting}>
+        <Button type="submit" className="min-h-11 w-full" isLoading={isSubmitting}>
           Log in
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-500">
-        No account?{' '}
-        <Link to="/register" className="font-medium text-brand-600 hover:underline">
-          Register
+      <p className="mt-8 border-t border-slate-100 pt-6 text-center text-sm text-slate-500">
+        New to MarketPulse?{' '}
+        <Link to="/register" className="font-semibold text-brand-700 hover:underline">
+          Create an account
         </Link>
       </p>
     </>

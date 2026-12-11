@@ -54,4 +54,18 @@ describe('LoginPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     expect(await screen.findByText('dashboard page')).toBeInTheDocument();
   });
+
+  it('shows and hides the password on request', async () => {
+    renderLogin(vi.fn());
+    const password = screen.getByLabelText('Password');
+    await userEvent.type(password, 'Secret123');
+    expect(password).toHaveAttribute('type', 'password');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }));
+    expect(password).toHaveAttribute('type', 'text');
+    expect(password).toHaveValue('Secret123');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Hide password' }));
+    expect(password).toHaveAttribute('type', 'password');
+  });
 });
