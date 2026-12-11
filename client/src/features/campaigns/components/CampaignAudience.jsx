@@ -25,7 +25,7 @@ const companyColumns = (company) => [
         <div className="min-w-24">
           <Link
             to={`/companies/${c._id}`}
-            className="font-medium text-slate-900 hover:text-indigo-700 hover:underline"
+            className="font-medium text-slate-900 hover:text-brand-700 hover:underline"
           >
             {c.name}
           </Link>
@@ -116,7 +116,7 @@ function MatchingCompanies({ campaignId }) {
           <input
             type="checkbox"
             aria-label={`Select ${c.name}`}
-            className="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
+            className="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
             checked={selected.has(c._id)}
             onChange={() => toggle(c._id)}
           />

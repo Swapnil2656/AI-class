@@ -65,7 +65,7 @@ export function LeadsList({ params, setParams, company }) {
         <div className="min-w-40">
           <Link
             to={`/leads/${l._id}`}
-            className="font-medium text-slate-900 hover:text-indigo-700 hover:underline"
+            className="font-medium text-slate-900 hover:text-brand-700 hover:underline"
           >
             {l.title}
           </Link>
@@ -82,7 +82,7 @@ export function LeadsList({ params, setParams, company }) {
       header: 'Company',
       className: 'hidden sm:table-cell',
       render: (l) => (
-        <Link to={`/companies/${l.company?._id}`} className="hover:text-indigo-700 hover:underline">
+        <Link to={`/companies/${l.company?._id}`} className="hover:text-brand-700 hover:underline">
           {l.company?.name}
         </Link>
       ),

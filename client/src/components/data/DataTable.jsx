@@ -55,8 +55,8 @@ export function DataTable({
         key={rowKey(row)}
         onClick={onRowClick ? () => onRowClick(row) : undefined}
         className={cn(
-          'border-t border-slate-100',
-          onRowClick && 'cursor-pointer hover:bg-slate-50',
+          'border-t border-slate-100 transition-colors hover:bg-slate-50/60',
+          onRowClick && 'cursor-pointer',
         )}
       >
         {columns.map((column) => (
@@ -69,10 +69,10 @@ export function DataTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg bg-white ring-1 ring-slate-200">
+    <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
       <table className="min-w-full" aria-busy={isLoading || undefined}>
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-slate-50">
+        <thead className="bg-slate-50/70">
           <tr>
             {columns.map((column) => (
               <th
@@ -80,7 +80,7 @@ export function DataTable({
                 scope="col"
                 aria-sort={column.sortField ? sortDirection(column.sortField, sort) : undefined}
                 className={cn(
-                  'px-4 py-2.5 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-slate-600 uppercase',
+                  'px-4 py-3 text-left text-[11px] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase',
                   column.className,
                 )}
               >

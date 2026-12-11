@@ -62,7 +62,7 @@ export function ContactsList({ params, setParams, company }) {
       key: 'email',
       header: 'Email',
       render: (c) => (
-        <a href={`mailto:${c.email}`} className="break-all text-indigo-700 hover:underline">
+        <a href={`mailto:${c.email}`} className="break-all text-brand-700 hover:underline">
           {c.email}
         </a>
       ),
@@ -81,10 +81,7 @@ export function ContactsList({ params, setParams, company }) {
       className: 'hidden sm:table-cell',
       render: (c) =>
         c.company ? (
-          <Link
-            to={`/companies/${c.company._id}`}
-            className="hover:text-indigo-700 hover:underline"
-          >
+          <Link to={`/companies/${c.company._id}`} className="hover:text-brand-700 hover:underline">
             {c.company.name}
           </Link>
         ) : (

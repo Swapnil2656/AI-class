@@ -169,7 +169,7 @@ export default function LeadDetailsPage() {
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <LeadStatusBadge status={lead.status} />
             {lead.source === 'website_enquiry' && <Badge tone="purple">Website enquiry</Badge>}
-            <Link to={`/companies/${lead.company._id}`} className="text-indigo-700 hover:underline">
+            <Link to={`/companies/${lead.company._id}`} className="text-brand-700 hover:underline">
               {lead.company.name}
             </Link>
             <span>· {formatCurrency(lead.estimatedValue)}</span>

@@ -57,7 +57,7 @@ export function CampaignKpis({ analytics }) {
             aria-valuenow={Math.min(convertedLeads, targetConversions)}
           >
             <div
-              className={`h-1.5 rounded-full ${targetReached ? 'bg-green-500' : 'bg-indigo-500'}`}
+              className={`h-1.5 rounded-full ${targetReached ? 'bg-green-500' : 'bg-brand-500'}`}
               style={{ width: `${progress}%` }}
             />
           </dd>

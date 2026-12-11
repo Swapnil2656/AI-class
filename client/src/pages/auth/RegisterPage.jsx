@@ -74,7 +74,7 @@ export default function RegisterPage() {
       </form>
       <p className="mt-6 text-center text-sm text-slate-500">
         Already registered?{' '}
-        <Link to="/login" className="font-medium text-indigo-600 hover:underline">
+        <Link to="/login" className="font-medium text-brand-600 hover:underline">
           Log in
         </Link>
       </p>

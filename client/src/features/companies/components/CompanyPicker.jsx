@@ -134,7 +134,7 @@ export function CompanyPicker({
                 onMouseEnter={() => setActive(index)}
                 className={cn(
                   'cursor-pointer px-3 py-2',
-                  index === active ? 'bg-indigo-50 text-indigo-900' : 'text-slate-700',
+                  index === active ? 'bg-brand-50 text-brand-900' : 'text-slate-700',
                 )}
               >
                 <span className="font-medium">{company.name}</span>

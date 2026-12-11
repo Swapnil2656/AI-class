@@ -2,6 +2,7 @@ import { BarChartCard } from '../../components/charts/BarChartCard.jsx';
 import { LineChartCard } from '../../components/charts/LineChartCard.jsx';
 import { StatCard } from '../../components/charts/StatCard.jsx';
 import { ErrorState } from '../../components/ui/ErrorState.jsx';
+import { HighIntentAccounts } from '../../features/companies/components/HighIntentAccounts.jsx';
 import { PageHeader } from '../../components/ui/PageHeader.jsx';
 import { ROLES } from '../../constants/roles.js';
 import { useDashboard } from '../../features/analytics/analytics.hooks.js';
@@ -48,19 +49,27 @@ const monthFormat = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'UTC',
 });
 const formatMonth = (month) => monthFormat.format(new Date(`${month}-01T00:00:00Z`));
+const todayFormat = new Intl.DateTimeFormat('en-IN', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+});
+
+const KPI_GRID = 'grid grid-cols-2 gap-3 sm:grid-cols-4';
+const WIDE = 'lg:col-span-2';
 
 /** Placeholders while the first response is on its way. */
 function LoadingDashboard() {
   return (
     <>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Key metrics">
+      <dl className={KPI_GRID} aria-label="Key metrics">
         {KPIS.slice(0, 4).map((k) => (
           <StatCard key={k.key} label={k.label} loading />
         ))}
       </dl>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <HighIntentAccounts loading className={WIDE} />
         <BarChartCard title="Leads by status" series={[{ key: 'count' }]} loading />
-        <LineChartCard title="Monthly lead generation" loading />
       </div>
     </>
   );
@@ -80,7 +89,7 @@ export default function DashboardPage() {
     const kpis = KPIS.filter((k) => metrics[k.key] !== undefined);
     content = (
       <>
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Key metrics">
+        <dl className={KPI_GRID} aria-label="Key metrics">
           {kpis.map((k) => (
             <StatCard
               key={k.key}
@@ -91,7 +100,10 @@ export default function DashboardPage() {
           ))}
         </dl>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-3">
+          {charts.highIntentCompanies && (
+            <HighIntentAccounts companies={charts.highIntentCompanies} className={WIDE} />
+          )}
           {charts.leadsByStatus && (
             <BarChartCard
               title="Leads by status"
@@ -107,6 +119,7 @@ export default function DashboardPage() {
           )}
           {charts.monthlyLeads && (
             <LineChartCard
+              className={WIDE}
               title="Monthly lead generation"
               description="Leads created in each of the last 12 months"
               data={charts.monthlyLeads}
@@ -131,19 +144,8 @@ export default function DashboardPage() {
               emptyMessage="Companies appear here once they are added."
             />
           )}
-          {charts.highIntentCompanies && (
-            <BarChartCard
-              title="High-intent companies"
-              description="Top 10 by intent score"
-              data={charts.highIntentCompanies}
-              categoryKey="name"
-              categoryLabel="Company"
-              series={[{ key: 'intentScore', name: 'Intent score' }]}
-              rows
-              extraColumns={[{ key: 'industry', label: 'Industry' }]}
-              emptyMessage="No company has reached high intent yet."
-            />
-          )}
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
           {charts.campaignPerformance && (
             <BarChartCard
               title="Campaign performance"
@@ -193,7 +195,11 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Dashboard" description={DESCRIPTIONS[user?.role]} />
+      <PageHeader
+        eyebrow={todayFormat.format(new Date())}
+        title="Dashboard"
+        description={DESCRIPTIONS[user?.role]}
+      />
       {content}
     </div>
   );

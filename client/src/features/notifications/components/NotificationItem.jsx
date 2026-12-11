@@ -11,14 +11,14 @@ export function NotificationItem({ notification, onOpen, compact = false }) {
       className={cn(
         'flex w-full items-start gap-3 text-left hover:bg-slate-50',
         compact ? 'px-4 py-2.5' : 'px-4 py-3',
-        unread && 'bg-indigo-50/40',
+        unread && 'bg-brand-50/40',
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
           'mt-1.5 size-2 shrink-0 rounded-full',
-          unread ? 'bg-indigo-600' : 'bg-transparent',
+          unread ? 'bg-brand-600' : 'bg-transparent',
         )}
       />
       <span className="min-w-0 flex-1">

@@ -53,13 +53,13 @@ function TaskTitle({ task, completed }) {
       {(task.lead || task.company) && (
         <p className="mt-0.5 text-xs">
           {task.lead && (
-            <Link to={`/leads/${task.lead._id}`} className="text-indigo-700 hover:underline">
+            <Link to={`/leads/${task.lead._id}`} className="text-brand-700 hover:underline">
               {task.lead.title}
             </Link>
           )}
           {task.lead && task.company && <span className="text-slate-400"> · </span>}
           {task.company && (
-            <Link to={`/companies/${task.company._id}`} className="text-indigo-700 hover:underline">
+            <Link to={`/companies/${task.company._id}`} className="text-brand-700 hover:underline">
               {task.company.name}
             </Link>
           )}

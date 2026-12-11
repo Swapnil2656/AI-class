@@ -34,7 +34,7 @@ function Details({ activity }) {
       <div className="mt-1 text-sm text-slate-600">
         <p>
           {metadata.name} ·{' '}
-          <a href={`mailto:${metadata.email}`} className="text-indigo-700 hover:underline">
+          <a href={`mailto:${metadata.email}`} className="text-brand-700 hover:underline">
             {metadata.email}
           </a>
           {metadata.phone && ` · ${metadata.phone}`}

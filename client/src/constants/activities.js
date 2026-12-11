@@ -29,7 +29,7 @@ export const EVENT_TYPES = Object.freeze({
   repeat_visit: {
     label: 'Returned for a new visit',
     icon: '↻',
-    tone: 'bg-indigo-50 text-indigo-700',
+    tone: 'bg-brand-50 text-brand-700',
   },
   // About and Contact page views: shown, never scored (decisions.md Q-08).
   page_view: { label: 'Page view', icon: '◦', tone: 'bg-slate-50 text-slate-500' },

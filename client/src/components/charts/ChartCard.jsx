@@ -14,6 +14,8 @@ export function ChartCard({
   empty = false,
   emptyMessage = 'Nothing to show yet.',
   table,
+  actions,
+  className = '',
   children,
 }) {
   const [showTable, setShowTable] = useState(false);
@@ -38,21 +40,22 @@ export function ChartCard({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col rounded-lg bg-white p-4 ring-1 ring-slate-200"
+      className={`flex min-w-0 flex-col rounded-xl bg-white p-5 ring-1 ring-slate-200 ${className}`}
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 id={headingId} className="text-sm font-semibold text-slate-900">
+          <h2 id={headingId} className="text-base font-semibold text-slate-900">
             {title}
           </h2>
-          {description && <p className="mt-0.5 text-xs text-slate-500">{description}</p>}
+          {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
         </div>
+        {actions}
         {canToggle && (
           <button
             type="button"
             aria-pressed={showTable}
             onClick={() => setShowTable((v) => !v)}
-            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-indigo-600 ring-1 ring-slate-200 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-600"
+            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-brand-600 ring-1 ring-slate-200 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-brand-600"
           >
             {showTable ? 'Chart' : 'Table'}
             <span className="sr-only"> view of {title}</span>

@@ -39,7 +39,7 @@ export function Pagination({ page, limit, total, totalPages, onPageChange }) {
               className={cn(
                 pageButton,
                 'hidden sm:inline-block',
-                item === page && 'bg-indigo-600 text-white ring-indigo-600',
+                item === page && 'bg-brand-600 text-white ring-brand-600',
               )}
               onClick={() => onPageChange(item)}
             >

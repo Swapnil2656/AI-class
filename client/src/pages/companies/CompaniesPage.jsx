@@ -19,7 +19,7 @@ import {
 } from '../../constants/companies.js';
 import { ROLES } from '../../constants/roles.js';
 import { CompanyFormModal } from '../../features/companies/components/CompanyFormModal.jsx';
-import { IntentBadge } from '../../features/companies/components/IntentBadge.jsx';
+import { IntentBar } from '../../features/companies/components/IntentBar.jsx';
 import {
   useArchiveCompany,
   useCompanies,
@@ -29,7 +29,7 @@ import { useUsers } from '../../features/users/users.hooks.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useQueryParams } from '../../hooks/useQueryParams.js';
 import { useToast } from '../../hooks/useToast.js';
-import { formatCurrency } from '../../utils/formatters.js';
+import { formatCurrency, initials } from '../../utils/formatters.js';
 
 const FILTER_NAMES = ['industry', 'location', 'size', 'status', 'intentLevel'];
 const toOptions = (values = [], labels = {}) =>
@@ -91,14 +91,22 @@ export default function CompaniesPage() {
       header: 'Company',
       sortField: 'name',
       render: (c) => (
-        <div className="min-w-40">
-          <Link
-            to={`/companies/${c._id}`}
-            className="font-medium text-slate-900 hover:text-indigo-700 hover:underline"
+        <div className="flex min-w-48 items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-navy-950 font-display text-xs font-bold text-white"
           >
-            {c.name}
-          </Link>
-          <p className="text-xs text-slate-500">{c.domain}</p>
+            {initials(c.name)}
+          </span>
+          <div className="min-w-0">
+            <Link
+              to={`/companies/${c._id}`}
+              className="font-semibold text-slate-900 hover:text-brand-700 hover:underline"
+            >
+              {c.name}
+            </Link>
+            <p className="text-xs text-slate-500">{c.domain}</p>
+          </div>
         </div>
       ),
     },
@@ -124,7 +132,7 @@ export default function CompaniesPage() {
       key: 'intentScore',
       header: 'Intent',
       sortField: 'intentScore',
-      render: (c) => <IntentBadge score={c.intentScore} level={c.intentLevel} />,
+      render: (c) => <IntentBar score={c.intentScore} level={c.intentLevel} />,
     },
     {
       key: 'status',
@@ -186,20 +194,24 @@ export default function CompaniesPage() {
         }
         actions={canManage && <Button onClick={() => setEditing({})}>+ Add company</Button>}
       />
-      <div className="mb-3">
+      <section
+        aria-label="Search and filters"
+        className="mb-4 space-y-3 rounded-xl bg-white p-4 ring-1 ring-slate-200"
+      >
         <SearchInput
           value={params.search ?? ''}
           onSearch={onSearch}
           label="Search companies by name"
           placeholder="Search by name…"
         />
-      </div>
-      <FilterBar
-        filters={filters}
-        values={params}
-        onChange={(name, value) => setParams({ [name]: value })}
-        onReset={resetFilters}
-      />
+        <FilterBar
+          className=""
+          filters={filters}
+          values={params}
+          onChange={(name, value) => setParams({ [name]: value })}
+          onReset={resetFilters}
+        />
+      </section>
       <DataTable
         caption="Companies"
         columns={columns}

@@ -48,9 +48,9 @@ export function Tabs({ tabs, active, onChange, label }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(tab.id)}
               className={cn(
-                '-mb-px border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap',
+                '-mb-px min-h-11 border-b-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap',
                 selected
-                  ? 'border-indigo-600 text-indigo-700'
+                  ? 'border-brand-600 font-semibold text-slate-900'
                   : 'border-transparent text-slate-500 hover:text-slate-800',
               )}
             >

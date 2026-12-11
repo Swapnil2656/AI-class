@@ -15,8 +15,9 @@ import {
 import { canAccessPage } from '../../constants/navigation.js';
 import { ROLES } from '../../constants/roles.js';
 import { CompanyFormModal } from '../../features/companies/components/CompanyFormModal.jsx';
-import { IntentBadge } from '../../features/companies/components/IntentBadge.jsx';
+import { Icon } from '../../components/ui/Icon.jsx';
 import { IntentBreakdown } from '../../features/companies/components/IntentBreakdown.jsx';
+import { IntentSummary } from '../../features/companies/components/IntentSummary.jsx';
 import { useArchiveCompany, useCompany } from '../../features/companies/companies.hooks.js';
 import { useUsers } from '../../features/users/users.hooks.js';
 import { ActivityTimeline } from '../../features/activities/components/ActivityTimeline.jsx';
@@ -27,29 +28,21 @@ import { AddFollowUpTask } from '../../features/tasks/components/AddFollowUpTask
 import { useAuth } from '../../hooks/useAuth.js';
 import { useQueryParams } from '../../hooks/useQueryParams.js';
 import { useToast } from '../../hooks/useToast.js';
-import { formatCurrency, formatDate, formatNumber } from '../../utils/formatters.js';
+import { formatCurrency, formatDate, formatNumber, initials } from '../../utils/formatters.js';
 
 const BackLink = () => (
-  <Link to="/companies" className="text-sm text-slate-500 hover:text-slate-800">
-    ← Companies
+  <Link
+    to="/companies"
+    className="inline-flex items-center gap-1.5 rounded text-sm text-slate-500 hover:text-slate-800"
+  >
+    <Icon name="arrowLeft" className="size-4" />
+    Companies
   </Link>
 );
 
 const websiteHref = (website) => (/^https?:\/\//i.test(website) ? website : `https://${website}`);
 function InfoPanel({ company }) {
   const rows = [
-    [
-      'Website',
-      <a
-        key="website"
-        href={websiteHref(company.website)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="break-all text-indigo-700 hover:underline"
-      >
-        {company.domain}
-      </a>,
-    ],
     ['Industry', company.industry],
     ['Location', company.location],
     ['Employees', `${formatNumber(company.employeeCount)} (${company.size})`],
@@ -61,16 +54,16 @@ function InfoPanel({ company }) {
   return (
     <section
       aria-labelledby="company-info"
-      className="rounded-lg bg-white p-4 ring-1 ring-slate-200"
+      className="rounded-xl bg-white p-5 ring-1 ring-slate-200"
     >
-      <h2 id="company-info" className="mb-3 text-sm font-semibold text-slate-900">
+      <h2 id="company-info" className="mb-3 text-base font-semibold text-slate-900">
         Company information
       </h2>
-      <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="divide-y divide-slate-100">
         {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-xs text-slate-500">{label}</dt>
-            <dd className="text-sm text-slate-900">{value}</dd>
+          <div key={label} className="flex justify-between gap-4 py-2.5 text-sm">
+            <dt className="text-slate-500">{label}</dt>
+            <dd className="text-right font-medium text-slate-900">{value}</dd>
           </div>
         ))}
       </dl>
@@ -175,17 +168,32 @@ export default function CompanyDetailsPage() {
   return (
     <>
       <BackLink />
-      <div className="mt-2 mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-xl font-semibold break-words text-slate-900 sm:text-2xl">
-            {company.name}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Badge tone={STATUS_TONES[company.status]}>{company.status}</Badge>
-            <IntentBadge score={company.intentScore} level={company.intentLevel} />
-            <span className="text-sm text-slate-500">
-              {company.industry} · {company.location}
-            </span>
+      <section className="mt-3 mb-4 flex flex-col gap-4 rounded-xl bg-white p-5 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-navy-950 font-display text-xl font-bold text-white"
+          >
+            {initials(company.name)}
+          </span>
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl font-semibold tracking-tight break-words text-slate-900 sm:text-[28px]">
+              {company.name}
+            </h1>
+            <a
+              href={websiteHref(company.website)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm break-all text-brand-700 hover:underline"
+            >
+              {company.domain}
+            </a>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <Badge tone={STATUS_TONES[company.status]}>{company.status}</Badge>
+              <Badge>{company.industry}</Badge>
+              <Badge>{company.location}</Badge>
+              <Badge>{company.size}</Badge>
+            </div>
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -201,17 +209,26 @@ export default function CompanyDetailsPage() {
             </Button>
           )}
         </div>
-      </div>
+      </section>
 
-      <InfoPanel company={company} />
-
-      <div className="mt-6 rounded-lg bg-white p-4 ring-1 ring-slate-200">
-        <Tabs
-          label="Company records"
-          tabs={tabs}
-          active={params.tab}
-          onChange={(tab) => setParams({ tab }, { resetPage: false })}
-        />
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <IntentSummary
+            company={company}
+            onShowBreakdown={() => setParams({ tab: 'intent' }, { resetPage: false })}
+          />
+          <div className="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+            <Tabs
+              label="Company records"
+              tabs={tabs}
+              active={params.tab}
+              onChange={(tab) => setParams({ tab }, { resetPage: false })}
+            />
+          </div>
+        </div>
+        <aside className="w-full lg:w-80 lg:shrink-0">
+          <InfoPanel company={company} />
+        </aside>
       </div>
 
       {canManage && (

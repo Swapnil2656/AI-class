@@ -13,7 +13,7 @@ export function RoleRoute({ page }) {
         title="You don’t have access to this page"
         message="Your role does not include this section. Ask an administrator if you need access."
         action={
-          <Link to="/dashboard" className="text-sm font-medium text-indigo-600 hover:underline">
+          <Link to="/dashboard" className="text-sm font-medium text-brand-600 hover:underline">
             Go to dashboard
           </Link>
         }

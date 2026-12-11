@@ -30,7 +30,7 @@ const columns = [
       <div className="min-w-44">
         <Link
           to={`/campaigns/${c._id}`}
-          className="font-medium text-slate-900 hover:text-indigo-700 hover:underline"
+          className="font-medium text-slate-900 hover:text-brand-700 hover:underline"
         >
           {c.name}
         </Link>

@@ -16,7 +16,7 @@ export function Spinner({ className, label = 'Loading' }) {
 export function FullPageSpinner({ label = 'Loading…' }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 text-slate-500">
-      <Spinner className="size-8 text-indigo-600" label={label} />
+      <Spinner className="size-8 text-brand-600" label={label} />
       <p className="text-sm">{label}</p>
     </div>
   );

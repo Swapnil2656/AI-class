@@ -76,7 +76,7 @@ export function IntentBreakdown({ score = 0, level = 'Low', breakdown = {} }) {
                     <td className="hidden px-2 py-2 sm:px-4 sm:table-cell" aria-hidden="true">
                       <div className="h-2 rounded-full bg-slate-100">
                         <div
-                          className="h-2 rounded-full bg-indigo-500"
+                          className="h-2 rounded-full bg-brand-500"
                           style={{ width: `${(row.points / widest) * 100}%` }}
                         />
                       </div>

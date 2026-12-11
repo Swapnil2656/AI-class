@@ -2,10 +2,10 @@ import { Button } from '../ui/Button.jsx';
 import { Select } from '../ui/Select.jsx';
 
 /** filters: [{ name, label, options: [{ value, label }] }]; values keyed by name. */
-export function FilterBar({ filters, values, onChange, onReset }) {
+export function FilterBar({ filters, values, onChange, onReset, className = 'mb-4' }) {
   const active = filters.some((filter) => values[filter.name]);
   return (
-    <div className="mb-4 flex flex-wrap items-end gap-3">
+    <div className={`flex flex-wrap items-end gap-3 ${className}`}>
       {filters.map((filter) => (
         <label
           key={filter.name}

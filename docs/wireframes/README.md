@@ -4,6 +4,11 @@
 > Every element maps to a requirement in [traceability.md](../traceability.md). Elements shown only
 > to some roles are marked *(role)*. On phones (< 768 px) the sidebar collapses into a ☰ menu and
 > multi-column grids stack into one column.
+>
+> **Visual design (2026-12-11):** the high-fidelity reference for colours, type and the Dashboard,
+> Companies and Company Details screens is the Claude Design canvas "MarketPulse UI redesign"
+> (https://claude.ai/artifact/TUgCnZ35Xfhfo1x8Rd5FMC). Theme tokens live in
+> `client/src/styles/index.css`; see decisions.md, change log 2026-12-11.
 
 **Shared app shell** (every page after login):
 

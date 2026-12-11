@@ -65,7 +65,7 @@ export function NotificationBell() {
                 onClick={() =>
                   markAllRead.mutate(undefined, { onError: (e) => toast.error(e.message) })
                 }
-                className="text-xs font-medium text-indigo-700 hover:underline"
+                className="text-xs font-medium text-brand-700 hover:underline"
               >
                 Mark all read
               </button>
@@ -98,7 +98,7 @@ export function NotificationBell() {
           <Link
             to="/notifications"
             onClick={() => setOpen(false)}
-            className="block border-t border-slate-100 px-4 py-2 text-center text-sm font-medium text-indigo-700 hover:bg-slate-50"
+            className="block border-t border-slate-100 px-4 py-2 text-center text-sm font-medium text-brand-700 hover:bg-slate-50"
           >
             View all
           </Link>

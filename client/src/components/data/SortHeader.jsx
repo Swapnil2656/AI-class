@@ -16,7 +16,7 @@ export function SortHeader({ label, field, sort, onSortChange }) {
       {label}
       <span
         aria-hidden="true"
-        className={direction === 'none' ? 'text-slate-300' : 'text-indigo-600'}
+        className={direction === 'none' ? 'text-slate-300' : 'text-brand-600'}
       >
         {arrow}
       </span>

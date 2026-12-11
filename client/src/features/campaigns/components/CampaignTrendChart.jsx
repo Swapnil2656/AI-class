@@ -8,7 +8,7 @@ const weekLabel = new Intl.DateTimeFormat('en-IN', {
 const label = (week) => weekLabel.format(new Date(`${week}T00:00:00Z`));
 
 const SERIES = [
-  { key: 'enquiries', name: 'Enquiries', color: 'bg-indigo-500' },
+  { key: 'enquiries', name: 'Enquiries', color: 'bg-brand-500' },
   { key: 'conversions', name: 'Converted leads', color: 'bg-emerald-500' },
 ];
 

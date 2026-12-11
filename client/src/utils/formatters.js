@@ -75,3 +75,13 @@ export function formatCurrency(value, { compact = false } = {}) {
 export function formatNumber(value) {
   return typeof value === 'number' && !Number.isNaN(value) ? numberFormat.format(value) : '—';
 }
+
+/** Up to two capital initials from a name, e.g. "Blue Lotus Jewels" → "BL". */
+export function initials(name = '') {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join('');
+}

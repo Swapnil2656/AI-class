@@ -70,7 +70,7 @@ export function LeadNotes({ lead }) {
       ) : (
         <ol className="space-y-3">
           {notes.map((note) => (
-            <li key={note._id} className="border-l-2 border-indigo-200 pl-3">
+            <li key={note._id} className="border-l-2 border-brand-200 pl-3">
               <p className="text-sm whitespace-pre-wrap text-slate-800">{note.text}</p>
               <p className="mt-1 text-xs text-slate-500">
                 {note.author ? note.author.name : 'Website enquiry'} ·{' '}

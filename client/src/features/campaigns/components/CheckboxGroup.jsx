@@ -31,13 +31,13 @@ export function CheckboxGroup({ legend, hint, options, value = [], onChange, emp
                 className={cn(
                   'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm ring-1 ring-inset',
                   checked
-                    ? 'bg-indigo-50 text-indigo-800 ring-indigo-300'
+                    ? 'bg-brand-50 text-brand-800 ring-brand-300'
                     : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50',
                 )}
               >
                 <input
                   type="checkbox"
-                  className="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
+                  className="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
                   checked={checked}
                   onChange={() => toggle(option.value)}
                 />
